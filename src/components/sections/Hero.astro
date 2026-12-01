@@ -15,16 +15,20 @@ const t = useTranslations(locale);
 const about = getAbout(locale);
 const entry = current.entry;
 const slug = entry.id.replace(/\.md$/, '');
-const entryPath = localizePath(
-  entry.data.kind === 'game'
-    ? `/games/${slug}/`
-    : entry.data.kind === 'article'
-      ? `/articles/${slug}/`
-      : entry.data.kind === 'idea'
-        ? `/ideas/${slug}/`
-        : entry.data.demoUrl ?? `/projects/${slug}/`,
-  locale,
-);
+// bookmark / media 没有独立详情页，优先跳外部链接，缺省回落到 library 列表页
+const isExternalNow = entry.data.kind === 'bookmark' || entry.data.kind === 'media';
+const entryPath = isExternalNow
+  ? (entry.data.url ?? localizePath('/library/', locale))
+  : localizePath(
+      entry.data.kind === 'game'
+        ? `/games/${slug}/`
+        : entry.data.kind === 'article'
+          ? `/articles/${slug}/`
+          : entry.data.kind === 'idea'
+            ? `/ideas/${slug}/`
+            : entry.data.demoUrl ?? `/projects/${slug}/`,
+      locale,
+    );
 const currentDate = entry.data.date.toISOString().slice(5, 10).replace('-', '.');
 const progress = entry.data.progress ?? (entry.data.status === '已上线' ? 100 : undefined);
 const statusLabel = entry.data.status === '已上线' ? (locale === 'en' ? 'Live' : '已上线') : entry.data.status;
@@ -51,7 +55,7 @@ const statusLabel = entry.data.status === '已上线' ? (locale === 'en' ? 'Live
       {entry.data.image ? <img src={entry.data.image} alt={`${current.title} cover`} width="900" height="620" /> : <div class="now-image-fallback">{current.title}</div>}
       <span class="image-tag">{t('now.updated')} {currentDate}</span>
     </div>
-    <a class="now-content" href={entryPath}>
+    <a class="now-content" href={entryPath} target={isExternalNow ? '_blank' : undefined} rel={isExternalNow ? 'noreferrer' : undefined}>
       <div><span class="kicker">{t('now.kicker')}</span><h2>{current.title}</h2></div>
       <span class="arrow-circle"><ArrowUpRight /></span>
     </a>
