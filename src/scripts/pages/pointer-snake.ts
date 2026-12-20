@@ -3,9 +3,10 @@ import { snakeCopy } from "./pointer-snake-copy";
 import { POINTER_IDLE_MS, reflectOffWall, sampleBody, spawnFood, trimTrail, TURN_RATE } from "./pointer-snake-motion";
 import { clamp, drawScene, HEAD_R, FOOD_R, radiusAt, type Food, type Point } from "./pointer-snake-render";
 
-/** 跟手贪吃蛇：蛇头一直向前爬，鼠标只管转向；不死模式，撞到自己只会停住。 */
+/** 跟手贪吃蛇：蛇头一直向前爬，鼠标只管转向；默认经典模式，可切到不死模式（撞到只停住）。 */
 
 const BEST_KEY = "bai-pointer-snake-best";
+const MODE_KEY = "bai-pointer-snake-mode";
 const BASE_SPEED = 165;
 const MAX_SPEED = 400;
 const SPEED_STEP = 5;
@@ -13,7 +14,8 @@ const START_SEGMENTS = 6;
 const FOOD_COUNT = 3;
 const NECK_SKIP = 5;
 
-type State = "idle" | "running" | "paused";
+type State = "idle" | "running" | "paused" | "over";
+type Mode = "death" | "noDeath";
 
 const stage = document.querySelector<HTMLElement>("#snake-stage");
 const canvas = document.querySelector<HTMLCanvasElement>("#snake-canvas");
@@ -26,6 +28,7 @@ const scoreOutput = document.querySelector<HTMLElement>("#snake-score");
 const bestOutput = document.querySelector<HTMLElement>("#snake-best");
 const lengthOutput = document.querySelector<HTMLElement>("#snake-length");
 const stallNotice = document.querySelector<HTMLElement>("#snake-stall");
+const modeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-snake-mode]")];
 const ctx = canvas?.getContext("2d") ?? null;
 
 if (stage && canvas && ctx && overlay) {
@@ -50,6 +53,13 @@ if (stage && canvas && ctx && overlay) {
   let hasPointer = false;
   let stalled = false;
   let best = readStorage<number>(BEST_KEY, 0);
+  let mode: Mode = readStorage<Mode>(MODE_KEY, "death") === "noDeath" ? "noDeath" : "death";
+
+  const syncModeButtons = () => {
+    for (const button of modeButtons) {
+      button.setAttribute("aria-pressed", button.dataset.snakeMode === mode ? "true" : "false");
+    }
+  };
 
   const render = (now: number) =>
     drawScene(ctx, { width, height, dpr, head, body, foods, segments, facing }, now);
@@ -94,7 +104,8 @@ if (stage && canvas && ctx && overlay) {
       return;
     }
     if (state === "idle") setOverlay(copy.idleTitle, copy.idleNote, copy.idleScore, copy.start);
-    else setOverlay(copy.paused, copy.pausedNote, copy.pausedScore, copy.resume);
+    else if (state === "paused") setOverlay(copy.paused, copy.pausedNote, copy.pausedScore, copy.resume);
+    else setOverlay(copy.over, copy.overNote, `${copy.scoreWord} ${score} · ${copy.bestWord} ${best}`, copy.again);
   };
 
   /** 不死模式：撞到自己时只是停下来，不结束游戏。 */
@@ -131,7 +142,7 @@ if (stage && canvas && ctx && overlay) {
     }
     facing = { x: Math.cos(angle), y: Math.sin(angle) };
 
-    // 撞到自己的身体：退回去原地停住，不死亡。移动鼠标把方向带开就会继续爬。
+    // 撞到自己的身体：不死模式退回去原地停住；经典模式结束本局。
     const blocked = body.some((point, index) => {
       if (index < NECK_SKIP) return false;
       return Math.hypot(point.x - head.x, point.y - head.y) < HEAD_R * 0.72 + radiusAt(segments, index);
@@ -139,7 +150,12 @@ if (stage && canvas && ctx && overlay) {
     if (blocked) {
       head.x = from.x;
       head.y = from.y;
-      setStalled(true);
+      if (mode === "noDeath") setStalled(true);
+      else {
+        state = "over";
+        stopLoop();
+        showState();
+      }
       return;
     }
     setStalled(false);
@@ -169,7 +185,7 @@ if (stage && canvas && ctx && overlay) {
     const dt = lastTime ? Math.min(0.04, (now - lastTime) / 1000) : 0;
     lastTime = now;
     if (state === "running") step(dt, now);
-    if (state === "running") render(now);
+    if (state === "running" || state === "over") render(now);
   };
 
   const startLoop = () => {
@@ -178,7 +194,7 @@ if (stage && canvas && ctx && overlay) {
   };
 
   const begin = () => {
-    if (state === "idle") resetSnake();
+    if (state === "idle" || state === "over") resetSnake();
     state = "running";
     showState();
     startLoop();
@@ -232,19 +248,17 @@ if (stage && canvas && ctx && overlay) {
     };
   };
 
-  stage.addEventListener("pointermove", (event) => {
-    if (state === "paused") return;
+  const followPointer = (event: PointerEvent) => {
     target = pointAt(event);
     pointerAt = performance.now();
     hasPointer = true;
     if (state === "idle") begin();
+  };
+  stage.addEventListener("pointermove", (event) => {
+    if (state !== "paused" && state !== "over") followPointer(event);
   });
   stage.addEventListener("pointerdown", (event) => {
-    if ((event.target as HTMLElement).closest("button")) return;
-    target = pointAt(event);
-    pointerAt = performance.now();
-    hasPointer = true;
-    if (state === "idle") begin();
+    if (!(event.target as HTMLElement).closest("button")) followPointer(event);
   });
   actionButton?.addEventListener("click", () => {
     if (state === "paused") togglePause();
@@ -253,8 +267,25 @@ if (stage && canvas && ctx && overlay) {
   window.addEventListener("keydown", (event) => {
     if (event.code !== "Space") return;
     event.preventDefault();
-    togglePause();
+    if (state === "over") begin();
+    else togglePause();
   });
+  // 切换模式：立即重开一局，用同一套蛇头参数避免遗留上次的碰撞状态。
+  for (const button of modeButtons) {
+    button.addEventListener("click", () => {
+      const next: Mode = button.dataset.snakeMode === "noDeath" ? "noDeath" : "death";
+      if (next === mode) return;
+      mode = next;
+      writeStorage(MODE_KEY, mode);
+      syncModeButtons();
+      if (state === "idle") return;
+      resetSnake();
+      state = state === "paused" ? "paused" : "running";
+      showState();
+      if (state === "running") startLoop();
+      else render(performance.now());
+    });
+  }
   document.addEventListener("visibilitychange", () => {
     lastTime = 0;
     if (document.hidden && state === "running") togglePause();
@@ -262,6 +293,7 @@ if (stage && canvas && ctx && overlay) {
   new ResizeObserver(resize).observe(canvas);
   if (stallNotice) stallNotice.textContent = copy.stalled;
   resize();
+  syncModeButtons();
   showState();
   syncStats();
 }

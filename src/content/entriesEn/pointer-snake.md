@@ -1,6 +1,6 @@
 ---
 title: Pointer Snake
-description: "A snake that keeps crawling toward your mouse pointer — eat the dots, grow longer. No death mode: touching yourself just stops it."
+description: "A snake that keeps crawling toward your mouse pointer — eat the dots, grow longer. Classic or no-death mode, switchable."
 label: Casual game · Canvas
 ---
 
@@ -10,10 +10,12 @@ No arrow keys, no boost button. The head always crawls forward at a fixed speed:
 
 - Three golden dots sit on the field; each one adds a segment and nudges the speed up;
 - The body follows the exact path the head walked, so tight turns and small circles make you touch your own body;
-- **No death mode**: touching yourself never ends the run — the snake simply freezes where it is and a badge in the corner says it is stuck. Move the pointer to a free direction and it crawls out again;
-- Hitting a wall is not fatal either — the snake bounces back inside the field and keeps crawling.
+- Hitting a wall is not fatal — the snake bounces back inside the field and keeps crawling;
+- Two modes, switchable under the field at any time:
+  - **Classic (default)**: touching yourself ends the run; the overlay shows the score and Space or "Play again" restarts;
+  - **No death**: touching yourself only freezes the snake in place with a badge in the corner; move the pointer to a free direction and it crawls out.
 
-Score, length and your best run sit at the top of the page. The best score stays in this browser and is never uploaded.
+Score, length and your best run sit at the top of the page. Both the best score and the chosen mode stay in this browser and are never uploaded; switching mode restarts the round immediately.
 
 ## How to play
 
@@ -27,4 +29,4 @@ Plain Canvas 2D, no third-party libraries. The body is not a chain of segments c
 
 The pointer only steers: while the mouse has moved within the last 260ms the head turns toward it at a capped turn rate; once the mouse rests the head stops turning and goes straight, bouncing off the walls (the tangential component is kept, the normal one flipped, plus a little jitter — so a head-on hit never reverses straight into its own tail and the same rectangle never loops forever). The head advances by `speed × time` per frame, with a capped frame delta so returning from a background tab never teleports it. The page auto-pauses when hidden.
 
-Collision never kills: each frame computes the next position first, and if it would touch a body segment past the first five, that step is undone and the snake stalls in place until the pointer leads it out. Skipping the first five segments keeps tight turns from registering as a hit.
+Collision never kills directly: each frame computes the next position first, and if it would touch a body segment past the first five, the chosen mode decides — classic shows the game-over overlay, no-death undoes that step and stalls in place until the pointer leads it out. Skipping the first five segments keeps tight turns from registering as a hit.
