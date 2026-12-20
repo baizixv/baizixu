@@ -1,6 +1,6 @@
 ---
 title: Pointer Snake
-description: "A snake that keeps crawling toward your mouse pointer — eat the dots, grow longer, grab timed items: ×10, boost, slow and a mystery box. Classic or no-death mode."
+description: "A snake that keeps crawling toward your mouse pointer — eat the dots, grow longer, grab timed items: ×10, boost, slow and a mystery box. Rule and speed modes are switchable."
 label: Casual game · Canvas
 ---
 
@@ -17,11 +17,16 @@ No arrow keys, no boost button. The head always crawls forward at a fixed speed:
   - boost and slow cancel each other, and active effects count down under the field;
 - The body follows the exact path the head walked, so tight turns and small circles make you touch your own body;
 - Hitting a wall is not fatal — the snake bounces back inside the field and keeps crawling;
-- Two modes, switchable under the field at any time:
+- Two rules, switchable under the field at any time:
   - **Classic (default)**: touching yourself ends the run; the overlay shows the score and Space or "Play again" restarts;
-  - **No death**: touching yourself only freezes the snake in place with a badge in the corner; move the pointer to a free direction and it crawls out.
+  - **No death**: touching yourself only freezes the snake in place with a badge in the corner; move the pointer to a free direction or hit Reset;
+- Three speed modes (same place under the field):
+  - **Constant**: 165 px/s the whole run, never speeds up;
+  - **Classic (default)**: starts at 165 px/s, +5 px/s per point, capped at 400;
+  - **Fast**: starts at 245 px/s, +8 px/s per point, capped at 520;
+  - boost and slow items still multiply whichever base speed is active.
 
-Score, length and your best run sit at the top of the page. Both the best score and the chosen mode stay in this browser and are never uploaded; switching mode restarts the round immediately.
+Score, length and your best run sit at the top of the page. The best score, chosen rule and speed mode all stay in this browser and are never uploaded; switching the rule restarts the round immediately, switching speed applies on the spot without clearing the score.
 
 ## How to play
 

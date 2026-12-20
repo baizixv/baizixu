@@ -1,25 +1,29 @@
 import { readStorage, writeStorage } from "../../lib/storage";
+import { syncSegments, wireSegments } from "./pointer-snake-controls";
 import { snakeCopy } from "./pointer-snake-copy";
-import { applyItem, createStats, type SnakeStats } from "./pointer-snake-effects";
+import { applyItem, createStats, recalcSpeed, type SnakeStats } from "./pointer-snake-effects";
 import { createHud } from "./pointer-snake-hud";
 import {
   BOOST_SPEED,
   FIRST_SPECIAL_AT,
   ITEM_RADIUS,
+  isSpeedMode,
   nextSpecialDelay,
   pickSpecialKind,
   SLOW_SPEED,
   SPECIAL_LIFETIME,
   type Item,
   type ItemKind,
+  type SpeedMode,
 } from "./pointer-snake-items";
 import { POINTER_IDLE_MS, reflectOffWall, sampleBody, spawnDot, spawnSpecial, trimTrail, TURN_RATE } from "./pointer-snake-motion";
 import { clamp, drawScene, HEAD_R, radiusAt, type Point } from "./pointer-snake-render";
 
-/** 跟手贪吃蛇：蛇头一直向前爬，鼠标只管转向；默认经典模式，可切到不死模式。 */
+/** 跟手贪吃蛇：蛇头一直向前爬，鼠标只管转向；可切经典/不死、恒定/经典/加速。 */
 
 const BEST_KEY = "bai-pointer-snake-best";
 const MODE_KEY = "bai-pointer-snake-mode";
+const SPEED_KEY = "bai-pointer-snake-speed";
 const DOT_COUNT = 3;
 const NECK_SKIP = 5;
 
@@ -31,7 +35,6 @@ const canvas = document.querySelector<HTMLCanvasElement>("#snake-canvas");
 const overlay = document.querySelector<HTMLElement>("#snake-overlay");
 const actionButton = document.querySelector<HTMLButtonElement>("#snake-action");
 const resetButton = document.querySelector<HTMLButtonElement>("#snake-reset");
-const modeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-snake-mode]")];
 const ctx = canvas?.getContext("2d") ?? null;
 
 if (stage && canvas && ctx && overlay) {
@@ -57,21 +60,17 @@ if (stage && canvas && ctx && overlay) {
   let hasPointer = false;
   let best = readStorage<number>(BEST_KEY, 0);
   let mode: Mode = readStorage<Mode>(MODE_KEY, "death") === "noDeath" ? "noDeath" : "death";
-
-  const syncModeButtons = () => {
-    for (const button of modeButtons) {
-      button.setAttribute("aria-pressed", button.dataset.snakeMode === mode ? "true" : "false");
-    }
-  };
+  const storedSpeed = readStorage<string>(SPEED_KEY, "classic");
+  let speedMode: SpeedMode = isSpeedMode(storedSpeed) ? storedSpeed : "classic";
+  stats = createStats(speedMode);
 
   const render = (now: number) =>
     drawScene(ctx, { width, height, dpr, head, body, items, segments: stats.segments, facing, elapsed }, now);
-
   const spawnDotAt = () => spawnDot(width, height, head);
   const rebuildBody = () => sampleBody(head, trail, stats.segments);
 
   const resetSnake = () => {
-    stats = createStats();
+    stats = createStats(speedMode);
     elapsed = 0;
     nextSpecialAt = FIRST_SPECIAL_AT;
     head = { x: width * 0.5, y: height * 0.55 };
@@ -173,7 +172,6 @@ if (stage && canvas && ctx && overlay) {
     if (state === "running") step(dt, now);
     if (state === "running" || state === "over") render(now);
   };
-
   const startLoop = () => {
     stopLoop();
     raf = requestAnimationFrame(frame);
@@ -245,7 +243,6 @@ if (stage && canvas && ctx && overlay) {
       y: clamp(event.clientY - rect.top, HEAD_R, height - HEAD_R),
     };
   };
-
   const followPointer = (event: PointerEvent) => {
     target = pointAt(event);
     pointerAt = performance.now();
@@ -253,46 +250,49 @@ if (stage && canvas && ctx && overlay) {
     if (state === "idle") begin();
   };
 
+  const setPlayMode = (value: string) => {
+    const next: Mode = value === "noDeath" ? "noDeath" : "death";
+    if (next === mode) return;
+    mode = next;
+    writeStorage(MODE_KEY, mode);
+    syncSegments(modeButtons, "snakeMode", mode);
+    if (state !== "idle") restart();
+  };
+  const setSpeedMode = (value: string) => {
+    if (!isSpeedMode(value) || value === speedMode) return;
+    speedMode = value;
+    writeStorage(SPEED_KEY, speedMode);
+    stats.speedMode = speedMode;
+    recalcSpeed(stats);
+    syncSegments(speedButtons, "snakeSpeed", speedMode);
+  };
+  const modeButtons = wireSegments("[data-snake-mode]", "snakeMode", setPlayMode);
+  const speedButtons = wireSegments("[data-snake-speed]", "snakeSpeed", setSpeedMode);
+
   stage.addEventListener("pointermove", (event) => {
     if (state !== "paused" && state !== "over") followPointer(event);
   });
   stage.addEventListener("pointerdown", (event) => {
     if (!(event.target as HTMLElement).closest("button")) followPointer(event);
   });
-  actionButton?.addEventListener("click", () => {
-    if (state === "paused") togglePause();
-    else begin();
-  });
+  actionButton?.addEventListener("click", () => (state === "paused" ? togglePause() : begin()));
   resetButton?.addEventListener("click", restart);
   window.addEventListener("keydown", (event) => {
-    if (event.code === "KeyR") {
-      restart();
-      return;
-    }
+    if (event.code === "KeyR") return restart();
     if (event.code !== "Space") return;
     event.preventDefault();
     if (state === "over") begin();
     else togglePause();
   });
-  // 切换模式：立即重开一局，避免遗留上一次的碰撞状态。
-  for (const button of modeButtons) {
-    button.addEventListener("click", () => {
-      const next: Mode = button.dataset.snakeMode === "noDeath" ? "noDeath" : "death";
-      if (next === mode) return;
-      mode = next;
-      writeStorage(MODE_KEY, mode);
-      syncModeButtons();
-      if (state === "idle") return;
-      restart();
-    });
-  }
   document.addEventListener("visibilitychange", () => {
     lastTime = 0;
     if (document.hidden && state === "running") togglePause();
   });
+
   new ResizeObserver(resize).observe(canvas);
   resize();
-  syncModeButtons();
+  syncSegments(modeButtons, "snakeMode", mode);
+  syncSegments(speedButtons, "snakeSpeed", speedMode);
   hud.renderState(state, stats.score, best);
   hud.syncStats(stats.score, best, stats.segments);
 }

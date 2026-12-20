@@ -2,25 +2,25 @@
 
 import type { SnakeCopy } from "./pointer-snake-copy";
 import {
-  BASE_SPEED,
   BOOST_MS,
   BOOST_SCORE,
   BOX_BONUS,
   BOX_BOOST_MS,
   BOX_SHRINK,
-  MAX_SPEED,
   SLOW_MS,
-  SPEED_STEP,
+  SPEED_MODES,
   X10_GROW,
   X10_SCORE,
   pickBoxOutcome,
   type ItemKind,
+  type SpeedMode,
 } from "./pointer-snake-items";
 
 export interface SnakeStats {
   score: number;
   segments: number;
   speed: number;
+  speedMode: SpeedMode;
   /** 加速 / 减速到期的游戏时钟（毫秒） */
   boostUntil: number;
   slowUntil: number;
@@ -31,13 +31,20 @@ export type ToastKey = Extract<
   "toastX10" | "toastBoost" | "toastSlow" | "boxScore" | "boxBoost" | "boxSlow" | "boxShrink"
 >;
 
-export const createStats = (): SnakeStats => ({
+export const createStats = (speedMode: SpeedMode = "classic"): SnakeStats => ({
   score: 0,
   segments: 6,
-  speed: BASE_SPEED,
+  speed: SPEED_MODES[speedMode].base,
+  speedMode,
   boostUntil: 0,
   slowUntil: 0,
 });
+
+/** 根据当前分数与速度模式重算基础速度（恒定模式始终是同一个值）。 */
+export const recalcSpeed = (stats: SnakeStats) => {
+  const profile = SPEED_MODES[stats.speedMode];
+  stats.speed = Math.min(profile.max, profile.base + stats.score * profile.step);
+};
 
 /** 吃掉一个物品后的结算，返回需要弹出的提示文案键（没有提示时为 null）。 */
 export const applyItem = (kind: ItemKind, stats: SnakeStats, elapsed: number): ToastKey | null => {
@@ -54,13 +61,13 @@ export const applyItem = (kind: ItemKind, stats: SnakeStats, elapsed: number): T
   if (kind === "dot") {
     stats.score += multiplier;
     stats.segments += 1;
-    stats.speed = Math.min(MAX_SPEED, BASE_SPEED + stats.score * SPEED_STEP);
+    recalcSpeed(stats);
     return null;
   }
   if (kind === "x10") {
     stats.score += X10_SCORE * multiplier;
     stats.segments += X10_GROW;
-    stats.speed = Math.min(MAX_SPEED, BASE_SPEED + stats.score * SPEED_STEP);
+    recalcSpeed(stats);
     return "toastX10";
   }
   if (kind === "boost") {

@@ -30,6 +30,10 @@ const copy = isEn
       modeLabel: 'Mode',
       modeDeath: 'Classic',
       modeNoDeath: 'No death',
+      speedLabel: 'Speed',
+      speedConstant: 'Constant',
+      speedClassic: 'Classic',
+      speedFast: 'Fast',
       reset: 'Reset',
       boostChip: 'Boost',
       slowChip: 'Slow',
@@ -40,7 +44,8 @@ const copy = isEn
         'The head always crawls forward at a fixed speed. Moving the mouse turns it toward the cursor; let the mouse rest and it keeps going in the direction it already had, bouncing off the walls instead of stopping.',
         'Each golden dot adds one segment and nudges the speed up. The body follows the exact path the head walked, so tight turns eventually cross your own tail.',
         'Every 9–14 seconds one timed special item appears; it blinks and vanishes after 10s. ×10 dot: +10 points and +2 segments. Boost: 8s at ×1.45 speed with double points. Slow: 8s at ×0.65 speed. Mystery box: randomly +15 points, a 6s boost, a 6s slow, or −4 segments. Boost and slow cancel each other, and the active ones count down under the field.',
-        'Two modes. Classic (default) ends the run the moment you touch your own body — the overlay shows the score and Space restarts. No death freezes the snake where it is and shows a badge; move the pointer to lead it out. The choice is remembered in this browser, and your best score stays local too.',
+        'Speed modes: Constant keeps one pace the whole run; Classic starts slow and gets faster with every point; Fast starts at a higher pace and climbs higher. Boost and slow items still apply on top of whichever you pick.',
+        'Two modes. Classic (default) ends the run the moment you touch your own body — the overlay shows the score and Space restarts. No death freezes the snake where it is and shows a badge; move the pointer to lead it out, or hit Reset / R. Choices are remembered in this browser, and your best score stays local too.',
       ],
     }
   : {
@@ -63,6 +68,10 @@ const copy = isEn
       modeLabel: '模式',
       modeDeath: '经典',
       modeNoDeath: '不死',
+      speedLabel: '速度',
+      speedConstant: '恒定',
+      speedClassic: '经典',
+      speedFast: '加速',
       reset: '重置',
       boostChip: '加速',
       slowChip: '减速',
@@ -73,7 +82,8 @@ const copy = isEn
         '蛇头以固定速度一直向前爬。移动鼠标，它就朝光标转向；鼠标停下，它不会停，而是保持当前方向继续前进，撞到边界会反弹回来。',
         '每吃一个金色光点，身体多一节，速度再快一点。身体严格沿着蛇头走过的轨迹排列，所以转弯太急、圈绕太小，就会碰到自己的身体。',
         '场上每隔 9–14 秒会刷出一个限时特殊物品，10 秒后会闪烁消失。×10 大光点：+10 分、+2 节；加速：8 秒内速度 ×1.45 且得分 ×2；减速：8 秒内速度 ×0.65；盲盒：随机开出 +15 分、6 秒加速、6 秒减速或缩短 4 节。加速和减速会互相取消，生效中会在画布下方倒计时。',
-        '两种模式：经典（默认）碰到自己就结束本局，遮罩显示分数，按空格再来一局；不死模式只是原地停住并提示「卡住了」，把鼠标移到空处就能带它出来。所选模式会记在这个浏览器里，最佳成绩也只存在本地。',
+        '速度模式：恒定从头到尾一个速度；经典越吃越快；加速起步更快、上限更高。无论选哪个，加速 / 减速道具都会叠在上面生效。',
+        '两种规则：经典（默认）碰到自己就结束本局，遮罩显示分数，按空格再来一局；不死模式只是原地停住并提示「卡住了」，把鼠标移到空处就能带它出来，或者直接点「重置」/ 按 R。所选规则与速度会记在这个浏览器里，最佳成绩也只存在本地。',
       ],
     };
 ---
@@ -120,6 +130,11 @@ const copy = isEn
           <span class="snake-modes" role="group" aria-label={copy.modeLabel}>
             <button class="snake-mode" type="button" data-snake-mode="death" aria-pressed="true">{copy.modeDeath}</button>
             <button class="snake-mode" type="button" data-snake-mode="noDeath" aria-pressed="false">{copy.modeNoDeath}</button>
+          </span>
+          <span class="snake-modes" role="group" aria-label={copy.speedLabel}>
+            <button class="snake-mode" type="button" data-snake-speed="constant" aria-pressed="false">{copy.speedConstant}</button>
+            <button class="snake-mode" type="button" data-snake-speed="classic" aria-pressed="true">{copy.speedClassic}</button>
+            <button class="snake-mode" type="button" data-snake-speed="fast" aria-pressed="false">{copy.speedFast}</button>
           </span>
           <button class="snake-reset" id="snake-reset" type="button"><RotateCcw /> {copy.reset}</button>
         </span>

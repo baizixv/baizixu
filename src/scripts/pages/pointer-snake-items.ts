@@ -33,6 +33,17 @@ export const SPEED_STEP = 5;
 export const BASE_SPEED = 165;
 export const MAX_SPEED = 400;
 
+/** 速度模式：恒定（不吃快）/ 经典（越吃越快）/ 加速（起步更快、上限更高）。 */
+export type SpeedMode = "constant" | "classic" | "fast";
+
+export const SPEED_MODES: Record<SpeedMode, { base: number; step: number; max: number }> = {
+  constant: { base: BASE_SPEED, step: 0, max: BASE_SPEED },
+  classic: { base: BASE_SPEED, step: SPEED_STEP, max: MAX_SPEED },
+  fast: { base: 245, step: 8, max: 520 },
+};
+
+export const isSpeedMode = (value: string): value is SpeedMode => value in SPEED_MODES;
+
 /** 每种物品的碰撞 / 绘制半径（普通金点沿用 FOOD_R）。 */
 export const ITEM_RADIUS: Record<ItemKind, number> = {
   dot: 7,
