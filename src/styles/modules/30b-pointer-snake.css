@@ -1,0 +1,59 @@
+/* 30 Pointer Snake */
+
+/* 深色舞台：与 lottery 同样的变量覆盖策略，不影响主题切换 */
+body.snake-game {
+  --paper: #12151a;
+  --paper-deep: #1a1f26;
+  --ink: #f4f1eb;
+  --muted: #9aa3ab;
+  --line: #2b3139;
+  background: #0d1014;
+  color: #f4f1eb;
+}
+body.snake-game .topbar { border-bottom-color: #2b3139; }
+
+.snake-page { position: relative; z-index: 1; padding-top: 70px; padding-bottom: 110px; }
+.snake-header { display: flex; align-items: end; justify-content: space-between; gap: 48px; padding-bottom: 42px; }
+.snake-header h1 { margin: 0 0 18px; font-size: clamp(42px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.06em; }
+.snake-header h1 em { color: var(--yellow); font-style: normal; }
+.snake-header p:not(.eyebrow) { max-width: 540px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.snake-stats { display: flex; gap: 26px; margin: 0; padding: 0; }
+.snake-stats div { min-width: 78px; padding-left: 16px; border-left: 1px solid var(--line); }
+.snake-stats dt { font: 10px "DM Mono", monospace; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+.snake-stats dd { margin: 6px 0 0; font-size: 26px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* 舞台：canvas 直接接收指针事件，overlay 覆盖时仍由 stage 负责监听 */
+.snake-stage { position: relative; border: 1px solid var(--line); background: #0b0e12; overflow: hidden; }
+.snake-canvas { display: block; width: 100%; height: clamp(340px, 62vh, 640px); touch-action: none; cursor: crosshair; }
+.snake-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: radial-gradient(circle at center, #0b0e12b8, #0b0e12f2); }
+.snake-overlay[hidden] { display: none; }
+.snake-overlay-icon { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--yellow); color: var(--yellow); border-radius: 50%; }
+.snake-overlay-icon svg { width: 20px; height: 20px; }
+.snake-overlay strong { font-size: clamp(20px, 2.6vw, 30px); letter-spacing: -0.02em; }
+.snake-overlay p { max-width: 420px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.snake-overlay-score { font: 11px "DM Mono", monospace; letter-spacing: 0.1em; color: var(--yellow); }
+.snake-button { margin-top: 6px; border: 0; background: var(--yellow); color: #1a1a1a; font-weight: 800; font-size: 14px; padding: 13px 28px; cursor: pointer; box-shadow: 0 10px 30px #f3ca5133; transition: transform 0.15s; }
+.snake-button:hover { transform: translateY(-2px); }
+
+.snake-hint { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 14px 0 0; color: var(--muted); font: 11px/1.7 "DM Mono", monospace; letter-spacing: 0.06em; }
+.snake-hint span::before { content: "◆ "; color: var(--yellow); }
+
+.snake-howto { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; padding-top: 42px; border-top: 1px solid var(--line); }
+.snake-howto h2 { margin: 8px 0 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; letter-spacing: -0.04em; }
+.snake-howto h2 em { color: var(--yellow); font-style: normal; }
+.snake-howto p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.snake-howto p:last-child { margin-bottom: 0; }
+
+@media (max-width: 900px) {
+  .snake-header { flex-direction: column; align-items: flex-start; gap: 26px; padding-bottom: 32px; }
+  .snake-stats { width: 100%; gap: 18px; }
+  .snake-stats div { flex: 1; min-width: 0; }
+  .snake-howto { grid-template-columns: 1fr; gap: 26px; margin-top: 44px; padding-top: 32px; }
+}
+@media (max-width: 560px) {
+  .snake-page { padding-top: 44px; padding-bottom: 76px; }
+  .snake-canvas { height: 58vh; min-height: 300px; }
+  .snake-stats dd { font-size: 22px; }
+  .snake-hint { gap: 4px 16px; }
+  .snake-overlay p { font-size: 12px; }
+}

@@ -15,6 +15,12 @@ const locale = 'en' as const;
 const t = useTranslations(locale);
 const localized = await localizeEntry(game, locale);
 const { Content } = await render(localized.translation ?? game);
+// 只有英文版体验页存在时才把站内 demoUrl 切到 /en/ 前缀，否则沿用它原有路径。
+const enPlayPages = import.meta.glob('/src/pages/en/games/*/play/index.astro');
+const slug = game.id.replace(/\.md$/, '');
+const hasEnPlayPage = Object.keys(enPlayPages).some((path) => path.includes(`/en/games/${slug}/play/`));
+const demoUrl =
+  hasEnPlayPage && game.data.demoUrl ? game.data.demoUrl.replace(/^\/games\//, '/en/games/') : game.data.demoUrl;
 ---
 <Layout title={`${localized.title} · Baizixu`} description={localized.description}>
   <main class="detail-page section-wrap game-detail-page">
@@ -25,7 +31,7 @@ const { Content } = await render(localized.translation ?? game);
       <p class="detail-lede">{localized.description}</p>
       {game.data.image && <img class="detail-cover" src={game.data.image} alt={`${localized.title} cover`} width="900" height="600" />}
       <div class="detail-actions">
-        {game.data.demoUrl && <a class="internal-demo-link" href={game.data.demoUrl}><Gamepad2 /> {t('projects.demo')} <ArrowUpRight /></a>}
+        {demoUrl && <a class="internal-demo-link" href={demoUrl}><Gamepad2 /> {t('projects.demo')} <ArrowUpRight /></a>}
         {game.data.url?.startsWith('http') && <a class="external-project-link" href={game.data.url} target="_blank" rel="noreferrer"><ExternalLink /> {t('games.zhihu')} <ArrowUpRight /></a>}
       </div>
       <div class="detail-body"><Content /></div>

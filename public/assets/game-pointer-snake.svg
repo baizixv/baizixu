@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="跟手贪吃蛇游戏封面">
+  <defs>
+    <radialGradient id="foodGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f3ca51" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#f3ca51" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect x="19" y="19" width="2" height="2" fill="#f4f1eb" fill-opacity="0.12" />
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1216" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0f1216" stop-opacity="0.92" />
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="600" fill="#0f1216" />
+  <rect width="900" height="600" fill="url(#dots)" />
+  <rect x="0" y="380" width="900" height="220" fill="url(#fade)" />
+
+  <!-- 食物：金色光点 -->
+  <g>
+    <circle cx="512" cy="352" r="26" fill="url(#foodGlow)" />
+    <circle cx="512" cy="352" r="9" fill="#f3ca51" />
+    <circle cx="268" cy="238" r="18" fill="url(#foodGlow)" />
+    <circle cx="268" cy="238" r="6" fill="#f3ca51" />
+    <circle cx="726" cy="410" r="20" fill="url(#foodGlow)" />
+    <circle cx="726" cy="410" r="7" fill="#f3ca51" />
+  </g>
+
+  <!-- 蛇身：由尾到头逐渐变大变亮 -->
+  <g>
+    <circle cx="110" cy="500" r="5" fill="#1c8460" />
+    <circle cx="165" cy="482" r="6" fill="#298e6a" />
+    <circle cx="218" cy="456" r="7" fill="#379970" />
+    <circle cx="264" cy="422" r="8" fill="#45a47e" />
+    <circle cx="302" cy="380" r="9" fill="#53af88" />
+    <circle cx="332" cy="334" r="10" fill="#61b992" />
+    <circle cx="356" cy="286" r="11" fill="#6fc49c" />
+    <circle cx="382" cy="240" r="12" fill="#7dcea6" />
+    <circle cx="418" cy="204" r="13" fill="#8bd8b0" />
+    <circle cx="462" cy="182" r="14" fill="#99e2ba" />
+    <circle cx="512" cy="178" r="15" fill="#a7ebc3" />
+    <circle cx="558" cy="190" r="16" fill="#b4f2c8" />
+    <circle cx="600" cy="214" r="17" fill="#c4face" />
+  </g>
+  <!-- 蛇头眼睛 -->
+  <g fill="#0b1a14">
+    <circle cx="607" cy="204" r="3.4" />
+    <circle cx="596" cy="226" r="3.4" />
+  </g>
+
+  <!-- 鼠标指针 -->
+  <g transform="translate(676 262) rotate(-8)">
+    <path d="M0 0 L0 54 L14 42 L23 62 L33 57 L24 38 L42 37 Z" fill="#f4f1eb" stroke="#0f1216" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  <text x="56" y="74" fill="#9aa3ab" font-family="DM Mono, monospace" font-size="14" letter-spacing="2.5">GAME LAB / IDLE ARCADE</text>
+  <text x="56" y="546" fill="#f4f1eb" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.02em">Pointer Snake</text>
+  <text x="56" y="574" fill="#9aa3ab" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.4">FOLLOW THE CURSOR · EAT · DON'T BITE YOURSELF</text>
+  <text x="846" y="556" fill="#c4face" font-family="Manrope, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="end">08</text>
+</svg>

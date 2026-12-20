@@ -21,6 +21,7 @@ const setupSite = () => {
   body.classList.toggle("dark", savedTheme === "dark");
   // 游戏独立页强制深色舞台（变量覆盖，不影响主题切换）。
   body.classList.toggle("lottery-game", Boolean(document.querySelector(".lottery-page")));
+  body.classList.toggle("snake-game", Boolean(document.querySelector(".snake-page")));
 
   const onThemeToggle = () => {
     body.classList.toggle("dark");

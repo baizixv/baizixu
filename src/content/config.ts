@@ -40,6 +40,7 @@ const entries = defineCollection({
         "lottery",
         "clothes",
         "showpage",
+        "snake",
       ])
       .optional(),
   }),

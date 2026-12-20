@@ -1,0 +1,110 @@
+---
+import { ArrowLeft, MousePointer2 } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { localizePath } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  locale: Lang;
+}
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const copy = isEn
+  ? {
+      pageTitle: 'Pointer Snake · Baizixu',
+      title: 'Pointer Snake',
+      description: 'A snake that chases your mouse pointer: eat the dots, get longer, avoid yourself.',
+      back: 'Back to the game',
+      eyebrow: 'GAME LAB / IDLE ARCADE',
+      headingTop: 'Pointer',
+      headingAccent: 'Snake',
+      lede: 'No keyboard. The head keeps crawling toward the cursor, and every golden dot makes it longer and faster. Steer wide around your own body and see how far you get.',
+      score: 'Score',
+      best: 'Best',
+      length: 'Length',
+      overlayTitle: 'Move the pointer to start',
+      overlayNote: 'The head keeps crawling toward the cursor. Space pauses the run.',
+      overlayScore: 'No keyboard needed',
+      action: 'Start',
+      hints: ['Move the pointer = steer', 'Space = pause', 'Bite yourself = game over'],
+      rulesEyebrow: 'HOW TO PLAY',
+      rulesTop: 'Move the mouse,',
+      rulesAccent: 'the snake follows.',
+      rules: [
+        'The head always walks toward the pointer at a fixed speed, so steering is really just choosing where the cursor sits. Stop moving and the snake settles right under it.',
+        'Each golden dot adds one segment and nudges the speed up. The body follows the exact path the head walked, so tight turns eventually cross your own tail.',
+        'Walls do not kill — the field is bounded and the snake is clamped inside it. The only way to lose is biting yourself. Your best score stays in this browser.',
+      ],
+    }
+  : {
+      pageTitle: '跟手贪吃蛇 · 白子诩',
+      title: '跟手贪吃蛇',
+      description: '蛇头跟着鼠标指针爬的贪吃蛇：吃到光点变长变快，绕开自己的身体。',
+      back: '返回游戏介绍',
+      eyebrow: 'GAME LAB / IDLE ARCADE',
+      headingTop: '跟手',
+      headingAccent: '贪吃蛇',
+      lede: '不用键盘。蛇头会一直朝鼠标指针爬，吃到金色光点就变长、变快；绕开自己的身体，看能吃到多少。',
+      score: '分数',
+      best: '最佳',
+      length: '长度',
+      overlayTitle: '移动鼠标，蛇就跟着走',
+      overlayNote: '蛇头会一直朝光标爬，吃到光点变长变快。空格暂停。',
+      overlayScore: '不需要键盘',
+      action: '开始',
+      hints: ['移动鼠标 = 转向', '空格 = 暂停', '咬到自己 = 结束'],
+      rulesEyebrow: 'HOW TO PLAY',
+      rulesTop: '鼠标去哪，',
+      rulesAccent: '蛇就去哪。',
+      rules: [
+        '蛇头以固定速度一直朝指针爬，所以转向其实就是决定光标停在哪。不动鼠标，蛇会停在光标正下方。',
+        '每吃一个金色光点，身体多一节，速度再快一点。身体严格沿着蛇头走过的轨迹排列，所以转弯太急、圈绕太小，迟早会咬到自己的尾巴。',
+        '撞墙不会死——场地有边界，蛇头会被挡在里面。唯一的失败方式是咬到自己。最佳成绩保存在这个浏览器里。',
+      ],
+    };
+---
+<Layout title={copy.pageTitle} description={copy.description}>
+  <main class="snake-page">
+    <div class="section-wrap snake-inner">
+      <a class="back-link" href={localizePath('/games/pointer-snake/', locale)}><ArrowLeft /> {copy.back}</a>
+      <header class="snake-header">
+        <div>
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <h1>{copy.headingTop}<br /><em>{copy.headingAccent}</em></h1>
+          <p>{copy.lede}</p>
+        </div>
+        <dl class="snake-stats">
+          <div><dt>{copy.score}</dt><dd id="snake-score">0</dd></div>
+          <div><dt>{copy.best}</dt><dd id="snake-best">0</dd></div>
+          <div><dt>{copy.length}</dt><dd id="snake-length">6</dd></div>
+        </dl>
+      </header>
+
+      <section class="snake-stage" id="snake-stage" aria-label={copy.title}>
+        <canvas class="snake-canvas" id="snake-canvas" width="900" height="540"></canvas>
+        <div class="snake-overlay" id="snake-overlay">
+          <span class="snake-overlay-icon"><MousePointer2 /></span>
+          <strong id="snake-overlay-title">{copy.overlayTitle}</strong>
+          <p id="snake-overlay-note">{copy.overlayNote}</p>
+          <span class="snake-overlay-score" id="snake-overlay-score">{copy.overlayScore}</span>
+          <button class="snake-button" id="snake-action" type="button">{copy.action}</button>
+        </div>
+      </section>
+
+      <p class="snake-hint">
+        {copy.hints.map((hint) => <span>{hint}</span>)}
+      </p>
+
+      <section class="snake-howto">
+        <div>
+          <p class="eyebrow">{copy.rulesEyebrow}</p>
+          <h2>{copy.rulesTop}<br /><em>{copy.rulesAccent}</em></h2>
+        </div>
+        <div>
+          {copy.rules.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+<script src="../../scripts/pages/pointer-snake.ts"></script>
