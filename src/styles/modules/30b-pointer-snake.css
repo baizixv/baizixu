@@ -35,11 +35,26 @@ body.snake-game .topbar { border-bottom-color: #2b3139; }
 .snake-button { margin-top: 6px; border: 0; background: var(--yellow); color: #1a1a1a; font-weight: 800; font-size: 14px; padding: 13px 28px; cursor: pointer; box-shadow: 0 10px 30px #f3ca5133; transition: transform 0.15s; }
 .snake-button:hover { transform: translateY(-2px); }
 
-.snake-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 14px 0 0; }
+.snake-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 10px 0 0; }
 .snake-hint { display: flex; flex-wrap: wrap; gap: 6px 24px; color: var(--muted); font: 11px/1.7 "DM Mono", monospace; letter-spacing: 0.06em; }
 .snake-hint span::before { content: "◆ "; color: var(--yellow); }
 
+/* 道具 HUD：加速 / 减速倒计时与盲盒提示 */
+.snake-hud { display: flex; align-items: center; gap: 10px; min-height: 28px; margin-top: 12px; }
+.snake-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--line); font: 11px/1 "DM Mono", monospace; letter-spacing: 0.06em; }
+.snake-chip[hidden] { display: none; }
+.snake-chip svg { width: 12px; height: 12px; }
+.snake-chip b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.snake-chip-boost { border-color: #ff8a3d; color: #ff8a3d; }
+.snake-chip-slow { border-color: #4ea7f0; color: #4ea7f0; }
+.snake-toast { margin-left: auto; font: 11px/1 "DM Mono", monospace; letter-spacing: 0.06em; color: var(--yellow); }
+.snake-toast[hidden] { display: none; }
+
 /* 模式切换：经典（撞到自己就结束） / 不死（撞到自己停住） */
+.snake-actions { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.snake-reset { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 11px/1 "DM Mono", monospace; letter-spacing: 0.08em; padding: 9px 13px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.snake-reset svg { width: 12px; height: 12px; }
+.snake-reset:hover { border-color: var(--ink); color: var(--ink); }
 .snake-modes { display: inline-flex; flex: 0 0 auto; border: 1px solid var(--line); }
 .snake-mode { border: 0; background: transparent; color: var(--muted); font: 11px/1 "DM Mono", monospace; letter-spacing: 0.08em; padding: 9px 14px; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .snake-mode + .snake-mode { border-left: 1px solid var(--line); }
@@ -68,5 +83,7 @@ body.snake-game .topbar { border-bottom-color: #2b3139; }
   .snake-stats dd { font-size: 22px; }
   .snake-hint { gap: 4px 16px; }
   .snake-bar { flex-wrap: wrap; }
+  .snake-hud { flex-wrap: wrap; gap: 8px; }
+  .snake-toast { margin-left: 0; }
   .snake-overlay p { font-size: 12px; }
 }

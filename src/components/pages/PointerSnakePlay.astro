@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, MousePointer2 } from 'lucide-astro';
+import { ArrowLeft, MousePointer2, RotateCcw, Snowflake, Zap } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
 import { localizePath } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
@@ -26,16 +26,20 @@ const copy = isEn
       overlayNote: 'The head keeps crawling forward and grows on golden dots. Space pauses.',
       overlayScore: 'No keyboard needed',
       action: 'Start',
-      hints: ['Move the pointer = steer', 'Space = pause'],
+      hints: ['Move the pointer = steer', 'Space = pause', 'R = reset'],
       modeLabel: 'Mode',
       modeDeath: 'Classic',
       modeNoDeath: 'No death',
+      reset: 'Reset',
+      boostChip: 'Boost',
+      slowChip: 'Slow',
       rulesEyebrow: 'HOW TO PLAY',
       rulesTop: 'Move the mouse,',
       rulesAccent: 'the snake follows.',
       rules: [
         'The head always crawls forward at a fixed speed. Moving the mouse turns it toward the cursor; let the mouse rest and it keeps going in the direction it already had, bouncing off the walls instead of stopping.',
         'Each golden dot adds one segment and nudges the speed up. The body follows the exact path the head walked, so tight turns eventually cross your own tail.',
+        'Every 9–14 seconds one timed special item appears; it blinks and vanishes after 10s. ×10 dot: +10 points and +2 segments. Boost: 8s at ×1.45 speed with double points. Slow: 8s at ×0.65 speed. Mystery box: randomly +15 points, a 6s boost, a 6s slow, or −4 segments. Boost and slow cancel each other, and the active ones count down under the field.',
         'Two modes. Classic (default) ends the run the moment you touch your own body — the overlay shows the score and Space restarts. No death freezes the snake where it is and shows a badge; move the pointer to lead it out. The choice is remembered in this browser, and your best score stays local too.',
       ],
     }
@@ -55,16 +59,20 @@ const copy = isEn
       overlayNote: '蛇头会一直朝前爬，吃到光点变长变快。空格暂停。',
       overlayScore: '不需要键盘',
       action: '开始',
-      hints: ['移动鼠标 = 转向', '空格 = 暂停'],
+      hints: ['移动鼠标 = 转向', '空格 = 暂停', 'R = 重置'],
       modeLabel: '模式',
       modeDeath: '经典',
       modeNoDeath: '不死',
+      reset: '重置',
+      boostChip: '加速',
+      slowChip: '减速',
       rulesEyebrow: 'HOW TO PLAY',
       rulesTop: '鼠标去哪，',
       rulesAccent: '蛇就去哪。',
       rules: [
         '蛇头以固定速度一直向前爬。移动鼠标，它就朝光标转向；鼠标停下，它不会停，而是保持当前方向继续前进，撞到边界会反弹回来。',
         '每吃一个金色光点，身体多一节，速度再快一点。身体严格沿着蛇头走过的轨迹排列，所以转弯太急、圈绕太小，就会碰到自己的身体。',
+        '场上每隔 9–14 秒会刷出一个限时特殊物品，10 秒后会闪烁消失。×10 大光点：+10 分、+2 节；加速：8 秒内速度 ×1.45 且得分 ×2；减速：8 秒内速度 ×0.65；盲盒：随机开出 +15 分、6 秒加速、6 秒减速或缩短 4 节。加速和减速会互相取消，生效中会在画布下方倒计时。',
         '两种模式：经典（默认）碰到自己就结束本局，遮罩显示分数，按空格再来一局；不死模式只是原地停住并提示「卡住了」，把鼠标移到空处就能带它出来。所选模式会记在这个浏览器里，最佳成绩也只存在本地。',
       ],
     };
@@ -98,13 +106,22 @@ const copy = isEn
         </div>
       </section>
 
+      <div class="snake-hud">
+        <span class="snake-chip snake-chip-boost" id="snake-effect-boost" hidden><Zap /> {copy.boostChip} <b id="snake-effect-boost-time"></b></span>
+        <span class="snake-chip snake-chip-slow" id="snake-effect-slow" hidden><Snowflake /> {copy.slowChip} <b id="snake-effect-slow-time"></b></span>
+        <span class="snake-toast" id="snake-toast" role="status" aria-live="polite" hidden></span>
+      </div>
+
       <p class="snake-bar">
         <span class="snake-hint">
           {copy.hints.map((hint) => <span>{hint}</span>)}
         </span>
-        <span class="snake-modes" role="group" aria-label={copy.modeLabel}>
-          <button class="snake-mode" type="button" data-snake-mode="death" aria-pressed="true">{copy.modeDeath}</button>
-          <button class="snake-mode" type="button" data-snake-mode="noDeath" aria-pressed="false">{copy.modeNoDeath}</button>
+        <span class="snake-actions">
+          <span class="snake-modes" role="group" aria-label={copy.modeLabel}>
+            <button class="snake-mode" type="button" data-snake-mode="death" aria-pressed="true">{copy.modeDeath}</button>
+            <button class="snake-mode" type="button" data-snake-mode="noDeath" aria-pressed="false">{copy.modeNoDeath}</button>
+          </span>
+          <button class="snake-reset" id="snake-reset" type="button"><RotateCcw /> {copy.reset}</button>
         </span>
       </p>
 

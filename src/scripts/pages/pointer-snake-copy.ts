@@ -15,6 +15,15 @@ export interface SnakeCopy {
   again: string;
   scoreWord: string;
   bestWord: string;
+  boostChip: string;
+  slowChip: string;
+  toastX10: string;
+  toastBoost: string;
+  toastSlow: string;
+  boxScore: string;
+  boxBoost: string;
+  boxSlow: string;
+  boxShrink: string;
 }
 
 const zh: SnakeCopy = {
@@ -32,6 +41,15 @@ const zh: SnakeCopy = {
   again: "再来一局",
   scoreWord: "分数",
   bestWord: "最佳",
+  boostChip: "加速",
+  slowChip: "减速",
+  toastX10: "×10 光点 +10 分",
+  toastBoost: "加速 8 秒 · 得分 ×2",
+  toastSlow: "减速 8 秒",
+  boxScore: "盲盒：+15 分",
+  boxBoost: "盲盒：加速 6 秒",
+  boxSlow: "盲盒：减速 6 秒",
+  boxShrink: "盲盒：缩短 4 节",
 };
 
 const en: SnakeCopy = {
@@ -49,6 +67,15 @@ const en: SnakeCopy = {
   again: "Play again",
   scoreWord: "Score",
   bestWord: "Best",
+  boostChip: "Boost",
+  slowChip: "Slow",
+  toastX10: "×10 dot +10",
+  toastBoost: "Boost 8s · double score",
+  toastSlow: "Slow 8s",
+  boxScore: "Mystery box: +15",
+  boxBoost: "Mystery box: boost 6s",
+  boxSlow: "Mystery box: slow 6s",
+  boxShrink: "Mystery box: −4 segments",
 };
 
 export const snakeCopy = (isEn: boolean): SnakeCopy => (isEn ? en : zh);
