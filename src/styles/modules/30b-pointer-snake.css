@@ -38,6 +38,10 @@ body.snake-game .topbar { border-bottom-color: #2b3139; }
 .snake-hint { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 14px 0 0; color: var(--muted); font: 11px/1.7 "DM Mono", monospace; letter-spacing: 0.06em; }
 .snake-hint span::before { content: "◆ "; color: var(--yellow); }
 
+/* 不死模式：撞到自己时只停下来，不结束 */
+.snake-stall { position: absolute; left: 14px; top: 14px; margin: 0; padding: 7px 12px; border: 1px solid var(--yellow); background: #0b0e12d0; color: var(--yellow); font: 11px/1.4 "DM Mono", monospace; letter-spacing: 0.06em; }
+.snake-stall[hidden] { display: none; }
+
 .snake-howto { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; padding-top: 42px; border-top: 1px solid var(--line); }
 .snake-howto h2 { margin: 8px 0 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; letter-spacing: -0.04em; }
 .snake-howto h2 em { color: var(--yellow); font-style: normal; }

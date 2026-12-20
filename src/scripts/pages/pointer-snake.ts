@@ -1,11 +1,11 @@
 import { readStorage, writeStorage } from "../../lib/storage";
 import { snakeCopy } from "./pointer-snake-copy";
-import { clamp, drawScene, HEAD_R, FOOD_R, mix, radiusAt, type Food, type Point } from "./pointer-snake-render";
+import { POINTER_IDLE_MS, reflectOffWall, sampleBody, spawnFood, trimTrail, TURN_RATE } from "./pointer-snake-motion";
+import { clamp, drawScene, HEAD_R, FOOD_R, radiusAt, type Food, type Point } from "./pointer-snake-render";
 
-/** 跟手贪吃蛇：蛇头始终朝鼠标指针爬，撞到自己就结束。无键盘操作，适合随手玩两分钟。 */
+/** 跟手贪吃蛇：蛇头一直向前爬，鼠标只管转向；不死模式，撞到自己只会停住。 */
 
 const BEST_KEY = "bai-pointer-snake-best";
-const SPACING = 11;
 const BASE_SPEED = 165;
 const MAX_SPEED = 400;
 const SPEED_STEP = 5;
@@ -13,7 +13,7 @@ const START_SEGMENTS = 6;
 const FOOD_COUNT = 3;
 const NECK_SKIP = 5;
 
-type State = "idle" | "running" | "paused" | "over";
+type State = "idle" | "running" | "paused";
 
 const stage = document.querySelector<HTMLElement>("#snake-stage");
 const canvas = document.querySelector<HTMLCanvasElement>("#snake-canvas");
@@ -25,6 +25,7 @@ const actionButton = document.querySelector<HTMLButtonElement>("#snake-action");
 const scoreOutput = document.querySelector<HTMLElement>("#snake-score");
 const bestOutput = document.querySelector<HTMLElement>("#snake-best");
 const lengthOutput = document.querySelector<HTMLElement>("#snake-length");
+const stallNotice = document.querySelector<HTMLElement>("#snake-stall");
 const ctx = canvas?.getContext("2d") ?? null;
 
 if (stage && canvas && ctx && overlay) {
@@ -44,7 +45,10 @@ if (stage && canvas && ctx && overlay) {
   let score = 0;
   let speed = BASE_SPEED;
   let facing: Point = { x: 1, y: 0 };
+  let angle = 0;
+  let pointerAt = -Infinity;
   let hasPointer = false;
+  let stalled = false;
   let best = readStorage<number>(BEST_KEY, 0);
 
   const render = (now: number) =>
@@ -56,54 +60,9 @@ if (stage && canvas && ctx && overlay) {
     if (lengthOutput) lengthOutput.textContent = String(segments);
   };
 
-  const spawnFood = (): Food => {
-    const margin = 34;
-    for (let attempt = 0; attempt < 40; attempt += 1) {
-      const point = {
-        x: margin + Math.random() * Math.max(1, width - margin * 2),
-        y: margin + Math.random() * Math.max(1, height - margin * 2),
-        phase: Math.random() * Math.PI * 2,
-      };
-      if (Math.hypot(point.x - head.x, point.y - head.y) > 70) return point;
-    }
-    return { x: width / 2, y: height / 2, phase: 0 };
-  };
-
-  /** 把蛇头与历史轨迹按固定间距采样成身体各节坐标。 */
-  const sampleBody = (): Point[] => {
-    const points: Point[] = [{ x: head.x, y: head.y }];
-    let walked = 0;
-    let needed = SPACING;
-    let prev = head;
-    for (let i = 0; i < trail.length && points.length < segments; i += 1) {
-      const current = trail[i];
-      const step = Math.hypot(current.x - prev.x, current.y - prev.y);
-      if (step <= 1e-6) continue;
-      while (walked + step >= needed && points.length < segments) {
-        const t = (needed - walked) / step;
-        points.push({ x: mix(prev.x, current.x, t), y: mix(prev.y, current.y, t) });
-        needed += SPACING;
-      }
-      walked += step;
-      prev = current;
-    }
-    while (points.length < segments) points.push({ ...points[points.length - 1] });
-    return points;
-  };
-
-  const trimTrail = () => {
-    const limit = segments * SPACING + 60;
-    let walked = 0;
-    let prev = head;
-    for (let i = 0; i < trail.length; i += 1) {
-      walked += Math.hypot(trail[i].x - prev.x, trail[i].y - prev.y);
-      prev = trail[i];
-      if (walked > limit) {
-        trail.length = i + 1;
-        return;
-      }
-    }
-  };
+  const spawn = () => spawnFood(width, height, head);
+  const rebuildBody = () => sampleBody(head, trail, segments);
+  const pruneTrail = () => trimTrail(head, trail, segments);
 
   const resetSnake = () => {
     segments = START_SEGMENTS;
@@ -112,11 +71,13 @@ if (stage && canvas && ctx && overlay) {
     head = { x: width * 0.5, y: height * 0.55 };
     if (!hasPointer) target = { x: head.x + 1, y: head.y };
     trail = Array.from({ length: 160 }, (_, i) => ({ x: head.x - i * 3, y: head.y }));
+    angle = 0;
     facing = { x: 1, y: 0 };
     foods = [];
-    for (let i = 0; i < FOOD_COUNT; i += 1) foods.push(spawnFood());
-    body = sampleBody();
+    for (let i = 0; i < FOOD_COUNT; i += 1) foods.push(spawn());
+    body = rebuildBody();
     syncStats();
+    setStalled(false);
   };
 
   const setOverlay = (title: string, note: string, hint: string, action: string) => {
@@ -133,8 +94,14 @@ if (stage && canvas && ctx && overlay) {
       return;
     }
     if (state === "idle") setOverlay(copy.idleTitle, copy.idleNote, copy.idleScore, copy.start);
-    else if (state === "paused") setOverlay(copy.paused, copy.pausedNote, copy.pausedScore, copy.resume);
-    else setOverlay(copy.over, copy.overNote, `${copy.scoreWord} ${score} · ${copy.bestWord} ${best}`, copy.again);
+    else setOverlay(copy.paused, copy.pausedNote, copy.pausedScore, copy.resume);
+  };
+
+  /** 不死模式：撞到自己时只是停下来，不结束游戏。 */
+  const setStalled = (next: boolean) => {
+    if (stalled === next) return;
+    stalled = next;
+    if (stallNotice) stallNotice.hidden = !next;
   };
 
   const stopLoop = () => {
@@ -143,43 +110,56 @@ if (stage && canvas && ctx && overlay) {
     lastTime = 0;
   };
 
-  const step = (dt: number) => {
-    const dx = target.x - head.x;
-    const dy = target.y - head.y;
-    const distance = Math.hypot(dx, dy);
-    if (distance > 0.6) {
-      const move = Math.min(speed * dt, distance);
-      facing = { x: dx / distance, y: dy / distance };
-      head.x += facing.x * move;
-      head.y += facing.y * move;
+  const step = (dt: number, now: number) => {
+    // 鼠标移动时朝指针转向；鼠标停下后不再转向，蛇保持当前方向一直向前。
+    if (now - pointerAt < POINTER_IDLE_MS) {
+      const desired = Math.atan2(target.y - head.y, target.x - head.x);
+      const turn = Math.atan2(Math.sin(desired - angle), Math.cos(desired - angle));
+      angle += clamp(turn, -TURN_RATE * dt, TURN_RATE * dt);
     }
-    head.x = clamp(head.x, HEAD_R, width - HEAD_R);
-    head.y = clamp(head.y, HEAD_R, height - HEAD_R);
+    const from = { x: head.x, y: head.y };
+    head.x += Math.cos(angle) * speed * dt;
+    head.y += Math.sin(angle) * speed * dt;
+    // 边界反弹：保留沿墙分量，法向反向，避免正撞时原路返回咬到自己。
+    if (head.x < HEAD_R || head.x > width - HEAD_R) {
+      angle = reflectOffWall(Math.sin(angle), head.x < HEAD_R ? 1 : -1, true);
+      head.x = clamp(head.x, HEAD_R, width - HEAD_R);
+    }
+    if (head.y < HEAD_R || head.y > height - HEAD_R) {
+      angle = reflectOffWall(Math.cos(angle), head.y < HEAD_R ? 1 : -1, false);
+      head.y = clamp(head.y, HEAD_R, height - HEAD_R);
+    }
+    facing = { x: Math.cos(angle), y: Math.sin(angle) };
+
+    // 撞到自己的身体：退回去原地停住，不死亡。移动鼠标把方向带开就会继续爬。
+    const blocked = body.some((point, index) => {
+      if (index < NECK_SKIP) return false;
+      return Math.hypot(point.x - head.x, point.y - head.y) < HEAD_R * 0.72 + radiusAt(segments, index);
+    });
+    if (blocked) {
+      head.x = from.x;
+      head.y = from.y;
+      setStalled(true);
+      return;
+    }
+    setStalled(false);
+
     trail.unshift({ x: head.x, y: head.y });
-    trimTrail();
-    body = sampleBody();
+    pruneTrail();
+    body = rebuildBody();
 
     for (let i = 0; i < foods.length; i += 1) {
       if (Math.hypot(foods[i].x - head.x, foods[i].y - head.y) < HEAD_R + FOOD_R) {
         score += 1;
         segments += 1;
         speed = Math.min(MAX_SPEED, BASE_SPEED + score * SPEED_STEP);
-        foods[i] = spawnFood();
+        foods[i] = spawn();
         if (score > best) {
           best = score;
           writeStorage(BEST_KEY, best);
         }
-        body = sampleBody();
+        body = rebuildBody();
         syncStats();
-      }
-    }
-
-    for (let i = NECK_SKIP; i < body.length; i += 1) {
-      if (Math.hypot(body[i].x - head.x, body[i].y - head.y) < HEAD_R * 0.72 + radiusAt(segments, i)) {
-        state = "over";
-        stopLoop();
-        showState();
-        return;
       }
     }
   };
@@ -188,8 +168,8 @@ if (stage && canvas && ctx && overlay) {
     raf = requestAnimationFrame(frame);
     const dt = lastTime ? Math.min(0.04, (now - lastTime) / 1000) : 0;
     lastTime = now;
-    if (state === "running") step(dt);
-    if (state === "running" || state === "over") render(now);
+    if (state === "running") step(dt, now);
+    if (state === "running") render(now);
   };
 
   const startLoop = () => {
@@ -198,7 +178,7 @@ if (stage && canvas && ctx && overlay) {
   };
 
   const begin = () => {
-    if (state === "over" || state === "idle") resetSnake();
+    if (state === "idle") resetSnake();
     state = "running";
     showState();
     startLoop();
@@ -237,7 +217,7 @@ if (stage && canvas && ctx && overlay) {
       target = scale(target);
       trail = trail.map(scale);
       foods = foods.map((food) => ({ ...scale(food), phase: food.phase }));
-      body = sampleBody();
+      body = rebuildBody();
     } else {
       resetSnake();
     }
@@ -253,14 +233,16 @@ if (stage && canvas && ctx && overlay) {
   };
 
   stage.addEventListener("pointermove", (event) => {
-    if (state === "paused" || state === "over") return;
+    if (state === "paused") return;
     target = pointAt(event);
+    pointerAt = performance.now();
     hasPointer = true;
     if (state === "idle") begin();
   });
   stage.addEventListener("pointerdown", (event) => {
     if ((event.target as HTMLElement).closest("button")) return;
     target = pointAt(event);
+    pointerAt = performance.now();
     hasPointer = true;
     if (state === "idle") begin();
   });
@@ -271,14 +253,14 @@ if (stage && canvas && ctx && overlay) {
   window.addEventListener("keydown", (event) => {
     if (event.code !== "Space") return;
     event.preventDefault();
-    if (state === "over") begin();
-    else togglePause();
+    togglePause();
   });
   document.addEventListener("visibilitychange", () => {
     lastTime = 0;
     if (document.hidden && state === "running") togglePause();
   });
   new ResizeObserver(resize).observe(canvas);
+  if (stallNotice) stallNotice.textContent = copy.stalled;
   resize();
   showState();
   syncStats();
