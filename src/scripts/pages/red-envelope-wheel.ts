@@ -166,8 +166,7 @@ if (canvas && spinButton) {
   const spin = () => {
     if (spinning) return;
     setBusy(true);
-    items = shuffle([...AMOUNTS, THANKS]);
-    drawWheel();
+    // 顺序只在打开页面时打乱一次，抽奖过程中保持不变。
     const target = Math.floor(Math.random() * items.length);
     const segDeg = 360 / items.length;
     const targetAngle = (((-(target * segDeg + segDeg / 2)) % 360) + 360) % 360;
