@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="红包轮盘游戏封面">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#3b140d" />
+      <stop offset="100%" stop-color="#1d0b08" />
+    </radialGradient>
+    <radialGradient id="hub" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#fff2b8" />
+      <stop offset="100%" stop-color="#f0a323" />
+    </radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect x="19" y="19" width="2" height="2" fill="#fff4dc" fill-opacity="0.1" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="600" fill="url(#bg)" />
+  <rect width="900" height="600" fill="url(#dots)" />
+
+  <text x="44" y="58" font-family="DM Mono, monospace" font-size="13" letter-spacing="4" fill="#f3ca51">LUCKY WHEEL / 11</text>
+  <text x="856" y="58" text-anchor="end" font-family="DM Mono, monospace" font-size="13" letter-spacing="4" fill="#f3ca51">¥5 — ¥300</text>
+
+  <!-- 指针 -->
+  <polygon points="450,72 430,108 470,108" fill="#f3ca51" stroke="#2a0d0a" stroke-width="4" />
+
+  <!-- 轮盘 -->
+    <path d="M 450 322 L 450.0 117.0 A 205 205 0 0 1 560.8 149.5 Z" fill="#c8321f" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 560.8 149.5 A 205 205 0 0 1 636.5 236.8 Z" fill="#f0a323" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 636.5 236.8 A 205 205 0 0 1 652.9 351.2 Z" fill="#8f1f14" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 652.9 351.2 A 205 205 0 0 1 604.9 456.2 Z" fill="#c8321f" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 604.9 456.2 A 205 205 0 0 1 507.8 518.7 Z" fill="#f0a323" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 507.8 518.7 A 205 205 0 0 1 392.2 518.7 Z" fill="#8f1f14" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 392.2 518.7 A 205 205 0 0 1 295.1 456.2 Z" fill="#c8321f" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 295.1 456.2 A 205 205 0 0 1 247.1 351.2 Z" fill="#f0a323" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 247.1 351.2 A 205 205 0 0 1 263.5 236.8 Z" fill="#8f1f14" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 263.5 236.8 A 205 205 0 0 1 339.2 149.5 Z" fill="#c8321f" stroke="#2a0d0a" stroke-width="3" />
+    <path d="M 450 322 L 339.2 149.5 A 205 205 0 0 1 450.0 117.0 Z" fill="#f0a323" stroke="#2a0d0a" stroke-width="3" />
+  <circle cx="450" cy="322" r="205" fill="none" stroke="#f3ca51" stroke-width="10" />
+    <circle cx="450.0" cy="127.0" r="3" fill="#fff1c2" />
+    <circle cx="555.4" cy="158.0" r="3" fill="#fff1c2" />
+    <circle cx="627.4" cy="241.0" r="3" fill="#fff1c2" />
+    <circle cx="643.0" cy="349.8" r="3" fill="#fff1c2" />
+    <circle cx="597.4" cy="449.7" r="3" fill="#fff1c2" />
+    <circle cx="504.9" cy="509.1" r="3" fill="#fff1c2" />
+    <circle cx="395.1" cy="509.1" r="3" fill="#fff1c2" />
+    <circle cx="302.6" cy="449.7" r="3" fill="#fff1c2" />
+    <circle cx="257.0" cy="349.8" r="3" fill="#fff1c2" />
+    <circle cx="272.6" cy="241.0" r="3" fill="#fff1c2" />
+    <circle cx="344.6" cy="158.0" r="3" fill="#fff1c2" />
+    <g transform="translate(450 322) rotate(-73.6)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">50 元</text></g>
+    <g transform="translate(450 322) rotate(-40.9)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#2a1608">谢谢参与</text></g>
+    <g transform="translate(450 322) rotate(-8.2)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">5 元</text></g>
+    <g transform="translate(450 322) rotate(24.5)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">300 元</text></g>
+    <g transform="translate(450 322) rotate(57.3)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#2a1608">20 元</text></g>
+    <g transform="translate(450 322) rotate(90.0)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">88 元</text></g>
+    <g transform="translate(450 322) rotate(122.7)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">10 元</text></g>
+    <g transform="translate(450 322) rotate(155.5)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#2a1608">150 元</text></g>
+    <g transform="translate(450 322) rotate(188.2)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">66 元</text></g>
+    <g transform="translate(450 322) rotate(220.9)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#fff4dc">30 元</text></g>
+    <g transform="translate(450 322) rotate(253.6)"><text x="179" y="0" text-anchor="end" dominant-baseline="middle" font-family="Manrope, Noto Sans SC, sans-serif" font-weight="800" font-size="16" fill="#2a1608">100 元</text></g>
+
+  <circle cx="450" cy="322" r="48" fill="url(#hub)" stroke="#2a0d0a" stroke-width="5" />
+  <text x="450" y="324" text-anchor="middle" dominant-baseline="middle" font-family="Noto Serif SC, serif" font-weight="900" font-size="46" fill="#7a1a10">福</text>
+
+  <text x="44" y="556" font-family="DM Mono, monospace" font-size="13" letter-spacing="3" fill="#f4f1eb" fill-opacity="0.72">10 AMOUNTS + 1 THANKS · RESHUFFLED EVERY SPIN</text>
+  <text x="856" y="556" text-anchor="end" font-family="Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#f3ca51">红包轮盘</text>
+</svg>

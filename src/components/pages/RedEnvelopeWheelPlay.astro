@@ -1,0 +1,66 @@
+---
+import { ArrowLeft, Gift, RotateCcw, Sparkles } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { localizePath } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+import { redEnvelopeCopy } from '@/scripts/pages/red-envelope-wheel-copy';
+
+interface Props {
+  locale: Lang;
+}
+const { locale } = Astro.props;
+const copy = redEnvelopeCopy(locale === 'en');
+---
+<Layout title={copy.pageTitle} description={copy.description}>
+  <main class="wheel-page section-wrap">
+    <a class="back-link" href={localizePath('/games/red-envelope-wheel/', locale)}><ArrowLeft /> {copy.back}</a>
+    <header class="wheel-header">
+      <div>
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.headingTop}<br /><em>{copy.headingAccent}</em></h1>
+        <p>{copy.lede}</p>
+      </div>
+      <dl class="wheel-stats">
+        <div><dt>{copy.spinsLabel}</dt><dd id="wheel-spins">0</dd></div>
+        <div><dt>{copy.winsLabel}</dt><dd id="wheel-wins">0</dd></div>
+        <div><dt>{copy.totalLabel}</dt><dd id="wheel-total">¥0</dd></div>
+      </dl>
+    </header>
+
+    <section class="wheel-stage">
+      <div class="wheel-stage-board">
+        <div class="wheel-disc">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas class="wheel-canvas" id="wheel-canvas" width="640" height="640" role="img" aria-label={copy.boardLabel}></canvas>
+          <span class="wheel-hub" aria-hidden="true">{copy.hubText}</span>
+        </div>
+      </div>
+      <div class="wheel-result" id="wheel-result" data-state="ready" role="status" aria-live="polite">
+        <span class="wheel-result-icon"><Gift /></span>
+        <div>
+          <strong id="wheel-result-title">{copy.readyTitle}</strong>
+          <p id="wheel-result-note">{copy.readyNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="wheel-bar">
+      <span class="wheel-hint"><Sparkles /> {copy.hintLine}</span>
+      <span class="wheel-actions">
+        <button class="wheel-reset" id="wheel-reset" type="button"><RotateCcw /> {copy.reset}</button>
+        <button class="wheel-button" id="wheel-spin" type="button"><span id="wheel-spin-label">{copy.spin}</span></button>
+      </span>
+    </p>
+
+    <section class="wheel-howto">
+      <div>
+        <p class="eyebrow">{copy.rulesEyebrow}</p>
+        <h2>{copy.rulesTop}<br /><em>{copy.rulesAccent}</em></h2>
+      </div>
+      <div>
+        {copy.rules.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+  </main>
+</Layout>
+<script src="../../scripts/pages/red-envelope-wheel.ts"></script>
