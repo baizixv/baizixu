@@ -29,7 +29,7 @@ const copy = redEnvelopeCopy(locale === 'en');
 
     <section class="wheel-stage">
       <div class="wheel-stage-board">
-        <div class="wheel-disc">
+        <div class="wheel-disc" id="wheel-disc" role="button" tabindex="0" aria-label={copy.discLabel}>
           <div class="wheel-pointer" aria-hidden="true"></div>
           <canvas class="wheel-canvas" id="wheel-canvas" width="640" height="640" role="img" aria-label={copy.boardLabel}></canvas>
           <span class="wheel-hub" aria-hidden="true">{copy.hubText}</span>

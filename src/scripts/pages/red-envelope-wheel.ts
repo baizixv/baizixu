@@ -9,7 +9,10 @@ type Item = number;
 const STORAGE_KEY = "bai-red-envelope-wheel";
 const SIZE = 640;
 const COLORS = ["#c8321f", "#f0a323", "#8f1f14"];
-const TURNS = 6;
+const TURNS = 8;
+const SPIN_MS = 5200;
+/** 先快后慢：easeOutExpo，最后阶段几乎是在慢慢蹭停。 */
+const SPIN_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 interface WheelStats {
   spins: number;
@@ -18,6 +21,7 @@ interface WheelStats {
 }
 
 const canvas = document.querySelector<HTMLCanvasElement>("#wheel-canvas");
+const disc = document.querySelector<HTMLElement>("#wheel-disc");
 const spinButton = document.querySelector<HTMLButtonElement>("#wheel-spin");
 const spinLabel = document.querySelector<HTMLElement>("#wheel-spin-label");
 const resetButton = document.querySelector<HTMLButtonElement>("#wheel-reset");
@@ -32,7 +36,7 @@ if (canvas && spinButton) {
   const copy = redEnvelopeCopy(document.documentElement.lang === "en");
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const spinMs = reduced ? 450 : 4200;
+  const spinMs = reduced ? 450 : SPIN_MS;
 
   const readStats = (): WheelStats => {
     const raw = readStorage<Partial<WheelStats> | null>(STORAGE_KEY, null);
@@ -134,6 +138,8 @@ if (canvas && spinButton) {
     spinning = busy;
     spinButton.disabled = busy;
     spinButton.setAttribute("aria-busy", String(busy));
+    disc?.setAttribute("aria-busy", String(busy));
+    disc?.setAttribute("aria-disabled", String(busy));
     if (spinLabel) spinLabel.textContent = busy ? copy.spinning : copy.spin;
   };
 
@@ -168,7 +174,7 @@ if (canvas && spinButton) {
     const current = ((rotation % 360) + 360) % 360;
     const delta = (((targetAngle - current) % 360) + 360) % 360;
     rotation += (reduced ? 0 : TURNS) * 360 + delta;
-    canvas.style.transition = `transform ${spinMs}ms cubic-bezier(0.17, 0.67, 0.16, 1)`;
+    canvas.style.transition = `transform ${spinMs}ms ${SPIN_EASING}`;
     canvas.style.transform = `rotate(${rotation}deg)`;
     window.clearTimeout(timer);
     timer = window.setTimeout(() => finish(items[target]), spinMs + 80);
@@ -184,6 +190,12 @@ if (canvas && spinButton) {
   };
 
   spinButton.addEventListener("click", spin);
+  disc?.addEventListener("click", spin);
+  disc?.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    spin();
+  });
   resetButton?.addEventListener("click", resetStats);
   drawWheel();
   renderStats();

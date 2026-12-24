@@ -8,6 +8,7 @@ export interface WheelCopy {
   headingAccent: string;
   lede: string;
   boardLabel: string;
+  discLabel: string;
   hubText: string;
   spin: string;
   spinning: string;
@@ -39,11 +40,12 @@ const zh: WheelCopy = {
   headingAccent: "红包轮盘",
   lede: "过年发红包前先转一下：10 个金额（5 元到 300 元）加上 1 个「谢谢参与」，转盘等分成 11 块。每次抽奖前顺序都会重新打乱，指针停在哪一块，全凭运气。",
   boardLabel: "红包轮盘",
+  discLabel: "点击轮盘开始抽奖",
   hubText: "福",
   spin: "转一下",
   spinning: "转动中…",
   reset: "清空记录",
-  hintLine: "11 个等分扇形 · 每次抽奖前重新打乱",
+  hintLine: "点轮盘或按钮都能转 · 每次抽奖前重新打乱",
   spinsLabel: "已抽",
   winsLabel: "中红包",
   totalLabel: "累计",
@@ -59,7 +61,7 @@ const zh: WheelCopy = {
   rulesTop: "转盘怎么转，",
   rulesAccent: "红包怎么发。",
   rules: [
-    "转盘等分成 11 块：10 个金额分别是 5、10、20、30、50、66、88、100、150、300 元，另外 1 块是「谢谢参与」。",
+    "转盘等分成 11 块：10 个金额分别是 5、10、20、30、50、66、88、100、150、300 元，另外 1 块是「谢谢参与」。点轮盘本身或者下面的按钮都可以开始转动，轮盘会先快后慢地停下来。",
     "每次按下「转一下」之前，11 个奖项都会重新随机打乱，所以没有固定的「大奖位」。结果由随机数决定，指针落在每一块的概率都是 1/11，约 9.09%。",
     "抽到金额会记入本页的累计统计：已抽次数、中红包次数和累计金额，只保存在你自己的浏览器里，不会上传。",
     "转盘只是过年发红包时的小道具：金额和概率都是公开的，抽到什么发什么，图个热闹。",
@@ -75,11 +77,12 @@ const en: WheelCopy = {
   headingAccent: "lucky wheel",
   lede: "Spin before handing out New Year red envelopes: ten amounts from ¥5 to ¥300 plus one “no prize” slice, split into 11 equal wedges. The order is reshuffled before every spin — where the pointer lands is pure luck.",
   boardLabel: "Red envelope wheel",
+  discLabel: "Click the wheel to spin",
   hubText: "福",
   spin: "Spin",
   spinning: "Spinning…",
   reset: "Clear record",
-  hintLine: "11 equal wedges · reshuffled before every spin",
+  hintLine: "Click the wheel or the button · reshuffled before every spin",
   spinsLabel: "Spins",
   winsLabel: "Wins",
   totalLabel: "Total",
@@ -95,7 +98,7 @@ const en: WheelCopy = {
   rulesTop: "How the wheel spins,",
   rulesAccent: "how the money goes.",
   rules: [
-    "The wheel is split into 11 equal wedges: ten amounts — 5, 10, 20, 30, 50, 66, 88, 100, 150 and 300 yuan — plus one “no prize” wedge.",
+    "The wheel is split into 11 equal wedges: ten amounts — 5, 10, 20, 30, 50, 66, 88, 100, 150 and 300 yuan — plus one “no prize” wedge. Click the wheel itself or the button below to spin: it starts fast and slows down gradually before stopping.",
     "Before every spin the eleven prizes are shuffled at random, so there is no fixed jackpot position. The result comes from a random number: each wedge has a 1/11 chance, about 9.09%.",
     "Wins are tallied on this page — spins, wins and total amount — and stored only in your own browser. Nothing is uploaded.",
     "The wheel is just a prop for handing out New Year red envelopes: the amounts and odds are public, and whatever it lands on is the envelope you give.",

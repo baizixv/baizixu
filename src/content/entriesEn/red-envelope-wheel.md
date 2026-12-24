@@ -7,7 +7,7 @@ status: Live
 
 ## How to play
 
-Press Spin, the wheel turns, and wherever the pointer stops is your draw for this round:
+Click the wheel itself or press the Spin button below: it spins fast at first, slows down gradually, and wherever the pointer stops is your draw for this round:
 
 - Ten amounts: 5, 10, 20, 30, 50, 66, 88, 100, 150 and 300 yuan
 - One "no prize" wedge
