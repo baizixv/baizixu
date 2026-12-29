@@ -55,31 +55,31 @@ const [current, localizedArticles, localizedIdeas, localizedProjects, localizedT
 <Layout title={title} description={description}>
   <main class="stage" id="top" data-stage>
     <div class="stage-panels">
-      <section class="stage-panel stage-panel-home" data-panel="now" aria-label={t('nav.now')}>
+      <section class="stage-panel stage-panel-home is-active" data-panel="now" aria-label={t('nav.now')}>
         <Hero locale={locale} current={current} stats={stats} />
       </section>
-      <div class="stage-panel" data-panel="projects" hidden>
+      <div class="stage-panel" data-panel="projects">
         <ProjectsSection locale={locale} projects={localizedProjects} />
       </div>
-      <div class="stage-panel" data-panel="games" hidden>
+      <div class="stage-panel" data-panel="games">
         <GamesSection locale={locale} games={localizedGames} />
       </div>
-      <div class="stage-panel" data-panel="library" hidden>
+      <div class="stage-panel" data-panel="library">
         <MediaLibrarySection locale={locale} media={localizedMedia} />
       </div>
-      <div class="stage-panel" data-panel="tools" hidden>
+      <div class="stage-panel" data-panel="tools">
         <ToolsSection locale={locale} tools={localizedTools} />
       </div>
-      <div class="stage-panel" data-panel="bookmarks" hidden>
+      <div class="stage-panel" data-panel="bookmarks">
         <LibrarySection locale={locale} bookmarks={localizedBookmarks} />
       </div>
-      <div class="stage-panel" data-panel="writing" hidden>
+      <div class="stage-panel" data-panel="writing">
         <WritingSection locale={locale} articles={localizedArticles} />
       </div>
-      <div class="stage-panel" data-panel="ideas" hidden>
+      <div class="stage-panel" data-panel="ideas">
         <IdeasSection locale={locale} ideas={localizedIdeas} />
       </div>
-      <div class="stage-panel" data-panel="about" hidden>
+      <div class="stage-panel" data-panel="about">
         <AboutSection locale={locale} />
         <ClosingCta locale={locale} />
       </div>
@@ -97,16 +97,31 @@ const [current, localizedArticles, localizedIdeas, localizedProjects, localizedT
         return allowed.has(hash) ? hash : 'now';
       };
       const state = { current: '', target: '', animate: false };
+      const scrollTops = new Array(panels.length).fill(0);
       const render = () => {
         const id = state.target;
         const animate = state.animate;
         if (!allowed.has(id)) return;
+        if (state.current && state.current !== id) {
+          panels.forEach((panel, index) => {
+            if (panel.getAttribute('data-panel') === state.current && panel instanceof HTMLElement) {
+              scrollTops[index] = panel.scrollTop;
+            }
+          });
+        }
         state.current = id;
-        panels.forEach((panel) => {
+        panels.forEach((panel, index) => {
           const active = panel.getAttribute('data-panel') === id;
-          panel.toggleAttribute('hidden', !active);
+          panel.classList.toggle('is-active', active);
+          if (active) {
+            panel.removeAttribute('aria-hidden');
+            panel.removeAttribute('inert');
+          } else {
+            panel.setAttribute('aria-hidden', 'true');
+            panel.setAttribute('inert', '');
+          }
           if (active && panel instanceof HTMLElement) {
-            panel.scrollTop = 0;
+            panel.scrollTop = scrollTops[index];
             if (animate) {
               panel.classList.remove('panel-enter');
               void panel.getBoundingClientRect();

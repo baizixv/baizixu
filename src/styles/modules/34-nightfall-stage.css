@@ -31,6 +31,7 @@ body[data-atmosphere="ideas"] { --ambient-glow-a: rgba(228, 191, 112, 0.28); }
   height: 100%;
 }
 .stage-panel {
+  display: none;
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
@@ -39,15 +40,15 @@ body[data-atmosphere="ideas"] { --ambient-glow-a: rgba(228, 191, 112, 0.28); }
   scrollbar-width: thin;
   scrollbar-color: rgba(206, 230, 222, 0.28) transparent;
 }
+.stage-panel.is-active {
+  display: block;
+}
 .stage-panel::-webkit-scrollbar {
   width: 5px;
 }
 .stage-panel::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: rgba(206, 230, 222, 0.24);
-}
-.stage-panel[hidden] {
-  display: none !important;
 }
 .stage-panel.panel-enter {
   animation: panel-enter 0.5s var(--ease) both;

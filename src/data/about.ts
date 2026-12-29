@@ -24,6 +24,7 @@ const zh = {
     { name: '个人网站 2.0', detail: '内容系统与视觉改版', status: '进行中', percent: 82, color: 'blue' }
   ],
   releases: [
+    { version: 'v1.1.1', date: '2026.12.29', title: '交互稳健性补强', description: '首页在无 JavaScript 时降级为完整可滚动内容页；隐藏面板启用 inert / aria-hidden；切换面板时保留各自滚动位置。' },
     { version: 'v1.1.0', date: '2026.12.29', title: '沉浸式视觉改版', description: '全新深夜森林氛围与四套氛围主题；玻璃材质与单屏舞台式首页；左侧竖向导航；内页、工具与游戏页面统一换新。' },
     { version: 'v1.0.0', date: '2026.10.15', title: '多语言与主题体系', description: '中英双语路由与 29 篇内容译文；主题皮肤系统与四套皮肤；双语 README。' },
     { version: 'v0.5.0', date: '2026.09.23', title: '内容与新项目', description: '新增 ShowMeClothes AI 试穿项目；更新联系方式与站点信息。' },
@@ -51,6 +52,7 @@ const en: typeof zh = {
     { name: 'Personal site 2.0', detail: 'Content system & visual redesign', status: 'In progress', percent: 82, color: 'blue' }
   ],
   releases: [
+    { version: 'v1.1.1', date: '2026.12.29', title: 'Interaction hardening', description: 'The homepage now degrades to a complete scrollable document without JavaScript, hidden panels are inert and aria-hidden, and each panel keeps its own scroll position.' },
     { version: 'v1.1.0', date: '2026.12.29', title: 'Immersive visual redesign', description: 'A new night-forest atmosphere with four moods, glass surfaces, a single-screen stage homepage and a side dock; inner pages, tools and game pages restyled.' },
     { version: 'v1.0.0', date: '2026.10.15', title: 'Bilingual and theming', description: 'Chinese/English routes with 29 translated entries; a theme skin system with four skins; bilingual README.' },
     { version: 'v0.5.0', date: '2026.09.23', title: 'Content and a new project', description: 'Added the ShowMeClothes AI try-on project; refreshed contact and site info.' },

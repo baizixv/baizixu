@@ -57,7 +57,7 @@ Files for games and tools:
 ## Languages and themes
 
 - **Languages**: Chinese is the default with no URL prefix; English lives under `/en/`. UI copy is in `src/i18n/ui.ts`; components read it with `useTranslations(locale)` and build paths with `localizePath()`. Content translations live in `src/content/entriesEn/` and fall back to Chinese when missing.
-- **Immersive homepage**: a single-screen stage where the side dock switches content panels. Panels are identified by `data-panel`, and URL hashes such as `/#projects` and `/#about` open them directly. The switching logic is inlined in `HomePage.astro` so first paint and navigation do not depend on an async module.
+- **Immersive homepage**: a single-screen stage where the side dock switches content panels. Panels are identified by `data-panel`, and URL hashes such as `/#projects` and `/#about` open them directly. The switching logic is inlined in `HomePage.astro` so first paint and navigation do not depend on an async module. Inactive panels are `inert` and `aria-hidden`, and each panel keeps its own scroll position. With JavaScript disabled, tiny `noscript` CSS degrades the stage into a complete scrollable document.
 - **Atmosphere themes**: configured in `src/data/themes.ts` with four night-forest moods: Nightfall, Moss, Tide and Ember. Module 31 defines the tokens and backdrops; every theme is driven by tokens on `html[data-skin]`. The palette menu in the top bar switches them online and remembers the choice in `localStorage.bai-skin`.
 
 ## Graphics

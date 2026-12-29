@@ -36,7 +36,7 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 
 氛围主题由 `src/data/themes.ts` 配置（id / 名称 / 描述），默认 `nightfall`；四套主题共用同一套布局，只切换背景画面、光晕与强调色。主题菜单读写 `bai-skin` 并切换 `html[data-skin]`。**主题 token 必须定义在 `html[data-skin]` 上，不要写成 `html[data-skin] body`**：`body.lottery-game`、`body.snake-game` 等独立游戏舞台会在 body 上覆盖变量，`html[data-skin] body` 会压过它们并破坏游戏配色。新增主题时在 `src/data/themes.ts` 追加配置，并在 `31-nightfall-core.css` 增加变量、背景图与 `--firefly-rgb` / `--firefly-alt-rgb`。
 
-首页采用单屏舞台：`HomePage.astro` 输出带 `data-panel` 的面板，`src/data/navigation.ts` 是面板与 dock 的唯一配置；面板 hash（`/#projects` 等）和 dock 点击由内联在 `HomePage.astro` 的脚本负责切换，不依赖异步模块。`AmbientStage.astro` + `ambient.ts` 提供背景图、呼吸光晕与 Canvas 流萤；`31` 的 token 与 `body[data-atmosphere]` 控制每屏的微光变化。独立深色游戏页保留自己的 body 级变量与舞台，主题层只做对比度和圆角保护（49），不覆盖其游戏色板。
+首页采用单屏舞台：`HomePage.astro` 输出带 `data-panel` 的面板，`src/data/navigation.ts` 是面板与 dock 的唯一配置；面板 hash（`/#projects` 等）和 dock 点击由内联在 `HomePage.astro` 的脚本负责切换，不依赖异步模块。当前面板以 `.is-active` 显示，非当前面板同时设置 `inert` / `aria-hidden` 并独立保存滚动位置；无 JavaScript 时由 `Layout.astro` 的 `noscript` 样式降级为完整可滚动内容页（不依赖静态 `hidden` / `inert`）。`AmbientStage.astro` + `ambient.ts` 提供背景图、呼吸光晕与 Canvas 流萤；`31` 的 token 与 `body[data-atmosphere]` 控制每屏的微光变化。独立深色游戏页保留自己的 body 级变量与舞台，主题层只做对比度和圆角保护（49），不覆盖其游戏色板。
 
 ## 3. 模块化原则
 
