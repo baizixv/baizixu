@@ -135,6 +135,13 @@ const [current, localizedArticles, localizedIdeas, localizedProjects, localizedT
           if (active) link.setAttribute('aria-current', 'page');
           else link.removeAttribute('aria-current');
         });
+        if (window.matchMedia('(max-width: 900px)').matches) {
+          links.forEach((link) => {
+            if (link.getAttribute('data-panel') === id && link instanceof HTMLElement) {
+              link.scrollIntoView({ block: 'nearest', inline: 'center' });
+            }
+          });
+        }
         document.body.dataset.atmosphere = id;
       };
       state.target = resolve();

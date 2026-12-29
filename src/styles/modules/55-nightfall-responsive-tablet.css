@@ -1,0 +1,16 @@
+/* 55 Nightfall tablet: keep the horizontal hero on 701-900px screens. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.72fr);
+    align-items: center;
+    gap: 28px;
+    padding: 6px 0 8px;
+  }
+  .home-hero h1 {
+    font-size: clamp(30px, 4.4vw, 38px);
+  }
+  .now-panel {
+    max-width: 340px;
+    justify-self: end;
+  }
+}

@@ -6,8 +6,8 @@
 @media (max-width: 560px) {
   :root,
   html[data-skin] {
-    --dock-offset: 62px;
-    --stage-left: 68px;
+    --dock-offset: 0px;
+    --stage-left: 0px;
   }
   .topbar {
     height: 64px;
@@ -28,18 +28,21 @@
     width: 34px;
     height: 34px;
   }
+  .topbar #install-button {
+    display: none !important;
+  }
   .topbar .search-box {
     width: 34px;
     height: 34px;
   }
   .topbar .search-box.expanded {
-    top: 58px;
-    left: 66px;
+    top: 60px;
+    left: 10px;
     right: 10px;
   }
   .search-panel {
-    top: 110px;
-    left: 66px;
+    top: 112px;
+    left: 10px;
     right: 10px;
   }
   .skin-panel {
@@ -47,41 +50,41 @@
   }
   .stage-dock {
     left: 8px;
-    gap: 4px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 3px;
+    padding: 5px;
+    border-radius: 14px;
   }
-  .dock-item {
-    width: 42px;
-    height: 42px;
+  .stage-dock .dock-item {
+    flex-basis: 54px;
+    width: 54px;
+    height: 46px;
     gap: 2px;
-    padding: 3px 2px;
-    border-radius: 9px;
-    font-size: 8px;
+    padding: 4px 2px;
+    border-radius: 10px;
+    font-size: 8.5px;
   }
-  .dock-item svg {
-    width: 15px;
-    height: 15px;
+  .stage-dock .dock-item svg {
+    width: 16px;
+    height: 16px;
   }
   .footer {
-    left: 12px;
-    bottom: 10px;
-    max-width: calc(100vw - var(--dock-offset) - 18px);
+    padding: 10px 14px calc(84px + env(safe-area-inset-bottom, 0px));
     font-size: 8.5px;
     line-height: 1.5;
-  }
-  .footer-records {
-    display: none;
   }
   .footer-record {
     font-size: 8px;
   }
   .stage {
-    padding: 62px 12px 8px var(--stage-left);
+    padding: 62px 12px calc(82px + env(safe-area-inset-bottom, 0px));
   }
   .stage-panel {
-    padding: 0 6px 64px 0;
+    padding: 0 4px 24px 0;
   }
   .stage::after {
-    height: 54px;
+    height: 92px;
   }
   .home-hero {
     gap: 18px;
@@ -99,8 +102,8 @@
   }
   .home-hero h1 {
     margin-bottom: 14px;
-    font-size: clamp(24px, 7.2vw, 29px);
-    line-height: 1.45;
+    font-size: clamp(25px, 7.8vw, 32px);
+    line-height: 1.4;
   }
   .home-lede {
     margin-bottom: 20px;

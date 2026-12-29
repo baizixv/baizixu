@@ -29,12 +29,12 @@ npm run preview           # preview the build output
 - `src/i18n/`: language dictionary (`ui.ts`) and path/translation helpers (`utils.ts`).
 - `src/pages/`: routes for the homepage, article/project/game/idea lists, about page and detail pages; the English routes live in `src/pages/en/`.
 - `src/components/sections/`: homepage stage panels (now, projects, games, media, tools, links, essays, ideas, about).
-- `src/components/shared/`: cross-page components (ambient backdrop, side dock, footer, closing CTA, contact dialog).
+- `src/components/shared/`: cross-page components (ambient backdrop, desktop side / mobile bottom dock, footer, closing CTA, contact dialog).
 - `src/components/pages/`: page components shared by the Chinese and English routes.
 - `src/scripts/`: global interaction scripts (atmosphere/dialog, ambient fireflies, site search, PWA install).
 - `src/scripts/pages/`: tool/game scripts bound to a specific page.
 - `src/styles/global.css`: global style entry, importing CSS modules in order.
-- `src/styles/modules/`: 01-30 hold structure (base, content areas, standalone tools, games, pages and legacy responsive rules), 31-50 hold the immersive theme (atmosphere, shell, stage, cards, inner pages, standalone games and tool workbench), and 51-54 hold responsive rules; the numeric prefix is the import (cascade) order and every file stays under 300 lines.
+- `src/styles/modules/`: 01-30 hold structure (base, content areas, standalone tools, games, pages and legacy responsive rules), 31-50 hold the immersive theme (atmosphere, shell, stage, cards, inner pages, standalone games and tool workbench), and 51-55 hold responsive rules; the numeric prefix is the import (cascade) order and every file stays under 300 lines.
 - `src/data/themes.ts`: atmosphere config (id / name / description). All four moods share one layout and only swap the backdrop, glow and accent.
 - `src/data/navigation.ts`: single source of truth for homepage panels and the side dock; register a panel here when adding one.
 - `src/lib/`: browser utilities shared across features, e.g. defensive localStorage helpers.
@@ -57,7 +57,7 @@ Files for games and tools:
 ## Languages and themes
 
 - **Languages**: Chinese is the default with no URL prefix; English lives under `/en/`. UI copy is in `src/i18n/ui.ts`; components read it with `useTranslations(locale)` and build paths with `localizePath()`. Content translations live in `src/content/entriesEn/` and fall back to Chinese when missing.
-- **Immersive homepage**: a single-screen stage where the side dock switches content panels. Panels are identified by `data-panel`, and URL hashes such as `/#projects` and `/#about` open them directly. The switching logic is inlined in `HomePage.astro` so first paint and navigation do not depend on an async module. Inactive panels are `inert` and `aria-hidden`, and each panel keeps its own scroll position. With JavaScript disabled, tiny `noscript` CSS degrades the stage into a complete scrollable document.
+- **Immersive homepage**: a single-screen stage where the dock switches content panels. Panels are identified by `data-panel`, and URL hashes such as `/#projects` and `/#about` open them directly. Desktop uses a vertical rail on the left; at ≤900px it becomes a swipeable bottom dock with full-width content, inner-page headers scroll away, and the footer clears the dock. The switching logic is inlined in `HomePage.astro` so first paint and navigation do not depend on an async module. Inactive panels are `inert` and `aria-hidden`, and each panel keeps its own scroll position. With JavaScript disabled, tiny `noscript` CSS degrades the stage into a complete scrollable document.
 - **Atmosphere themes**: configured in `src/data/themes.ts` with four night-forest moods: Nightfall, Moss, Tide and Ember. Module 31 defines the tokens and backdrops; every theme is driven by tokens on `html[data-skin]`. The palette menu in the top bar switches them online and remembers the choice in `localStorage.bai-skin`.
 
 ## Graphics

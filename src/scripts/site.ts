@@ -67,6 +67,12 @@ const setupSite = () => {
 
   const cleanupSearch = setupSearch();
 
+  // 移动端底部 dock 可横向滚动，进入内页时把当前项滚到可见区域。
+  const activeDockItem = document.querySelector<HTMLElement>(".stage-dock .dock-item.active");
+  if (activeDockItem && window.matchMedia("(max-width: 900px)").matches) {
+    activeDockItem.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
   // 桌面端：点“联系我”/邮箱按钮弹出联系方式弹窗；移动端保持 mailto。
   const contactModal = document.querySelector<HTMLDivElement>("#contact-modal");
   const closeButton = document.querySelector<HTMLButtonElement>("#contact-close");
