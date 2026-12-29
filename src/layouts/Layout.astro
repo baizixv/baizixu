@@ -117,7 +117,7 @@ const langLinks = (Object.keys(languages) as Lang[]).map((lng) => ({
       <header class="topbar">
         <a class="brand" href={L('/')} aria-label={t('nav.now')}>
           <span class="brand-mark"><img src="/assets/logo-mark.png" alt="" width="35" height="35" /></span>
-          <span class="brand-copy"><strong>{brandName}</strong><small>WHITE LAB</small></span>
+          <span class="brand-copy"><strong>{brandName}</strong><small>{t('brand.subtitle')}</small></span>
         </a>
         <div class="top-actions">
           <button class="icon-button" id="install-button" type="button" aria-label={t('install.label')} title={t('install.label')} hidden>

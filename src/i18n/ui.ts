@@ -11,6 +11,7 @@ export const ui = {
     'lang.switch': '切换语言',
     'meta.title': '白子诩 · 实验场',
     'meta.description': '白子诩的个人实验场：文章、工具、项目、游戏与收藏。',
+    'brand.subtitle': '实验场',
 
     'nav.now': '首页',
     'nav.projects': '项目',
@@ -153,6 +154,7 @@ export const ui = {
     'lang.switch': 'Switch language',
     'meta.title': 'Baizixu · Experiment Lab',
     'meta.description': 'Baizixu’s personal lab: essays, tools, projects, games and bookmarks.',
+    'brand.subtitle': 'EXPERIMENT LAB',
 
     'nav.now': 'Home',
     'nav.projects': 'Projects',
