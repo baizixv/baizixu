@@ -21,9 +21,10 @@ const zh = {
     { label: '当前版本', value: currentVersion }
   ],
   progress: [
-    { name: '个人网站 2.0', detail: '内容系统与视觉重构', status: '进行中', percent: 68, color: 'blue' }
+    { name: '个人网站 2.0', detail: '内容系统与视觉改版', status: '进行中', percent: 82, color: 'blue' }
   ],
   releases: [
+    { version: 'v1.1.0', date: '2026.12.29', title: '沉浸式视觉改版', description: '全新深夜森林氛围与四套氛围主题；玻璃材质与单屏舞台式首页；左侧竖向导航；内页、工具与游戏页面统一换新。' },
     { version: 'v1.0.0', date: '2026.10.15', title: '多语言与主题体系', description: '中英双语路由与 29 篇内容译文；主题皮肤系统与四套皮肤；双语 README。' },
     { version: 'v0.5.0', date: '2026.09.23', title: '内容与新项目', description: '新增 ShowMeClothes AI 试穿项目；更新联系方式与站点信息。' },
     { version: 'v0.4.0', date: '2026.08.11', title: '更名实验场', description: '站点更名为“白子诩 · 实验场”；新增 2142万分之一 概率模拟。' },
@@ -47,9 +48,10 @@ const en: typeof zh = {
     { label: 'Version', value: currentVersion }
   ],
   progress: [
-    { name: 'Personal site 2.0', detail: 'Content system & visual rebuild', status: 'In progress', percent: 68, color: 'blue' }
+    { name: 'Personal site 2.0', detail: 'Content system & visual redesign', status: 'In progress', percent: 82, color: 'blue' }
   ],
   releases: [
+    { version: 'v1.1.0', date: '2026.12.29', title: 'Immersive visual redesign', description: 'A new night-forest atmosphere with four moods, glass surfaces, a single-screen stage homepage and a side dock; inner pages, tools and game pages restyled.' },
     { version: 'v1.0.0', date: '2026.10.15', title: 'Bilingual and theming', description: 'Chinese/English routes with 29 translated entries; a theme skin system with four skins; bilingual README.' },
     { version: 'v0.5.0', date: '2026.09.23', title: 'Content and a new project', description: 'Added the ShowMeClothes AI try-on project; refreshed contact and site info.' },
     { version: 'v0.4.0', date: '2026.08.11', title: 'Renamed to Experiment Lab', description: 'Renamed the site to “Baizixu · Experiment Lab”; added the 1-in-21,425,712 lottery simulation.' },

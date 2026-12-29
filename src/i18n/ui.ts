@@ -12,7 +12,7 @@ export const ui = {
     'meta.title': '白子诩 · 实验场',
     'meta.description': '白子诩的个人实验场：文章、工具、项目、游戏与收藏。',
 
-    'nav.now': '现在',
+    'nav.now': '首页',
     'nav.projects': '项目',
     'nav.games': '游戏',
     'nav.library': '图书馆',
@@ -35,6 +35,7 @@ export const ui = {
     'hero.lede': '这里是白子诩的个人空间。记录代码之外的观察，整理反复使用的工具，也展示一些还在生长中的实验。',
     'hero.browse': '浏览文章',
     'hero.contact': '联系我',
+    'hero.quote': '把微小的好奇，交给时间去发光。',
     'stats.articles': '文章',
     'stats.projects': '项目',
     'stats.tools': '工具',
@@ -153,7 +154,7 @@ export const ui = {
     'meta.title': 'Baizixu · Experiment Lab',
     'meta.description': 'Baizixu’s personal lab: essays, tools, projects, games and bookmarks.',
 
-    'nav.now': 'Now',
+    'nav.now': 'Home',
     'nav.projects': 'Projects',
     'nav.games': 'Games',
     'nav.library': 'Library',
@@ -176,6 +177,7 @@ export const ui = {
     'hero.lede': 'This is Baizixu’s personal space: observations beyond code, tools I keep reusing, and experiments still growing.',
     'hero.browse': 'Read essays',
     'hero.contact': 'Get in touch',
+    'hero.quote': 'Small curiosities, given time to glow.',
     'stats.articles': 'Essays',
     'stats.projects': 'Projects',
     'stats.tools': 'Tools',

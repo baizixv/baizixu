@@ -53,17 +53,28 @@
 @import './modules/30b-pointer-snake.css';
 @import './modules/30c-red-envelope-wheel.css';
 
-/* 主题皮肤层（最后导入：只覆盖颜色/边框/阴影/字体，不改变布局） */
-@import './modules/31-brutalist-core.css';
-@import './modules/32-brutalist-ui.css';
-@import './modules/33-brutalist-sections.css';
-@import './modules/34-brutalist-cards.css';
-@import './modules/35-brutalist-pages.css';
-@import './modules/36-skin-terminal.css';
-@import './modules/37-skin-editorial.css';
-@import './modules/38-skin-editorial-ui.css';
-@import './modules/39-skin-editorial-pages.css';
-@import './modules/40-skin-quiet.css';
-@import './modules/41-skin-quiet-sections.css';
-@import './modules/42-skin-quiet-pages.css';
-@import './modules/43-skin-brutalist-alt.css';
+/* 沉浸主题层（最后导入）：深夜森林氛围、玻璃材质、单屏舞台与四套氛围配色 */
+@import './modules/31-nightfall-core.css';
+@import './modules/32-nightfall-shell.css';
+@import './modules/33-nightfall-dock-footer.css';
+@import './modules/34-nightfall-stage.css';
+@import './modules/35-nightfall-now.css';
+@import './modules/36-nightfall-projects.css';
+@import './modules/37-nightfall-media-tools.css';
+@import './modules/38-nightfall-links-writing.css';
+@import './modules/39-nightfall-ideas-about.css';
+@import './modules/40-nightfall-ui.css';
+@import './modules/41-nightfall-overlays.css';
+@import './modules/42-nightfall-detail.css';
+@import './modules/43-nightfall-archive.css';
+@import './modules/44-nightfall-ideas.css';
+@import './modules/45-nightfall-about.css';
+@import './modules/46-nightfall-about-progress.css';
+@import './modules/47-nightfall-library.css';
+@import './modules/48-nightfall-tools.css';
+@import './modules/49-nightfall-games.css';
+@import './modules/50-nightfall-workbench.css';
+@import './modules/51-nightfall-responsive-shell.css';
+@import './modules/52-nightfall-responsive-mobile.css';
+@import './modules/53-nightfall-responsive-pages.css';
+@import './modules/54-nightfall-responsive-pages-mobile.css';

@@ -1,6 +1,9 @@
 ---
-import { Check, Download, Globe, Moon, Palette, Search, Sun } from 'lucide-astro';
+import { Check, Download, Globe, Palette, Search } from 'lucide-astro';
+import AmbientStage from '@/components/shared/AmbientStage.astro';
 import ContactModal from '@/components/shared/ContactModal.astro';
+import Footer from '@/components/shared/Footer.astro';
+import StageDock from '@/components/shared/StageDock.astro';
 import { themes, defaultTheme } from '@/data/themes';
 import { defaultLang, languages, type Lang } from '@/i18n/ui';
 import { localizePath, switchLangPath, useTranslations } from '@/i18n/utils';
@@ -13,22 +16,13 @@ interface Props {
 
 const locale = (Astro.currentLocale as Lang) ?? defaultLang;
 const t = useTranslations(locale);
+const brandName = locale === 'en' ? 'Baizixu' : '白子诩';
 const { title = t('meta.title'), description = t('meta.description') } = Astro.props;
 
-/** 去掉语言前缀后的规范路径，用于判断导航激活态。 */
+/** 去掉语言前缀后的规范路径，用于判断首页与当前语言。 */
 const basePath = switchLangPath(Astro.url.pathname, defaultLang);
+const isHome = basePath === '/';
 const L = (path: string) => localizePath(path, locale);
-const nav = [
-  { key: 'nav.now', href: '/#now', active: basePath === '/' },
-  { key: 'nav.projects', href: '/#projects', active: basePath.startsWith('/projects') },
-  { key: 'nav.games', href: '/#games', active: basePath.startsWith('/games') },
-  { key: 'nav.library', href: '/library/', active: basePath.startsWith('/library') },
-  { key: 'nav.tools', href: '/#tools', active: basePath.startsWith('/tools') },
-  { key: 'nav.bookmarks', href: '/#bookmarks', active: false },
-  { key: 'nav.writing', href: '/#writing', active: basePath.startsWith('/articles') },
-  { key: 'nav.ideas', href: '/#ideas', active: basePath.startsWith('/ideas') },
-  { key: 'nav.about', href: '/about/', active: basePath.startsWith('/about') },
-] as const;
 const langLinks = (Object.keys(languages) as Lang[]).map((lng) => ({
   lng,
   label: languages[lng],
@@ -39,21 +33,22 @@ const langLinks = (Object.keys(languages) as Lang[]).map((lng) => ({
 <html lang={locale} data-skin={defaultTheme}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script is:inline>
       (() => {
         try {
+          // Keep in sync with src/data/themes.ts (inline script to avoid a flash).
+          const allowedSkins = ['nightfall', 'moss', 'tide', 'ember'];
           const skin = JSON.parse(localStorage.getItem('bai-skin') || 'null');
-          const theme = JSON.parse(localStorage.getItem('bai-theme') || 'null');
-          if (skin) document.documentElement.dataset.skin = skin;
-          if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+          if (allowedSkins.includes(skin)) document.documentElement.dataset.skin = skin;
         } catch {
-          // Ignore storage restrictions and keep the default theme.
+          // Ignore storage restrictions and keep the default atmosphere.
         }
       })();
     </script>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f1ece0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050b0c" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -66,22 +61,22 @@ const langLinks = (Object.keys(languages) as Lang[]).map((lng) => ({
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="icon" href="/assets/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/ambient-nightfall.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
+  <body class:list={[{ 'stage-home': isHome }]}>
+    <AmbientStage />
     <div class="site-shell">
       <header class="topbar">
-        <a class="brand" href={L('/')} aria-label={t('footer.top')}>
+        <a class="brand" href={L('/')} aria-label={t('nav.now')}>
           <span class="brand-mark"><img src="/assets/logo-mark.png" alt="" width="35" height="35" /></span>
-          <span class="brand-copy"><strong>白子诩</strong><small>lab</small></span>
+          <span class="brand-copy"><strong>{brandName}</strong><small>WHITE LAB</small></span>
         </a>
-        <nav class="main-nav" aria-label="Main">
-          {nav.map((item) => (
-            <a class:list={{ active: item.active }} href={L(item.href)}>{t(item.key)}</a>
-          ))}
-        </nav>
         <div class="top-actions">
           <button class="icon-button" id="install-button" type="button" aria-label={t('install.label')} title={t('install.label')} hidden>
             <Download aria-hidden="true" />
@@ -122,15 +117,14 @@ const langLinks = (Object.keys(languages) as Lang[]).map((lng) => ({
               ))}
             </div>
           </div>
-          <button class="icon-button" id="theme-toggle" type="button" aria-label={t('theme.toggle.dark')} title={t('theme.toggle.dark')}>
-            <Sun class="theme-sun" aria-hidden="true" />
-            <Moon class="theme-moon" aria-hidden="true" />
-          </button>
         </div>
       </header>
+      <StageDock locale={locale} />
       <slot />
+      <Footer locale={locale} />
     </div>
     <ContactModal locale={locale} />
+    <script src="../scripts/ambient.ts"></script>
     <script src="../scripts/site.ts"></script>
     <script src="../scripts/pwa.ts"></script>
   </body>

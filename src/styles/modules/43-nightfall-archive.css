@@ -1,0 +1,123 @@
+/* 42 Nightfall archive
+ * Archive heading and glass lists for projects, games, essays and ideas.
+ */
+
+/* Archive pages ---------------------------------------------------------- */
+.archive-heading {
+  max-width: 860px;
+  margin: 0 auto 36px;
+}
+.archive-heading .eyebrow {
+  margin-bottom: 9px;
+}
+.archive-heading h1 {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 4.8vw, 50px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+.archive-heading p:last-child {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.archive-list,
+.archive-project-list,
+.idea-archive-list {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.archive-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto 16px;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s, padding 0.2s;
+}
+.archive-row:last-child,
+.archive-project-row:last-child {
+  border-bottom: 0;
+}
+.archive-row:hover,
+.archive-project-row:hover {
+  background: rgba(238, 244, 241, 0.035);
+}
+.archive-row h2,
+.archive-project-row h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  overflow-wrap: anywhere;
+}
+.archive-row p,
+.archive-project-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+.archive-row > .mono {
+  margin-top: 4px;
+  color: var(--faint);
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+}
+.archive-row > svg,
+.archive-project-row > svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  color: var(--faint);
+}
+.archive-project-row {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr) 16px;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 4px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.archive-project-visual {
+  height: 86px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #132327 !important;
+}
+.archive-project-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.archive-project-visual span {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.game-archive-row .archive-project-visual {
+  background: #142326 !important;
+}
+.archive-project-row .project-type {
+  color: var(--accent);
+  font-size: 8px;
+}

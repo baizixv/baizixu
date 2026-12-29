@@ -1,0 +1,209 @@
+/* 44 Nightfall games
+ * Standalone pages: benchmark, Ogden, chicken legs, wealth cost, lottery,
+ * pointer snake, red-envelope wheel. Grids/markup stay in 01-30; this file
+ * only covers surfaces, radius, game palettes and high-risk contrast.
+ */
+
+/* Page rhythm + shared benchmark buttons ---------------------------------- */
+.benchmark-page, .ogden-page, .chicken-page, .wealth-page,
+.lottery-page, .snake-page, .wheel-page { padding-top: 110px; padding-bottom: 84px; }
+.benchmark-primary { border: 1px solid transparent; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 600 11px "DM Mono", monospace; letter-spacing: 0.04em; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s; }
+.benchmark-primary:hover { background: var(--accent-bright); color: var(--on-accent); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); }
+.benchmark-primary:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+.benchmark-secondary { border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(238, 244, 241, 0.06); color: var(--ink); transition: transform 0.2s var(--ease), background 0.2s, border-color 0.2s, color 0.2s; }
+.benchmark-secondary:hover { background: rgba(238, 244, 241, 0.12); border-color: var(--line-strong); color: var(--ink-strong); transform: translateY(-2px); }
+.benchmark-secondary:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+/* Header marks / stat callouts shared by the standalone pages -------------- */
+.benchmark-header-mark, .ogden-count { border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 16px; background: linear-gradient(150deg, var(--accent-soft), var(--panel) 70%); color: var(--accent-bright); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+.chicken-formula { border: 1px solid rgba(231, 165, 143, 0.28); border-radius: 16px; background: linear-gradient(150deg, rgba(231, 165, 143, 0.14), var(--panel) 70%); color: var(--ink-soft); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+.chicken-formula em { color: var(--accent-bright); }
+.wealth-contract { border: 1px solid var(--line); border-top-color: color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 16px; background: var(--panel); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.wealth-contract strong { color: var(--accent-bright); }
+
+/* Benchmark ---------------------------------------------------------------- */
+.benchmark-layout { border-top-color: var(--line); }
+.benchmark-test-tab { border-radius: 12px; }
+.benchmark-test-tab:hover { background: rgba(238, 244, 241, 0.05); border-color: var(--line); }
+.benchmark-test-tab.selected { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, transparent); }
+.benchmark-test-tab.selected strong, .benchmark-test-tab.selected .tab-score { color: var(--accent-bright); }
+.benchmark-reference { border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.reference-grid div:nth-child(2) { border-color: #9ed6e3; }
+.reference-grid div:nth-child(3) { border-color: var(--accent); }
+.benchmark-position { color: var(--accent-bright); }
+
+/* The play field mixes --dark with --paper text, which is dark-on-dark once
+   both tokens are dark; restate its foreground and lift its tiles. */
+.benchmark-game { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, rgba(15, 30, 34, 0.94), rgba(4, 11, 13, 0.97)); color: var(--ink); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1); }
+.benchmark-game-icon { border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); background: var(--accent-soft); color: var(--accent-bright); }
+.benchmark-welcome .eyebrow, .benchmark-result-screen .eyebrow { color: var(--accent); }
+.benchmark-welcome p:not(.eyebrow) { color: var(--ink-soft); }
+.play-prompt { color: var(--ink-strong); }
+.benchmark-game.reaction-ready { background: linear-gradient(160deg, #6bbf8b, #479a6f); border-color: rgba(255, 255, 255, 0.2); }
+.benchmark-game.reaction-ready .play-status, .benchmark-game.reaction-ready .play-prompt { color: var(--on-accent); }
+.benchmark-input, .benchmark-textarea { max-width: 100%; border-color: var(--line-strong); border-radius: 10px; background: rgba(2, 7, 8, 0.62); color: var(--ink-strong); caret-color: var(--accent); }
+.benchmark-input:focus, .benchmark-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.benchmark-input::placeholder, .benchmark-textarea::placeholder { color: var(--faint); }
+.visual-tile, .schulte-tile { border-radius: 9px; }
+.visual-tile.lit { background: var(--pink); }
+.visual-tile.chosen { background: var(--green); }
+.chimp-tile { background: var(--accent); color: var(--on-accent); }
+.chimp-tile:hover { background: var(--accent-bright); }
+.chimp-tile.chosen { background: var(--green); color: var(--on-accent); }
+.schulte-tile { background: var(--accent); color: var(--on-accent); }
+.schulte-tile:hover { background: var(--accent-bright); }
+.schulte-tile.chosen { background: var(--green); color: var(--on-accent); }
+.aim-arena { border-color: var(--line-strong); border-radius: 12px; background: rgba(2, 7, 8, 0.55); }
+.aim-target { border-color: var(--ink-strong); }
+/* The script sets Stroop ink inline; brighten those hues for the dark field. */
+.stroop-word { filter: brightness(1.28) saturate(1.1); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4); }
+.card-options { flex-wrap: wrap; }
+.luck-card { border-radius: 10px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+.luck-card:hover { background: var(--accent-bright); }
+.speed-button, .time-button, .attention-button { border-radius: 12px; color: var(--on-accent); }
+.time-button, .attention-button { background: var(--accent); }
+.time-button:hover, .attention-button:hover { background: var(--accent-bright); }
+.speed-button { background: var(--pink); }
+.speed-button:hover { background: #f3bfb0; }
+.result-score { color: var(--accent-bright); }
+
+/* Ogden 850 ---------------------------------------------------------------- */
+.ogden-app { border-top-color: var(--line); }
+/* Toolbar sits over the bright ambient poster on desktop; put it on glass. */
+.ogden-search { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: rgba(10, 20, 23, 0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ogden-mode-tabs { padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: rgba(10, 20, 23, 0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ogden-mode, .ogden-category { border-radius: 9px; color: var(--ink-soft); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.ogden-mode:hover { border-color: var(--line); background: rgba(238, 244, 241, 0.06); color: var(--ink); }
+.ogden-stage-head { color: var(--ink-soft); }
+.ogden-mode.active, .ogden-category.active { border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); border-left: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent-bright); }
+.ogden-category.active span { color: var(--accent); }
+.ogden-word-card { border-radius: 14px; background: var(--card); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.ogden-word-card:hover { border-color: var(--line-strong); background: var(--card-hover); }
+.ogden-word-heading h2 { font-weight: 500; }
+.ogden-word-meta span:last-child { color: var(--accent); }
+.ogden-favorite { color: var(--faint); }
+.ogden-favorite:hover { color: var(--ink); }
+.ogden-favorite.saved { color: var(--pink); }
+.ogden-practice-card { border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.ogden-choice { border-radius: 10px; background: rgba(238, 244, 241, 0.05); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.ogden-choice:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); color: var(--accent-bright); }
+.ogden-spelling-input, .ogden-expression-input { max-width: 100%; border-color: var(--line-strong); border-radius: 10px; background: rgba(2, 7, 8, 0.62); color: var(--ink-strong); caret-color: var(--accent); }
+.ogden-spelling-input:focus, .ogden-expression-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ogden-spelling-input::placeholder, .ogden-expression-input::placeholder { color: var(--faint); }
+.ogden-expression-hint { max-width: 100%; border-radius: 10px; background: rgba(238, 244, 241, 0.05); }
+.ogden-empty { border-radius: 14px; }
+
+/* Chicken legs ------------------------------------------------------------- */
+.chicken-simulator { border-top-color: var(--line); }
+.chicken-input-row input { border-color: var(--line-strong); border-radius: 10px; background: rgba(2, 7, 8, 0.62); color: var(--ink-strong); }
+.chicken-input-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+/* Base pairs #253a40 with var(--paper); --paper is now dark, so restate ink. */
+.chicken-visual { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, #1e363c, #0b171a); color: var(--ink); box-shadow: var(--shadow-sm); }
+.chicken-progress { border-radius: 999px; overflow: hidden; }
+.chicken-orbit { border-color: color-mix(in srgb, var(--accent) 32%, transparent); }
+.chicken-result-card { border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
+.chicken-result-card.intact { border-color: var(--line); border-top-color: var(--accent); }
+.chicken-result-card.one-leg { border-color: var(--line); border-top-color: var(--pink); }
+.chicken-result-card.no-leg { border-color: var(--line); border-top-color: var(--green); }
+
+/* Wealth cost -------------------------------------------------------------- */
+.wealth-simulator { border-top-color: var(--line); }
+.wealth-actions button { border-radius: 10px; background: rgba(238, 244, 241, 0.05); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.wealth-custom-count input { border-color: var(--line-strong); border-radius: 10px; background: rgba(2, 7, 8, 0.62); color: var(--ink-strong); }
+.wealth-custom-count input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.wealth-custom-count button { border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.wealth-custom-count button:hover { background: var(--accent-bright); filter: none; }
+.wealth-reroll { border-radius: 10px; }
+.wealth-stage { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, #17272e, #081013); color: var(--ink); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+.wealth-stage-symbol { border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-soft); color: var(--accent-bright); }
+.wealth-stage .mono { color: var(--ink-soft); }
+.wealth-stage strong { color: var(--ink-strong); }
+.wealth-stat-grid article { border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
+.wealth-stat-grid article:nth-child(1) { border-color: var(--line); border-top-color: var(--accent); }
+.wealth-stat-grid article:nth-child(2) { border-color: var(--line); border-top-color: var(--green); }
+.wealth-stat-grid article:nth-child(3) { border-color: var(--line); border-top-color: var(--pink); }
+.wealth-stat-grid article:nth-child(4) { border-color: var(--line); border-top-color: var(--accent-bright); }
+.wealth-distribution { border-top-color: var(--line); }
+.wealth-bar-track { border-radius: 999px; background: rgba(238, 244, 241, 0.08); overflow: hidden; }
+.wealth-bar-track span { border-radius: 999px; }
+.wealth-tone-1 .wealth-bar-track span { background: #e7a58f; }
+.wealth-tone-2 .wealth-bar-track span { background: #c8a8cf; }
+.wealth-tone-3 .wealth-bar-track span { background: #9eb6e8; }
+.wealth-tone-4 .wealth-bar-track span { background: #7f9fe0; }
+.wealth-tone-5 .wealth-bar-track span { background: #93c9b0; }
+.wealth-tone-6 .wealth-bar-track span { background: #e9c07c; }
+.wealth-tone-7 .wealth-bar-track span { background: #d39a63; }
+
+/* Lottery: keep the gold/blue ball palette, add nightfall rounding --------- */
+body.lottery-game, body.snake-game { --yellow: #f3ca51; }
+.lottery-contract { border-radius: var(--radius); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.lottery-simulator { border-radius: var(--radius); background: linear-gradient(160deg, rgba(26, 31, 38, 0.92), rgba(13, 16, 20, 0.95)); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.lottery-plan, .lottery-collect, .lottery-report, .lottery-stat-list div, .lottery-run-log li { border-radius: 12px; }
+.lottery-field input[type="number"], .lottery-frequency button, .lottery-presets button { border-radius: 9px; }
+.lottery-live, .lottery-collect-all, .lottery-reset, .lottery-win-again { border-radius: 10px; }
+.lottery-copy, .lottery-progress-track { border-radius: 999px; }
+.lottery-report-grid span { border-radius: 9px; }
+.lottery-win-card { border-radius: 18px; }
+
+/* Pointer snake: own stage + gold CTA; only round the chrome ------------- */
+.snake-stage { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.snake-button, .snake-reset, .snake-modes { border-radius: 10px; }
+.snake-modes { overflow: hidden; }
+.snake-chip { border-radius: 999px; }
+.snake-overlay-icon { background: rgba(11, 14, 18, 0.45); }
+
+/* Red-envelope wheel: no token isolation, so protect its red/gold palette.
+   #c8321f on near-black is too dim for heading accents; keep hue, lift ink. */
+.wheel-page { --wheel-red-ink: #ff9a80; }
+.wheel-header h1 em, .wheel-howto h2 em, .wheel-hint svg { color: var(--wheel-red-ink); }
+/* Stats sat directly on the bright poster; give them the same glass strip. */
+.wheel-stats { padding: 8px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(10, 20, 23, 0.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.wheel-stats div:first-child { border-left: 0; padding-left: 0; }
+.wheel-stats dt { color: var(--ink-soft); }
+.wheel-stats dd { color: var(--ink-strong); }
+.wheel-stage { border: 1px solid rgba(243, 202, 81, 0.22); border-radius: var(--radius); background: linear-gradient(160deg, #24100c, #140806); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+.wheel-result { border-radius: 14px; }
+.wheel-button { border-radius: 12px; }
+.wheel-reset { border-radius: 10px; }
+
+/* Mobile guardrails (base grids already collapse in 19-22 / 27 / 30*) ----- */
+@media (max-width: 900px) {
+  .benchmark-page, .ogden-page, .chicken-page, .wealth-page, .lottery-page, .snake-page, .wheel-page { padding-top: 100px; padding-bottom: 72px; }
+}
+@media (max-width: 560px) {
+  .benchmark-page, .ogden-page, .chicken-page, .wealth-page, .lottery-page, .snake-page, .wheel-page { padding-top: 94px; padding-bottom: 64px; }
+  .benchmark-game { padding: 26px 16px; border-radius: 14px; }
+  .benchmark-header-mark { border-radius: 14px; }
+  .benchmark-test-tab { min-height: 54px; }
+  .ogden-word-card, .ogden-practice-card, .ogden-choice { border-radius: 12px; }
+  .ogden-count { border-radius: 14px; }
+  .chicken-visual { border-radius: 14px; }
+  .chicken-formula { border-radius: 14px; }
+  .chicken-result-card { border-radius: 12px; }
+  .wealth-contract { border-radius: 14px; }
+  .wealth-stage { border-radius: 14px; }
+  .wealth-stat-grid article { border-radius: 12px; }
+  .lottery-header { gap: 20px; }
+  .lottery-header h1 { font-size: 42px; }
+  .lottery-contract { padding: 16px 18px; border-radius: 14px; }
+  .lottery-simulator { padding: 22px 16px; gap: 26px; border-radius: 14px; }
+  .lottery-plan, .lottery-collect, .lottery-report { padding: 14px; }
+  .lottery-input-row { flex-wrap: wrap; gap: 10px; }
+  .lottery-input-row label { flex: 1 1 120px; min-width: 0; }
+  .lottery-presets { gap: 6px; }
+  .lottery-presets button { padding: 9px 0; font-size: 11px; }
+  .lottery-win-card { padding: 32px 20px 26px; border-radius: 16px; }
+  .lottery-win-number { flex-wrap: wrap; gap: 5px; }
+  .lottery-win-number span { width: 40px; height: 40px; font-size: 16px; }
+  .snake-stage { border-radius: 14px; }
+  /* Two mode groups + reset exceed a 360px viewport without wrapping. */
+  .snake-actions { flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  .snake-mode { padding: 9px 10px; letter-spacing: 0.04em; }
+  .snake-reset { padding: 9px 10px; }
+  .wheel-header h1 { font-size: 42px; }
+  .wheel-stage { padding: 16px 12px; gap: 16px; border-radius: 14px; }
+  .wheel-result { padding: 14px; border-radius: 12px; }
+  .wheel-result strong { font-size: 15px; }
+  .wheel-button { padding: 12px 18px; font-size: 13px; }
+  .wheel-reset { padding: 10px 12px; }
+}

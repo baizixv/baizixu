@@ -9,9 +9,10 @@ import GamesSection from '@/components/sections/GamesSection.astro';
 import LibrarySection from '@/components/sections/LibrarySection.astro';
 import MediaLibrarySection from '@/components/sections/MediaLibrarySection.astro';
 import AboutSection from '@/components/sections/AboutSection.astro';
-import Footer from '@/components/shared/Footer.astro';
+import ClosingCta from '@/components/shared/ClosingCta.astro';
 import Layout from '@/layouts/Layout.astro';
 import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
 import { localizeEntries, localizeEntry } from '@/lib/i18n-content';
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
   description?: string;
 }
 const { locale, title, description } = Astro.props;
+const t = useTranslations(locale);
 
 const entries = await getCollection('entries');
 const byKind = (kind: string) =>
@@ -51,16 +53,99 @@ const [current, localizedArticles, localizedIdeas, localizedProjects, localizedT
 ]);
 ---
 <Layout title={title} description={description}>
-  <main id="top">
-    <Hero locale={locale} current={current} stats={stats} />
-    <ProjectsSection locale={locale} projects={localizedProjects} />
-    <GamesSection locale={locale} games={localizedGames} />
-    <MediaLibrarySection locale={locale} media={localizedMedia} />
-    <ToolsSection locale={locale} tools={localizedTools} />
-    <LibrarySection locale={locale} bookmarks={localizedBookmarks} />
-    <WritingSection locale={locale} articles={localizedArticles} />
-    <IdeasSection locale={locale} ideas={localizedIdeas} />
-    <AboutSection locale={locale} />
-    <Footer locale={locale} />
+  <main class="stage" id="top" data-stage>
+    <div class="stage-panels">
+      <section class="stage-panel stage-panel-home" data-panel="now" aria-label={t('nav.now')}>
+        <Hero locale={locale} current={current} stats={stats} />
+      </section>
+      <div class="stage-panel" data-panel="projects" hidden>
+        <ProjectsSection locale={locale} projects={localizedProjects} />
+      </div>
+      <div class="stage-panel" data-panel="games" hidden>
+        <GamesSection locale={locale} games={localizedGames} />
+      </div>
+      <div class="stage-panel" data-panel="library" hidden>
+        <MediaLibrarySection locale={locale} media={localizedMedia} />
+      </div>
+      <div class="stage-panel" data-panel="tools" hidden>
+        <ToolsSection locale={locale} tools={localizedTools} />
+      </div>
+      <div class="stage-panel" data-panel="bookmarks" hidden>
+        <LibrarySection locale={locale} bookmarks={localizedBookmarks} />
+      </div>
+      <div class="stage-panel" data-panel="writing" hidden>
+        <WritingSection locale={locale} articles={localizedArticles} />
+      </div>
+      <div class="stage-panel" data-panel="ideas" hidden>
+        <IdeasSection locale={locale} ideas={localizedIdeas} />
+      </div>
+      <div class="stage-panel" data-panel="about" hidden>
+        <AboutSection locale={locale} />
+        <ClosingCta locale={locale} />
+      </div>
+    </div>
   </main>
+  <script is:inline>
+    (() => {
+      const stage = document.querySelector('[data-stage]');
+      if (!stage) return;
+      const panels = [...stage.querySelectorAll('.stage-panel')];
+      const links = [...document.querySelectorAll('[data-stage-dock] a[data-panel]')];
+      const allowed = new Set(panels.map((panel) => panel.getAttribute('data-panel')));
+      const resolve = () => {
+        const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+        return allowed.has(hash) ? hash : 'now';
+      };
+      const state = { current: '', target: '', animate: false };
+      const render = () => {
+        const id = state.target;
+        const animate = state.animate;
+        if (!allowed.has(id)) return;
+        state.current = id;
+        panels.forEach((panel) => {
+          const active = panel.getAttribute('data-panel') === id;
+          panel.toggleAttribute('hidden', !active);
+          if (active && panel instanceof HTMLElement) {
+            panel.scrollTop = 0;
+            if (animate) {
+              panel.classList.remove('panel-enter');
+              void panel.getBoundingClientRect();
+              panel.classList.add('panel-enter');
+            }
+          }
+        });
+        links.forEach((link) => {
+          const active = link.getAttribute('data-panel') === id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        document.body.dataset.atmosphere = id;
+      };
+      state.target = resolve();
+      state.animate = false;
+      render();
+      stage.addEventListener('click', (event) => {
+        if (!(event instanceof MouseEvent)) return;
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest('[data-stage-dock] a[data-panel]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const id = link.getAttribute('data-panel');
+        if (!id) return;
+        event.preventDefault();
+        state.target = id;
+        state.animate = id !== state.current;
+        render();
+        history.pushState({ panel: id }, '', `${location.pathname}${location.search}#${id}`);
+      });
+      const onHistory = () => {
+        state.target = resolve();
+        state.animate = true;
+        render();
+      };
+      window.addEventListener('popstate', onHistory);
+      window.addEventListener('hashchange', onHistory);
+    })();
+  </script>
 </Layout>

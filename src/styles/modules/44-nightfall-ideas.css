@@ -1,0 +1,198 @@
+/* 43 Nightfall ideas
+ * Idea archive rows, version history and empty states.
+ */
+
+/* Ideas archive & history ------------------------------------------------ */
+.idea-archive-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto 16px;
+  gap: 18px;
+  align-items: start;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.idea-archive-row:last-child {
+  border-bottom: 0;
+}
+.idea-archive-row:hover {
+  background: rgba(238, 244, 241, 0.035);
+}
+.idea-archive-row .idea-status {
+  margin-bottom: 2px;
+}
+.idea-archive-row h2 {
+  margin: 8px 0 5px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.idea-archive-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+.idea-archive-index,
+.idea-archive-row > .mono {
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+}
+.idea-archive-row > .mono {
+  margin-top: 10px;
+}
+.idea-archive-row > svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 10px;
+  color: var(--faint);
+}
+.idea-archive-empty {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 28px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  background: var(--card);
+  text-align: center;
+}
+.idea-archive-empty > svg {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+.idea-archive-empty h2 {
+  margin: 16px 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+}
+.idea-archive-empty p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.idea-archive-empty code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: rgba(238, 244, 241, 0.06);
+  color: var(--accent-bright);
+  font: 11px "DM Mono", monospace;
+}
+.idea-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.idea-detail-meta .mono {
+  color: var(--faint);
+  font-size: 9px;
+}
+.idea-detail-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.idea-detail-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.idea-detail-meta .idea-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font: 9px "Noto Sans SC", sans-serif;
+}
+.idea-detail-meta .idea-status svg {
+  width: 11px;
+  height: 11px;
+}
+.idea-version-current {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(238, 244, 241, 0.07);
+  color: var(--ink-soft);
+  font: 9px "DM Mono", monospace;
+}
+.idea-history {
+  max-width: 800px;
+  margin: 0 auto 28px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.idea-history-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.idea-history-heading .eyebrow {
+  margin-bottom: 6px;
+}
+.idea-history-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+.idea-history-heading > span {
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+}
+.idea-history-list {
+  border-top: 1px solid var(--line);
+  padding-top: 0;
+}
+.idea-history-list a {
+  display: grid;
+  grid-template-columns: 145px 1fr 16px;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.idea-history-list a:last-child {
+  border-bottom: 0;
+}
+.idea-history-list a > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.idea-history-list strong {
+  font: 500 14px "DM Mono", monospace;
+  color: var(--ink-strong);
+}
+.idea-history-list a > div span,
+.idea-history-list p {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+.idea-history-list p {
+  margin: 0;
+}
+.idea-history-list svg {
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+}

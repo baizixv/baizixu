@@ -1,0 +1,111 @@
+/* 33 Nightfall dock & footer
+ * Side dock, stage footer and their shared link treatments.
+ */
+
+/* Side dock -------------------------------------------------------------- */
+.stage-dock {
+  position: fixed;
+  left: 22px;
+  top: 50%;
+  z-index: 45;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.dock-item {
+  width: 58px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 12px;
+  background: var(--dock);
+  color: #e7efec;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.25s var(--ease),
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.dock-item svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.dock-item:hover {
+  background: rgba(35, 51, 58, 0.92);
+  border-color: var(--line);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.dock-item.active {
+  background: #eef2ee;
+  border-color: transparent;
+  color: #22322f;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+}
+.dock-item.active:hover {
+  background: #fff;
+  color: #1a2926;
+  transform: translateY(-2px);
+}
+
+/* Footer ----------------------------------------------------------------- */
+.footer {
+  position: fixed;
+  left: 28px;
+  bottom: 18px;
+  z-index: 35;
+  width: auto;
+  max-width: calc(100vw - var(--dock-offset) - 28px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c6d4ce;
+  font: 10px/1.6 "DM Mono", monospace;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+}
+.footer-main {
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px 14px;
+}
+.footer b {
+  margin-left: 3px;
+  color: var(--accent);
+  font-size: 11px;
+}
+.footer-records {
+  display: flex;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 2px 0 0;
+}
+.footer-record {
+  color: rgba(198, 212, 206, 0.68);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+.footer-record:hover {
+  color: var(--accent-bright);
+}

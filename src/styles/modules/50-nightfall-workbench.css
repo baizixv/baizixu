@@ -1,0 +1,78 @@
+/* 45 Nightfall workbench
+ * Local tools: tiny-tools workbench (.tool-workbench / .tool-panel) and the
+ * finance calculators (.finance-*). Grids stay in 08/09/19-22; this file
+ * restates glass surfaces, dark inputs, accent buttons and readable contrast.
+ * Page chrome (.tools-page-header / .tools-page-foot) lives in 48.
+ */
+
+/* Tiny Tools workbench ----------------------------------------------------- */
+.tool-workbench { border-top-color: var(--line); padding-top: 22px; }
+.tool-nav > .eyebrow { color: var(--accent); }
+.tool-tab { border: 1px solid transparent; border-radius: 10px; color: var(--ink-soft); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.tool-tab:hover { border-color: var(--line); background: rgba(238, 244, 241, 0.05); color: var(--ink); }
+.tool-tab.active { border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); border-left: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent-bright); font-weight: 600; }
+.tool-tab small { color: var(--faint); font: 9px "DM Mono", monospace; }
+.tool-tab.active small { color: var(--accent); }
+
+/* Base paints .tool-panel with --dark and var(--paper) text; both tokens are
+   dark in nightfall, so the panel gets an explicit ink foreground. */
+.tool-panel { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, rgba(16, 31, 36, 0.92), rgba(5, 12, 14, 0.96)); color: var(--ink); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1); }
+.tool-panel-heading h2 { color: var(--ink-strong); font-weight: 500; letter-spacing: 0.015em; }
+.tool-panel-heading .eyebrow { color: var(--accent); }
+.tool-clear { color: var(--muted); border-radius: 8px; }
+.tool-clear:hover, .tool-panel .tool-clear:hover { color: var(--ink-strong); }
+.tool-fields label > span, .json-column label { color: var(--muted); }
+
+/* Base textareas use #151a1b with var(--paper) text: dark-on-dark. */
+.tool-fields textarea, .json-column textarea { max-width: 100%; border: 1px solid var(--line-strong); border-radius: 12px; background: rgba(2, 7, 8, 0.62); color: var(--ink-strong); caret-color: var(--accent); transition: border-color 0.2s, box-shadow 0.2s; }
+.tool-fields textarea::placeholder, .json-column textarea::placeholder { color: var(--faint); }
+.tool-fields textarea:focus, .json-column textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+
+/* Workbench buttons (mirror 44 so order of 44/45 does not matter). */
+.tool-panel .benchmark-primary, .finance-page .benchmark-primary { border: 1px solid transparent; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 600 11px "DM Mono", monospace; letter-spacing: 0.04em; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s; }
+.tool-panel .benchmark-primary:hover, .finance-page .benchmark-primary:hover { background: var(--accent-bright); color: var(--on-accent); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); }
+.tool-panel .benchmark-primary:disabled, .finance-page .benchmark-primary:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+.tool-panel .benchmark-secondary { border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(238, 244, 241, 0.06); color: var(--ink); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.tool-panel .benchmark-secondary:hover { background: rgba(238, 244, 241, 0.12); border-color: var(--line-strong); color: var(--ink-strong); }
+.tool-panel .benchmark-secondary:disabled { opacity: 0.5; cursor: default; }
+.tool-panel .benchmark-primary svg, .tool-panel .benchmark-secondary svg, .finance-page .benchmark-primary svg { width: 14px; height: 14px; }
+
+.tool-note, .json-status { color: var(--muted); }
+.json-status.valid { color: var(--green); }
+.json-status.invalid { color: var(--pink); }
+.json-workbench { border-top-color: var(--line); padding-top: 22px; }
+.qr-output img { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.color-swatch { border-color: var(--line-strong); border-radius: 12px; }
+
+/* Finance calculators ------------------------------------------------------ */
+.finance-grid { border-top-color: var(--line); padding-top: 22px; gap: 16px; }
+.finance-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1); }
+.finance-card-head h2 { color: var(--ink-strong); font-weight: 500; letter-spacing: 0.015em; }
+.finance-card-head > svg { color: var(--accent-bright); }
+.finance-fields label { color: var(--muted); }
+.finance-fields input, .finance-fields select { max-width: 100%; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(2, 7, 8, 0.62); color: var(--ink-strong); font: 13px "DM Mono", monospace; transition: border-color 0.2s, box-shadow 0.2s; }
+.finance-fields input::placeholder { color: var(--faint); }
+.finance-fields input:focus, .finance-fields select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+.finance-fields select option { background: #0b171a; color: var(--ink); }
+.finance-run { margin-top: 22px; }
+.finance-result { border-top-color: var(--line); }
+.finance-result span, .finance-result small { color: var(--muted); }
+.finance-result strong { color: var(--accent-bright); letter-spacing: 0.01em; }
+.finance-disclaimer { border-top-color: var(--line); color: var(--muted); }
+
+/* Mobile guardrails (base grids already collapse at 900/560) --------------- */
+@media (max-width: 900px) {
+  .finance-grid { gap: 14px; }
+}
+@media (max-width: 560px) {
+  .tool-workbench { padding-top: 18px; }
+  .tool-tab { padding: 11px 12px; }
+  .tool-panel { padding: 22px 16px; border-radius: 14px; }
+  .tool-panel-heading { gap: 12px; margin-bottom: 22px; }
+  .tool-panel-heading h2 { font-size: 25px; }
+  .tool-fields textarea { min-height: 150px; }
+  .finance-card { padding: 20px 16px; border-radius: 14px; }
+  .finance-card-head h2 { font-size: 24px; }
+  .finance-fields { gap: 12px; }
+  .finance-result strong { font-size: 26px; }
+}

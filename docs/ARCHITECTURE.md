@@ -15,26 +15,28 @@
 ```text
 src/
 ├── components/
-│   ├── sections/     首页各内容区块（Hero、文章、项目、工具、游戏、媒体、想法、关于）
-│   └── shared/       跨页面复用的通用组件（Footer、联系我弹窗）
+│   ├── sections/     首页舞台的内容面板（Hero、文章、项目、工具、游戏、媒体、想法、关于）
+│   └── shared/       跨页面复用的通用组件（AmbientStage、StageDock、Footer、ClosingCta、联系我弹窗）
 ├── content/entries/  文章、项目、工具、游戏、书签和媒体 Markdown
 ├── data/             稳定的静态配置与测试参考数据
 ├── lib/              跨功能复用的纯工具，如 storage
 ├── layouts/          页面骨架、全局导航和 meta
 ├── pages/            路由入口；尽量只做数据查询和组件编排
-├── scripts/          全局交互脚本（site 主题/弹窗、search 站内搜索、pwa 安装）
+├── scripts/          全局交互脚本（site 氛围/弹窗、ambient 流萤背景、search 站内搜索、pwa 安装）
 │   └── pages/        绑定具体页面的工具/游戏脚本（benchmark、tiny-tools、ogden850 等）
 ├── styles/
 │   ├── global.css    入口：按分组、按顺序导入 modules
-│   └── modules/      01-30 按层叠顺序编号：基础 → 首页区块 → 独立工具页 → 关于 → 响应式 → 覆盖层 → 全局 UI → 游戏舞台；31-35 为主题皮肤层
+│   └── modules/      01-30 结构层；31-50 沉浸主题层（氛围、壳层、舞台、卡片、内页、游戏与工作台）；51-54 响应式
 └── types/            多个功能共享的 TypeScript 类型
 ```
 
 `public/` 只放需要原样发布的资源，例如图片、favicon 和 Ogden 词库 JSON；它不是业务逻辑目录。
 
-CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则时，把规则放到更靠后的模块；响应式规则集中在 19-22，全局 UI（搜索、弹窗）固定在 28-29。
+CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则时，把规则放到更靠后的模块。01-30 是结构与旧页面基础；31-50 负责「流萤夜航」沉浸主题的全部视觉与首页舞台；51-54 以 900 / 700 / 560 断点覆盖壳层、舞台与内页。新增视觉调整优先改主题层，不要回到基础层打补丁。
 
-主题皮肤由 `src/data/themes.ts` 配置（id / 名称 / 描述 / 是否偏好深色），顶栏的皮肤菜单读写 `bai-skin` 并切换 `html[data-skin]`。`31-35` 提供粗野实验室作为基础层，`36` 起是各增量皮肤（终端极客、杂志编辑、静音纸感等），必须最后导入；默认皮肤由 `defaultTheme` 决定。皮肤层只允许覆盖颜色、边框、阴影、圆角和字体，不修改网格与布局；新增或回退皮肤只增删这一层和配置项，不影响基础层。
+氛围主题由 `src/data/themes.ts` 配置（id / 名称 / 描述），默认 `nightfall`；四套主题共用同一套布局，只切换背景画面、光晕与强调色。主题菜单读写 `bai-skin` 并切换 `html[data-skin]`。**主题 token 必须定义在 `html[data-skin]` 上，不要写成 `html[data-skin] body`**：`body.lottery-game`、`body.snake-game` 等独立游戏舞台会在 body 上覆盖变量，`html[data-skin] body` 会压过它们并破坏游戏配色。新增主题时在 `src/data/themes.ts` 追加配置，并在 `31-nightfall-core.css` 增加变量、背景图与 `--firefly-rgb` / `--firefly-alt-rgb`。
+
+首页采用单屏舞台：`HomePage.astro` 输出带 `data-panel` 的面板，`src/data/navigation.ts` 是面板与 dock 的唯一配置；面板 hash（`/#projects` 等）和 dock 点击由内联在 `HomePage.astro` 的脚本负责切换，不依赖异步模块。`AmbientStage.astro` + `ambient.ts` 提供背景图、呼吸光晕与 Canvas 流萤；`31` 的 token 与 `body[data-atmosphere]` 控制每屏的微光变化。独立深色游戏页保留自己的 body 级变量与舞台，主题层只做对比度和圆角保护（49），不覆盖其游戏色板。
 
 ## 3. 模块化原则
 
@@ -76,6 +78,7 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 
 - Markdown frontmatter 必须通过 `src/content/config.ts` 的 schema 校验。
 - 新增条目优先使用 Markdown，不在页面中硬编码想法、项目、工具或收藏内容。
+- 新增或调整首页面板时，同时更新 `src/data/navigation.ts` 的 `panel` / `href` 和 `HomePage.astro` 的 `data-panel` 包装；面板内区块仍保留自身 `id` 供锚点与样式使用。`/#panel` 直达必须能打开对应面板并高亮 dock。
 - 想法使用 `kind: idea`，进入首页“起一个想法”、想法归档和详情页；可通过 `status` 记录想法萌芽、推敲中、准备实现、实现中或已实现。
 - 工具使用 `kind: tool`，通过 `area: tiny` 或 `area: standalone` 进入对应区域。
 - 媒体使用 `kind: media`，通过 `mediaType: book | screen | music | game` 分类；书名统一用中文书名号展示，书籍可填写 `wordCount`，并使用 `color` 为不同条目分配视觉主题。

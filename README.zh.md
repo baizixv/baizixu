@@ -28,18 +28,20 @@ npm run preview           # 预览构建产物
 - `src/content/entriesEn/`：与中文条目同名的英文译文，缺失时自动回退中文。
 - `src/i18n/`：多语言词典（`ui.ts`）与路径/翻译助手（`utils.ts`）。
 - `src/pages/`：首页、文章/项目/游戏/想法列表、关于页和详情页路由；英文版本位于 `src/pages/en/`。
-- `src/components/sections/`：首页各内容区块。
-- `src/components/shared/`：跨页面复用的通用组件（Footer、联系我弹窗）。
+- `src/components/sections/`：首页舞台里的各内容面板（现在、项目、游戏、媒体、工具、外链、文章、想法、关于）。
+- `src/components/shared/`：跨页面复用的通用组件（氛围背景、左侧 dock、Footer、ClosingCta、联系我弹窗）。
 - `src/components/pages/`：中英路由共用的页面组件。
-- `src/scripts/`：全局交互脚本（site 主题/弹窗、search 站内搜索、pwa 安装）。
+- `src/scripts/`：全局交互脚本（site 氛围/弹窗、ambient 流萤背景、search 站内搜索、pwa 安装）。
 - `src/scripts/pages/`：绑定具体页面的工具/游戏脚本。
 - `src/styles/global.css`：全局样式入口，只负责按顺序导入 CSS 模块。
-- `src/styles/modules/`：按基础层、首页区块、独立工具、游戏、响应式覆盖层、全局 UI 和主题皮肤拆分的 CSS 模块；文件名前缀数字即导入顺序（层叠顺序），每个文件不超过 300 行。
-- `src/data/themes.ts`：主题皮肤配置（id / 名称 / 描述），新增皮肤只需追加一项并补一个皮肤模块。
+- `src/styles/modules/`：01-30 为结构层（基础、内容区、独立工具、游戏、页面和旧响应式），31-50 为沉浸主题层（氛围、壳层、舞台、卡片、内页、独立游戏与工具工作台），51-54 为响应式；文件名前缀数字即导入顺序，每个文件不超过 300 行。
+- `src/data/themes.ts`：氛围主题配置（id / 名称 / 描述），四套氛围共用同一布局，只切换背景、光晕与强调色。
+- `src/data/navigation.ts`：首页面板与左侧 dock 导航的唯一配置；新增面板时在这里登记。
 - `src/lib/`：跨功能复用的浏览器工具，例如防御性 localStorage 读写。
 - `scripts/check-file-limits.mjs`：构建前执行的源文件行数检查。
-- `public/assets/`：本地 Logo、favicon、首页插画和项目封面。
+- `public/assets/`：本地 Logo、favicon、原创氛围背景、首页插画和项目封面。
 - `scripts/generate_assets.py`：使用 Pillow 重新生成整套网站图形资源。
+- `scripts/generate_ambient.py`：生成四套 1920×1200 原创深夜森林氛围背景（需系统 Python 的 Pillow + numpy）。
 
 游戏与工具相关的文件：
 
@@ -55,17 +57,19 @@ npm run preview           # 预览构建产物
 ## 多语言与主题
 
 - **语言**：默认中文且不带前缀，英文在 `/en/` 下。UI 文案在 `src/i18n/ui.ts`，组件用 `useTranslations(locale)` 取词、用 `localizePath()` 拼路径。内容译文放在 `src/content/entriesEn/`，缺译文时自动回退中文。
-- **主题皮肤**：配置在 `src/data/themes.ts`，皮肤层是 `src/styles/modules/` 里编号 31 起、最后导入的模块（只覆盖颜色/边框/阴影/字体，不改布局）。顶栏调色板菜单可在线切换，`localStorage.bai-skin` 记忆选择。
+- **沉浸式首页**：首页是单屏舞台，左侧 dock 切换内容面板，面板由 `data-panel` 标识，URL hash（如 `/#projects`、`/#about`）可直接定位。切换逻辑内联在 `HomePage.astro`，保证首屏和交互不依赖异步模块加载。
+- **氛围主题**：配置在 `src/data/themes.ts`，提供「流萤夜航 / 苔影深林 / 雾海潮汐 / 余烬微光」四套深夜森林氛围。31 号模块定义主题变量与四套背景，主题逻辑统一通过 `html[data-skin]` 上的 token 驱动；顶栏调色板菜单在线切换，`localStorage.bai-skin` 记忆选择。
 
 ## 图形资源
 
-网站图形由本地 Python/Pillow 脚本生成，不依赖在线图片服务：
+网站图形与氛围背景由本地 Python/Pillow 脚本生成，不依赖在线图片服务：
 
 ```bash
 python3 scripts/generate_assets.py
+/usr/bin/python3 scripts/generate_ambient.py   # 需要 Pillow + numpy 的系统 Python
 ```
 
-修改脚本中的配色或绘制逻辑后重新执行即可，生成结果会写入 `public/assets/`。
+修改脚本中的配色或绘制逻辑后重新执行即可，生成结果会写入 `public/assets/`。`generate_ambient.py` 使用固定随机种子，重复运行可得到相同图片。
 
 ## 人类基准测试
 

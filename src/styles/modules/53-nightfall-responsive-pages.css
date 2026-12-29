@@ -1,0 +1,289 @@
+/* 53 Nightfall responsive pages
+ * Tablet and large-phone rules for inner pages.
+ */
+
+@media (max-width: 900px) {
+  .section-wrap {
+    width: calc(100% - 32px);
+  }
+  .detail-page,
+  .archive-page,
+  .about-page,
+  .tools-page,
+  .benchmark-page,
+  .ogden-page,
+  .chicken-page,
+  .wealth-page,
+  .wheel-page,
+  .lottery-page,
+  .snake-page {
+    padding-top: 94px;
+    padding-bottom: 64px;
+  }
+  .detail-article {
+    padding: 28px 24px 30px;
+    border-radius: 16px;
+  }
+  .archive-heading {
+    margin-bottom: 28px;
+  }
+  .about-page-head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 30px;
+  }
+  .about-author-block {
+    grid-template-columns: 60px 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+  .about-author-mark {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+  }
+  .about-author-block .mail-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .about-stats {
+    margin: 20px 0 34px;
+  }
+  .about-progress,
+  .about-releases {
+    padding-top: 30px;
+  }
+  .about-releases {
+    margin-top: 34px;
+  }
+  .progress-list,
+  .release-list {
+    margin-left: 0;
+  }
+  .tools-page-header {
+    padding-bottom: 26px;
+  }
+  .tools-page-mark {
+    width: 68px;
+    height: 68px;
+  }
+  .library-catalog-group {
+    padding: 18px 18px 20px;
+  }
+  .library-status-groups {
+    margin: 14px 0 0;
+  }
+  .archive-list,
+  .archive-project-list,
+  .idea-archive-list {
+    padding: 5px 14px;
+  }
+  .idea-history {
+    padding: 20px;
+  }
+  .idea-history-list a {
+    grid-template-columns: 120px 1fr 16px;
+    gap: 12px;
+  }
+  .contact-modal-card {
+    padding: 26px 22px 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .tools-directory {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .tools-directory-card {
+    min-height: 210px;
+  }
+  .library-catalog-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .library-item-meta {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .idea-history-list a {
+    grid-template-columns: 1fr 15px;
+  }
+  .idea-history-list a > div {
+    grid-column: 1;
+  }
+  .idea-history-list p {
+    grid-column: 1;
+  }
+  .idea-history-list svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* 560px and below: detail, archive, about ------------------------------ */
+@media (max-width: 560px) {
+  .section-wrap {
+    width: calc(100% - 20px);
+  }
+  .detail-page,
+  .archive-page,
+  .about-page,
+  .tools-page,
+  .benchmark-page,
+  .ogden-page,
+  .chicken-page,
+  .wealth-page,
+  .wheel-page,
+  .lottery-page,
+  .snake-page {
+    padding-top: 82px;
+    padding-bottom: 54px;
+  }
+  .back-link {
+    margin-bottom: 24px;
+    padding: 6px 10px;
+    font-size: 9px;
+  }
+  .detail-article {
+    margin-bottom: 20px;
+    padding: 20px 15px 22px;
+    border-radius: 14px;
+  }
+  .detail-article h1 {
+    margin-bottom: 12px;
+    font-size: 29px;
+    line-height: 1.34;
+  }
+  .detail-lede {
+    padding-bottom: 18px;
+    font-size: 12.5px;
+    line-height: 1.9;
+  }
+  .detail-body {
+    padding-top: 20px;
+    font-size: 13px;
+    line-height: 1.95;
+  }
+  .detail-body h2 {
+    margin: 26px 0 10px;
+    font-size: 18px;
+  }
+  .detail-body pre {
+    padding: 12px;
+    font-size: 11.5px;
+  }
+  .detail-body table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .detail-body th,
+  .detail-body td {
+    min-width: 110px;
+    padding: 9px 10px;
+  }
+  .detail-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .detail-actions > a {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+  .archive-heading {
+    margin-bottom: 24px;
+  }
+  .archive-heading h1 {
+    margin-bottom: 10px;
+    font-size: 33px;
+  }
+  .archive-heading p:last-child {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+  .archive-list,
+  .archive-project-list,
+  .idea-archive-list {
+    padding: 4px 10px;
+    border-radius: 14px;
+  }
+  .archive-row {
+    grid-template-columns: minmax(0, 1fr) 14px;
+    gap: 10px;
+    padding: 14px 2px;
+  }
+  .archive-row .tag,
+  .archive-row > .mono {
+    grid-column: 1;
+  }
+  .archive-row > .mono {
+    display: none;
+  }
+  .archive-row > svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 3px;
+  }
+  .archive-row h2,
+  .archive-project-row h2 {
+    font-size: 16px;
+  }
+  .archive-row p,
+  .archive-project-row p {
+    font-size: 10.5px;
+  }
+  .archive-project-row {
+    grid-template-columns: 84px minmax(0, 1fr) 14px;
+    gap: 11px;
+    padding: 11px 2px;
+  }
+  .archive-project-row > div {
+    min-width: 0;
+  }
+  .archive-project-visual {
+    height: 64px;
+    border-radius: 8px;
+  }
+  .archive-project-visual span {
+    font-size: 13px;
+  }
+  .idea-archive-row {
+    grid-template-columns: 22px minmax(0, 1fr) 14px;
+    gap: 9px;
+    padding: 14px 2px;
+  }
+  .idea-archive-row > .mono {
+    display: none;
+  }
+  .idea-archive-row h2 {
+    font-size: 17px;
+  }
+  .idea-archive-row p {
+    font-size: 10.5px;
+  }
+  .idea-archive-row > svg {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 4px;
+  }
+  .idea-archive-index {
+    font-size: 8px;
+  }
+  .idea-history {
+    margin-bottom: 20px;
+    padding: 16px 15px;
+    border-radius: 14px;
+  }
+  .idea-history-heading h2 {
+    font-size: 19px;
+  }
+  .idea-history-list strong {
+    font-size: 12px;
+  }
+  .idea-history-list a {
+    padding: 12px 0;
+  }
+}

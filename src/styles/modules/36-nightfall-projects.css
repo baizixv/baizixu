@@ -1,0 +1,205 @@
+/* 36 Nightfall projects & games
+ * Shared glass card base, project grid and game lab cards.
+ */
+
+.stage-panel .projects-section .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.stage-panel .project-card,
+.stage-panel .game-card,
+.stage-panel .media-card,
+.stage-panel .tiny-tool-card,
+.stage-panel .standalone-tool-card,
+.stage-panel .idea-card,
+.stage-panel .writing-feature {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px) saturate(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  transition:
+    transform 0.28s var(--ease),
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.28s;
+}
+.stage-panel .project-card,
+.stage-panel .game-card {
+  padding: 9px 9px 7px;
+  min-width: 0;
+}
+.stage-panel .project-card:hover,
+.stage-panel .game-card:hover,
+.stage-panel .media-card:hover,
+.stage-panel .tiny-tool-card:hover,
+.stage-panel .standalone-tool-card:hover,
+.stage-panel .idea-card:hover,
+.stage-panel .writing-feature:hover {
+  border-color: var(--line-strong);
+  background: var(--card-hover);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(-3px);
+}
+
+/* Projects & games ------------------------------------------------------- */
+.stage-panel .projects-section .project-visual,
+.stage-panel .game-card .project-visual {
+  position: relative;
+  height: 158px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #132327;
+  box-shadow: none;
+  transform: none;
+}
+.stage-panel .project-visual > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+.stage-panel .project-card:hover .project-visual > img,
+.stage-panel .game-card:hover .project-visual > img {
+  transform: scale(1.035);
+}
+.stage-panel .project-card:hover .project-visual,
+.stage-panel .game-card:hover .project-visual {
+  box-shadow: none;
+  transform: none;
+}
+.stage-panel .project-visual .game-fallback-mark {
+  padding: 0 22px;
+  color: var(--ink);
+  font: 500 22px/1.35 "Noto Sans SC", sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.stage-panel .project-info,
+.stage-panel .game-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 5px 6px;
+  border: 0;
+  color: var(--ink);
+}
+.stage-panel .project-info > div,
+.stage-panel .game-info > div {
+  min-width: 0;
+}
+.stage-panel .project-info h3,
+.stage-panel .game-info h3 {
+  margin: 6px 0 5px;
+  color: var(--ink-strong);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+}
+.stage-panel .project-info p,
+.stage-panel .game-info p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.72;
+}
+.stage-panel .project-type {
+  color: var(--accent);
+  font-size: 8.5px;
+}
+.stage-panel .project-info > svg,
+.stage-panel .game-info > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 8px;
+  color: var(--faint);
+  transition: color 0.2s, transform 0.25s var(--ease);
+}
+.stage-panel .project-card:hover .project-info > svg,
+.stage-panel .game-card:hover .game-info > svg {
+  color: var(--accent-bright);
+  transform: translate(2px, -2px);
+}
+.stage-panel .games-section .game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.stage-panel .games-section .project-visual {
+  background: #142326;
+}
+.stage-panel .games-intro,
+.stage-panel .tools-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 620px;
+  margin: 0 0 20px;
+}
+.stage-panel .games-intro p,
+.stage-panel .tools-intro p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+.stage-panel .games-symbol,
+.stage-panel .tools-symbol {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.stage-panel .games-symbol svg,
+.stage-panel .tools-symbol svg {
+  width: 16px;
+  height: 16px;
+}
+.stage-panel .game-play {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: rgba(5, 12, 13, 0.72);
+  color: var(--ink-soft);
+  font: 8.5px "DM Mono", monospace;
+  letter-spacing: 0.04em;
+  opacity: 0.94;
+  transform: none;
+  backdrop-filter: blur(10px);
+  transition: opacity 0.2s, background 0.2s;
+}
+.stage-panel .game-play svg {
+  width: 11px;
+  height: 11px;
+}
+.stage-panel .game-play svg:last-child {
+  margin-left: 2px;
+}
+.stage-panel .game-card:hover .game-play {
+  background: var(--accent);
+  color: #1b2824;
+  border-color: transparent;
+}
+.stage-panel .games-heading {
+  margin-bottom: 16px;
+}

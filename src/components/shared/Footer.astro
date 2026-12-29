@@ -1,5 +1,4 @@
 ---
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-astro';
 import { getAbout } from '@/data/about';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
@@ -12,15 +11,11 @@ const t = useTranslations(locale);
 const about = getAbout(locale);
 const year = new Date().getFullYear();
 ---
-<section class="closing section-wrap">
-  <div><p class="eyebrow">KEEP IN TOUCH</p><h2>{t('footer.closing')}<br /><em>{t('footer.closingAccent')}</em></h2></div>
-  <a class="mail-button" href={`mailto:${about.email}`}><Mail /><span>{about.email}</span><ArrowUpRight /></a>
-</section>
-<footer class="footer section-wrap">
+
+<footer class="footer">
   <div class="footer-main">
     <span>© {year} {about.name}</span>
-    <span>{t('footer.made')} <b>✳</b></span>
-    <a href="#top">{t('footer.top')} <ArrowUp /></a>
+    <span>{t('footer.made')} <b>✦</b></span>
   </div>
   <div class="footer-records">
     <a class="footer-record" href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">{t('footer.records')}</a>

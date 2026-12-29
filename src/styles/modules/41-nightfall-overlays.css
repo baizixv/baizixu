@@ -1,0 +1,227 @@
+/* 41 Nightfall overlays
+ * Search results, contact dialog and install toast.
+ */
+
+/* Search ---------------------------------------------------------------- */
+.search-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  width: min(420px, calc(100vw - 44px));
+  max-height: min(520px, calc(100vh - 140px));
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-strong);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(26px) saturate(1.15);
+  -webkit-backdrop-filter: blur(26px) saturate(1.15);
+}
+.search-ai-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgba(238, 244, 241, 0.035);
+  color: var(--muted);
+  font: 9.5px "DM Mono", monospace;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  cursor: pointer;
+  text-align: left;
+}
+.search-ai-row span:first-child {
+  color: var(--accent);
+}
+.search-ai-row.active {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.search-ai-box {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.search-ai-q {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.search-ai-answer {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.search-list {
+  padding: 6px;
+}
+.search-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "kind title"
+    "kind desc";
+  gap: 1px 10px;
+  align-items: baseline;
+  padding: 10px 11px;
+  border-left: 2px solid transparent;
+  border-radius: 8px;
+  transition: background 0.18s, border-color 0.18s;
+}
+.search-result:hover,
+.search-result.active {
+  background: rgba(238, 244, 241, 0.06);
+  border-left-color: var(--accent);
+}
+.search-kind {
+  grid-area: kind;
+  align-self: start;
+  margin-top: 1px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font: 8.5px "DM Mono", monospace;
+}
+.search-result strong {
+  grid-area: title;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.search-desc {
+  grid-area: desc;
+  color: var(--muted);
+  font-size: 11px;
+}
+.search-empty {
+  padding: 22px 14px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Contact dialog --------------------------------------------------------- */
+body.modal-open {
+  overflow: hidden;
+}
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 7, 8, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.contact-modal[hidden] {
+  display: none;
+}
+.contact-modal-card {
+  position: relative;
+  width: min(410px, 100%);
+  padding: 30px 28px 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel-strong);
+  color: var(--ink);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(28px) saturate(1.15);
+  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+}
+.contact-modal-card h3 {
+  margin: 6px 0 6px;
+  font-size: 23px;
+  font-weight: 500;
+}
+.contact-note {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.contact-label {
+  flex: 0 0 46px;
+  width: 46px;
+  color: var(--muted);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+.contact-value {
+  flex: 1;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+.contact-value[data-copy] {
+  cursor: pointer;
+}
+.contact-value[data-copy]:hover,
+.contact-value[href]:hover {
+  color: var(--accent-bright);
+}
+.contact-copy {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 9px "DM Mono", monospace;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.contact-copy:hover {
+  background: rgba(238, 244, 241, 0.06);
+  border-color: var(--line-strong);
+}
+.contact-copy.copied {
+  background: var(--accent);
+  border-color: transparent;
+  color: #1b2824;
+}
+.contact-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.contact-mail {
+  margin-top: 20px;
+}
+
+/* Toast ------------------------------------------------------------------ */
+.pwa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 80;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-strong);
+  color: var(--ink);
+  font: 11px "Manrope", "Noto Sans SC", sans-serif;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.pwa-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

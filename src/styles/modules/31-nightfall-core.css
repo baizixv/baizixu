@@ -1,0 +1,266 @@
+/* 31 Nightfall core
+ * "Nightfall" immersive theme: deep-forest darkness, warm fireflies, glass panels.
+ * Loaded after the structural modules (01-30); everything visual lives in 31-37.
+ */
+
+html[data-skin] {
+  color-scheme: dark;
+  --ink: #eef4f1;
+  --ink-strong: #f8fbf9;
+  --ink-soft: #d3e1db;
+  --muted: #95a9a3;
+  --faint: #6e8380;
+  --paper: #050c0d;
+  --paper-deep: #0b171a;
+  --white: rgba(14, 27, 31, 0.78);
+  --dark: #071012;
+  --line: rgba(206, 230, 222, 0.14);
+  --line-strong: rgba(206, 230, 222, 0.28);
+  --accent: #e9c07c;
+  --accent-bright: #f8dba8;
+  --accent-soft: rgba(233, 192, 124, 0.12);
+  --on-accent: #17231f;
+  --blue: var(--accent);
+  --yellow: var(--accent);
+  --pink: #e7a58f;
+  --green: #93c9b0;
+  --card: rgba(13, 25, 29, 0.72);
+  --card-hover: rgba(22, 38, 43, 0.88);
+  --panel: rgba(12, 24, 28, 0.8);
+  --panel-strong: rgba(13, 26, 30, 0.93);
+  --dock: rgba(19, 31, 36, 0.78);
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.22);
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  --border: 1px solid var(--line);
+  --ease: cubic-bezier(0.22, 0.75, 0.26, 1);
+  --ambient-image: url('/assets/ambient-nightfall.jpg');
+  --ambient-glow-a: rgba(240, 184, 96, 0.26);
+  --ambient-glow-b: rgba(42, 128, 104, 0.3);
+  --firefly-rgb: 245, 198, 126;
+  --firefly-alt-rgb: 160, 220, 190;
+  --dock-offset: 112px;
+  --stage-left: 140px;
+}
+
+html[data-skin="moss"] {
+  --accent: #bfdfa0;
+  --accent-bright: #dcf0c0;
+  --accent-soft: rgba(191, 223, 160, 0.12);
+  --ambient-image: url('/assets/ambient-moss.jpg');
+  --ambient-glow-a: rgba(126, 196, 126, 0.26);
+  --ambient-glow-b: rgba(38, 120, 88, 0.36);
+  --firefly-rgb: 208, 234, 152;
+  --firefly-alt-rgb: 148, 224, 194;
+}
+
+html[data-skin="tide"] {
+  --accent: #9ed6e3;
+  --accent-bright: #c9eef6;
+  --accent-soft: rgba(158, 214, 227, 0.12);
+  --ambient-image: url('/assets/ambient-tide.jpg');
+  --ambient-glow-a: rgba(92, 178, 206, 0.28);
+  --ambient-glow-b: rgba(24, 84, 126, 0.36);
+  --firefly-rgb: 158, 220, 240;
+  --firefly-alt-rgb: 192, 236, 230;
+}
+
+html[data-skin="ember"] {
+  --accent: #f2a076;
+  --accent-bright: #ffc6a2;
+  --accent-soft: rgba(242, 160, 118, 0.12);
+  --ambient-image: url('/assets/ambient-ember.jpg');
+  --ambient-glow-a: rgba(230, 118, 70, 0.28);
+  --ambient-glow-b: rgba(141, 44, 44, 0.3);
+  --firefly-rgb: 255, 172, 114;
+  --firefly-alt-rgb: 255, 208, 164;
+}
+
+/* Atmosphere layer ------------------------------------------------------- */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #03090a;
+}
+.ambient-poster {
+  position: absolute;
+  inset: -3%;
+  background: var(--ambient-image) center / cover no-repeat;
+  opacity: 0.96;
+  transform: scale(1.04);
+  animation: ambient-breathe 46s ease-in-out infinite alternate;
+}
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  transition: background 1.2s var(--ease), opacity 1.2s var(--ease);
+}
+.ambient-glow-a {
+  top: -18%;
+  right: -6%;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(circle, var(--ambient-glow-a) 0%, transparent 68%);
+  animation: glow-drift-a 28s ease-in-out infinite alternate;
+}
+.ambient-glow-b {
+  bottom: -28%;
+  left: 4%;
+  width: 58vw;
+  height: 58vw;
+  background: radial-gradient(circle, var(--ambient-glow-b) 0%, transparent 68%);
+  animation: glow-drift-b 34s ease-in-out infinite alternate;
+}
+.ambient-beams {
+  position: absolute;
+  inset: -20%;
+  background:
+    linear-gradient(112deg, transparent 38%, rgba(255, 224, 176, 0.08) 48%, transparent 58%),
+    linear-gradient(68deg, transparent 58%, rgba(190, 236, 220, 0.05) 67%, transparent 76%);
+  filter: blur(26px);
+  mix-blend-mode: screen;
+  animation: beam-breathe 24s ease-in-out infinite alternate;
+}
+.ambient-fireflies {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse at 60% 36%, transparent 16%, rgba(2, 7, 8, 0.24) 60%, rgba(2, 6, 7, 0.82) 100%),
+    linear-gradient(90deg, rgba(2, 6, 7, 0.76) 0%, rgba(2, 7, 8, 0.3) 38%, transparent 64%),
+    linear-gradient(0deg, rgba(2, 6, 7, 0.9) 0%, transparent 40%);
+}
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+body.lottery-game .ambient,
+body.snake-game .ambient {
+  display: none;
+}
+
+@keyframes ambient-breathe {
+  from { transform: scale(1.04) translate3d(-0.6%, 0.4%, 0); }
+  to { transform: scale(1.1) translate3d(0.8%, -0.8%, 0); }
+}
+@keyframes glow-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
+  to { transform: translate3d(-7%, 9%, 0) scale(1.12); opacity: 0.95; }
+}
+@keyframes glow-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); opacity: 0.65; }
+  to { transform: translate3d(8%, -8%, 0) scale(1); opacity: 0.9; }
+}
+@keyframes beam-breathe {
+  from { opacity: 0.5; transform: translateX(-1.5%); }
+  to { opacity: 0.85; transform: translateX(1.5%); }
+}
+
+/* Base ------------------------------------------------------------------- */
+html {
+  background: #040a0b;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #040a0b;
+  color: var(--ink);
+  font-family: "Manrope", "Noto Sans SC", sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+body.stage-home {
+  overflow: hidden;
+}
+.site-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  overflow: visible;
+  padding-left: var(--dock-offset);
+}
+::selection {
+  color: #17231f;
+  background: var(--accent-bright);
+}
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 4px;
+}
+h1, h2, h3, h4 {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-strong);
+}
+h1 em, h2 em, h3 em, .closing em {
+  color: var(--accent);
+  font-style: normal;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+.eyebrow, .section-label, .mono, .kicker, .project-type, .library-kind,
+.media-type, .brand-copy small, .stats dt, .archive-row > .mono {
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 400;
+}
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 14px var(--accent);
+  animation: dot-breathe 3.6s ease-in-out infinite;
+}
+@keyframes dot-breathe {
+  50% { opacity: 0.55; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent), 0 0 20px var(--accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

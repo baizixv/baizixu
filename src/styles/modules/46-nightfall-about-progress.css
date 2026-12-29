@@ -1,0 +1,161 @@
+/* 46 Nightfall progress
+ * About page progress list, changelog and return link.
+ */
+
+.about-progress {
+  margin-top: 0;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+.progress-list {
+  max-width: 780px;
+  margin-left: auto;
+}
+.progress-item {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.progress-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.progress-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.progress-item h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.progress-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.progress-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font: 8.5px "DM Mono", monospace;
+}
+.progress-status svg {
+  width: 11px;
+  height: 11px;
+}
+.progress-yellow {
+  background: rgba(233, 192, 124, 0.13);
+  color: var(--accent-bright);
+}
+.progress-pink {
+  background: rgba(231, 165, 143, 0.13);
+  color: #f0b9a8;
+}
+.about-progress-bar {
+  height: 2px;
+  margin-top: 15px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(238, 244, 241, 0.12);
+}
+.about-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.bar-blue {
+  background: var(--accent);
+}
+.bar-yellow {
+  background: var(--accent-bright);
+}
+.bar-pink {
+  background: #e7a58f;
+}
+.progress-percent {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--faint);
+  font: 8.5px "DM Mono", monospace;
+}
+.progress-percent b {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.about-releases {
+  margin-top: 46px;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+.release-list {
+  max-width: 780px;
+  margin-left: auto;
+}
+.release-item {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.release-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.release-version {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.release-version strong {
+  color: var(--accent);
+  font: 500 12px "DM Mono", monospace;
+}
+.release-version small {
+  color: var(--faint);
+  font: 8.5px "DM Mono", monospace;
+}
+.release-copy h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.release-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.85;
+}
+.current-release {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 8.5px "DM Mono", monospace;
+}
+.current-release svg {
+  width: 10px;
+  height: 10px;
+}
+.about-back {
+  margin-top: 40px;
+  margin-bottom: 0;
+}

@@ -1,0 +1,292 @@
+/* 52 Nightfall responsive mobile
+ * Small-screen rules for the stage, hero and home cards.
+ */
+
+/* 560px and below ------------------------------------------------------- */
+@media (max-width: 560px) {
+  :root,
+  html[data-skin] {
+    --dock-offset: 62px;
+    --stage-left: 68px;
+  }
+  .topbar {
+    height: 64px;
+    padding: 0 10px 0 14px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+  .brand-copy strong {
+    font-size: 13px;
+  }
+  .icon-button {
+    width: 34px;
+    height: 34px;
+  }
+  .topbar .search-box {
+    width: 34px;
+    height: 34px;
+  }
+  .topbar .search-box.expanded {
+    top: 58px;
+    left: 66px;
+    right: 10px;
+  }
+  .search-panel {
+    top: 110px;
+    left: 66px;
+    right: 10px;
+  }
+  .skin-panel {
+    width: min(268px, calc(100vw - 20px));
+  }
+  .stage-dock {
+    left: 8px;
+    gap: 4px;
+  }
+  .dock-item {
+    width: 42px;
+    height: 42px;
+    gap: 2px;
+    padding: 3px 2px;
+    border-radius: 9px;
+    font-size: 8px;
+  }
+  .dock-item svg {
+    width: 15px;
+    height: 15px;
+  }
+  .footer {
+    left: 12px;
+    bottom: 10px;
+    max-width: calc(100vw - var(--dock-offset) - 18px);
+    font-size: 8.5px;
+    line-height: 1.5;
+  }
+  .footer-records {
+    display: none;
+  }
+  .footer-record {
+    font-size: 8px;
+  }
+  .stage {
+    padding: 62px 12px 8px var(--stage-left);
+  }
+  .stage-panel {
+    padding: 0 6px 64px 0;
+  }
+  .stage::after {
+    height: 54px;
+  }
+  .home-hero {
+    gap: 18px;
+    padding-top: 2px;
+  }
+  .home-kicker {
+    margin-bottom: 13px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+  .home-name {
+    margin-bottom: 7px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .home-hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(24px, 7.2vw, 29px);
+    line-height: 1.45;
+  }
+  .home-lede {
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.95;
+  }
+  .home-actions {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .home-primary {
+    height: 39px;
+    padding: 0 14px;
+    font-size: 11px;
+  }
+  .home-contact-link {
+    font-size: 11px;
+  }
+  .home-stats {
+    gap: 10px 18px;
+    padding-top: 11px;
+  }
+  .home-stats dd {
+    font-size: 15px;
+  }
+  .home-stats dt {
+    font-size: 8px;
+  }
+  .home-quote {
+    margin-top: 15px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .now-panel {
+    max-width: 100%;
+    padding: 11px 11px 13px;
+    border-radius: 14px;
+  }
+  .now-image-wrap {
+    height: 142px;
+  }
+  .now-content {
+    padding: 11px 2px 4px;
+  }
+  .now-content h2 {
+    font-size: 18px;
+  }
+  .now-note {
+    margin-bottom: 10px;
+    font-size: 10.5px;
+  }
+  .stage-panel .section-heading {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .stage-panel .section-heading h2 {
+    font-size: 21px;
+  }
+  .stage-panel .view-all {
+    margin-top: 0;
+    padding-bottom: 2px;
+    font-size: 8.5px;
+    white-space: nowrap;
+  }
+  .stage-panel .project-card,
+  .stage-panel .game-card {
+    padding: 8px 8px 6px;
+  }
+  .stage-panel .project-info h3,
+  .stage-panel .game-info h3 {
+    font-size: 16px;
+  }
+  .stage-panel .project-info p,
+  .stage-panel .game-info p {
+    font-size: 10.5px;
+  }
+  .stage-panel .projects-section .project-visual,
+  .stage-panel .game-card .project-visual {
+    height: 154px;
+  }
+  .stage-panel .media-card {
+    min-height: 166px;
+    padding: 14px;
+  }
+  .stage-panel .media-card h3 {
+    font-size: 19px;
+  }
+  .stage-panel .tiny-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stage-panel .tiny-tool-card {
+    min-height: 142px;
+    padding: 11px;
+  }
+  .stage-panel .tiny-tool-icon {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 11px;
+  }
+  .stage-panel .tiny-tool-card h4 {
+    font-size: 12.5px;
+  }
+  .stage-panel .tiny-tool-card p {
+    font-size: 9.5px;
+  }
+  .stage-panel .library-list {
+    padding: 3px 8px;
+  }
+  .stage-panel .library-row {
+    grid-template-columns: 20px 28px 1fr 13px;
+    gap: 8px;
+    min-height: 62px;
+    padding: 7px 2px;
+  }
+  .stage-panel .library-kind,
+  .stage-panel .external-label {
+    display: none;
+  }
+  .stage-panel .library-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .stage-panel .library-name strong {
+    font-size: 13px;
+  }
+  .stage-panel .library-name small {
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+  .stage-panel .writing-feature {
+    min-height: 190px;
+    padding: 17px;
+  }
+  .stage-panel .writing-feature h3 {
+    padding-right: 34px;
+    font-size: 19px;
+  }
+  .stage-panel .writing-feature p {
+    font-size: 10.5px;
+    padding-right: 20px;
+  }
+  .stage-panel .article-list {
+    padding: 0 12px;
+  }
+  .stage-panel .article-row {
+    grid-template-columns: 1fr 13px;
+    gap: 9px;
+    min-height: 70px;
+  }
+  .stage-panel .article-row > .mono {
+    display: none;
+  }
+  .stage-panel .article-row h3 {
+    font-size: 13px;
+  }
+  .stage-panel .idea-card {
+    min-height: 164px;
+    padding: 15px;
+  }
+  .stage-panel .idea-card h3 {
+    margin-top: 15px;
+    font-size: 18px;
+  }
+  .stage-panel .about-preview {
+    padding: 17px;
+    gap: 16px;
+  }
+  .stage-panel .about-preview-copy h2 {
+    font-size: 23px;
+  }
+  .stage-panel .about-preview-card {
+    padding: 14px;
+    gap: 12px;
+  }
+  .closing {
+    padding: 18px;
+    margin-top: 14px;
+  }
+  .closing h2 {
+    font-size: 23px;
+  }
+  .closing .mail-button {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+}

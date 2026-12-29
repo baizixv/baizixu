@@ -41,20 +41,23 @@ const setupPwa = () => {
   cleanupInstall?.();
 
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const themeColors: Record<string, string> = {
+    nightfall: "#050b0c",
+    moss: "#04100d",
+    tide: "#040b12",
+    ember: "#0a0606",
+  };
   const updateThemeColor = () => {
     if (!themeColor) return;
     const skin = document.documentElement.dataset.skin;
-    const dark =
-      document.documentElement.dataset.theme === "dark" || document.body.classList.contains("dark");
-    themeColor.content = skin === "terminal" ? "#05070a" : dark ? "#131313" : "#f1ece0";
+    themeColor.content = themeColors[skin ?? ""] ?? themeColors.nightfall;
   };
   updateThemeColor();
   themeObserver = new MutationObserver(updateThemeColor);
   themeObserver.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-theme", "data-skin"],
+    attributeFilter: ["data-skin"],
   });
-  themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   const installButton = document.querySelector<HTMLButtonElement>("#install-button");
   const onInstallClick = async () => {

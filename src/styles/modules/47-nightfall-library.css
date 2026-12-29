@@ -1,0 +1,179 @@
+/* 45 Nightfall library
+ * Full library catalogue: grouped glass cards with reading / watching status.
+ */
+
+.library-page .archive-heading {
+  margin-bottom: 38px;
+}
+.library-catalog {
+  display: grid;
+  gap: 14px;
+  border-top: 0;
+}
+.library-catalog-group {
+  padding: 20px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.library-catalog-heading {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 13px;
+  align-items: center;
+}
+.library-catalog-heading .eyebrow {
+  margin-bottom: 3px;
+  font-size: 8.5px;
+}
+.library-catalog-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.library-catalog-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.library-catalog-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+.library-count {
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+}
+.library-status-groups {
+  margin: 15px 0 0 53px;
+}
+.library-status-group {
+  margin-bottom: 11px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(238, 244, 241, 0.024);
+}
+.library-status-group:last-child {
+  margin-bottom: 0;
+}
+.library-status-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 500;
+  background: transparent;
+}
+.library-status-heading small {
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+}
+.library-status-group-done .library-status-heading {
+  background: rgba(238, 244, 241, 0.055);
+  color: var(--ink-soft);
+}
+.library-status-group-current .library-status-heading {
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.library-status-group-next .library-status-heading {
+  background: rgba(233, 192, 124, 0.07);
+  color: var(--ink-soft);
+}
+.library-status-group .library-catalog-list {
+  margin: 0;
+  padding: 0 13px;
+}
+.library-status-group .library-catalog-item:first-child {
+  border-top: 0;
+}
+.library-catalog-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.library-catalog-item h3 {
+  margin: 0 0 4px;
+  color: var(--ink-strong);
+  font-family: "Manrope", "Noto Sans SC", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+}
+.library-catalog-item h3::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-right: 8px;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.library-catalog-item.media-tone-yellow h3::before {
+  background: var(--accent-bright);
+}
+.library-catalog-item.media-tone-pink h3::before {
+  background: #e7a58f;
+}
+.library-catalog-item.media-tone-green h3::before {
+  background: var(--green);
+}
+.library-catalog-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.library-item-meta {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 13px;
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.library-item-meta svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+}
+.library-item-meta .library-label {
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.library-status-empty {
+  margin: 0;
+  padding: 11px 13px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.library-catalog-empty {
+  margin: 0;
+  padding: 30px 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}

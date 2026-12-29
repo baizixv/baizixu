@@ -1,0 +1,167 @@
+/* 39 Nightfall ideas & about
+ * Idea cards and the about preview card inside the stage.
+ */
+
+/* Ideas ------------------------------------------------------------------ */
+.stage-panel .ideas-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  max-width: 660px;
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+.stage-panel .ideas-intro svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--accent);
+}
+.stage-panel .ideas-intro p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+.stage-panel .ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.stage-panel .idea-card {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.stage-panel .idea-card-top,
+.stage-panel .idea-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+.stage-panel .idea-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font: 9px "Noto Sans SC", sans-serif;
+}
+.stage-panel .idea-card h3 {
+  margin: 20px 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+}
+.stage-panel .idea-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+.stage-panel .idea-card-foot {
+  margin-top: auto;
+}
+.stage-panel .idea-card-foot svg {
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+}
+
+/* About preview ---------------------------------------------------------- */
+.stage-panel .about-preview {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 0;
+  padding: 26px 28px;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius);
+  background: var(--card) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.stage-panel .about-preview-copy h2 {
+  margin: 0 0 14px;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+}
+.stage-panel .about-preview-copy > p:not(.eyebrow) {
+  max-width: 40ch;
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.stage-panel .about-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(6, 15, 17, 0.58);
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.stage-panel .about-avatar {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--accent-bright), var(--accent));
+  color: #1b2824;
+  font-size: 23px;
+  font-weight: 600;
+}
+.stage-panel .about-preview-info {
+  flex: 1;
+  min-width: 0;
+}
+.stage-panel .about-preview-info .project-type {
+  color: var(--accent-bright);
+  font-size: 8px;
+}
+.stage-panel .about-preview-info strong {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.stage-panel .about-preview-info small {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  opacity: 0.82;
+}
+.stage-panel .about-contact {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.stage-panel .about-contact:hover {
+  background: var(--accent);
+  border-color: transparent;
+  color: #1b2824;
+}

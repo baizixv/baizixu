@@ -1,0 +1,192 @@
+/* 38 Nightfall links & essays
+ * External-link list and the writing feature inside the stage.
+ */
+
+/* External links --------------------------------------------------------- */
+.stage-panel .library-layout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 44px;
+  align-items: start;
+}
+.stage-panel .library-heading {
+  display: block;
+  margin: 0;
+}
+.stage-panel .heading-note {
+  max-width: 240px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.85;
+}
+.stage-panel .library-list {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.stage-panel .library-row {
+  display: grid;
+  grid-template-columns: 24px 32px 1fr auto auto 15px;
+  gap: 11px;
+  align-items: center;
+  min-height: 68px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s, padding 0.2s;
+}
+.stage-panel .library-row:last-child {
+  border-bottom: 0;
+}
+.stage-panel .library-row:hover {
+  padding-left: 8px;
+  background: rgba(238, 244, 241, 0.045);
+}
+.stage-panel .library-index {
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+}
+.stage-panel .library-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.stage-panel .library-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.stage-panel .pink-icon { background: rgba(231, 165, 143, 0.14); color: #f0b9a8; }
+.stage-panel .green-icon { background: rgba(147, 201, 176, 0.14); color: #b3e0cc; }
+.stage-panel .library-name strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+.stage-panel .library-name small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.stage-panel .library-kind {
+  color: var(--faint);
+  font-size: 8px;
+}
+.stage-panel .external-label {
+  color: var(--accent);
+  font: 8px "DM Mono", monospace;
+}
+.stage-panel .library-row > svg {
+  width: 13px;
+  height: 13px;
+  color: var(--faint);
+}
+
+/* Essays ----------------------------------------------------------------- */
+.stage-panel .content-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 18px;
+}
+.stage-panel .writing-feature {
+  position: relative;
+  min-height: 228px;
+  padding: 21px 22px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.stage-panel .article-meta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 24px;
+}
+.stage-panel .writing-feature h3 {
+  max-width: 28ch;
+  margin: 0 0 11px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+}
+.stage-panel .writing-feature p {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+.stage-panel .circle-link {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(238, 244, 241, 0.05);
+  color: var(--ink-soft);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.stage-panel .circle-link:hover {
+  background: var(--accent);
+  border-color: transparent;
+  color: #1b2824;
+  transform: translate(2px, -2px);
+}
+.stage-panel .article-list {
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.stage-panel .article-row {
+  display: grid;
+  grid-template-columns: 1fr auto 15px;
+  gap: 14px;
+  align-items: center;
+  min-height: 74px;
+  padding: 13px 2px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  transition: background 0.2s;
+}
+.stage-panel .article-row:first-child {
+  border-top: 0;
+}
+.stage-panel .article-row:hover {
+  background: rgba(238, 244, 241, 0.035);
+}
+.stage-panel .article-row h3 {
+  margin: 5px 0 3px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.stage-panel .article-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+.stage-panel .article-row > .mono {
+  color: var(--faint);
+  font-size: 8.5px;
+  align-self: start;
+  margin-top: 6px;
+}
+.stage-panel .article-row > svg {
+  width: 13px;
+  height: 13px;
+  color: var(--faint);
+}

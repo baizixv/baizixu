@@ -1,0 +1,16 @@
+---
+/**
+ * 全屏沉浸氛围层：原创背景图 + 呼吸光晕 + 缓缓上升的流萤粒子。
+ * 固定在最底层，不拦截交互；四套氛围由 html[data-skin] 驱动。
+ */
+---
+
+<div class="ambient" aria-hidden="true">
+  <div class="ambient-poster"></div>
+  <div class="ambient-glow ambient-glow-a"></div>
+  <div class="ambient-glow ambient-glow-b"></div>
+  <div class="ambient-beams"></div>
+  <canvas class="ambient-fireflies" id="firefly-canvas"></canvas>
+  <div class="ambient-vignette"></div>
+  <div class="ambient-grain"></div>
+</div>

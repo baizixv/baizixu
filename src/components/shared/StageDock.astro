@@ -1,0 +1,52 @@
+---
+import {
+  Bookmark,
+  FolderKanban,
+  Gamepad2,
+  Home,
+  LibraryBig,
+  Lightbulb,
+  PenLine,
+  UserRound,
+  Wrench,
+} from 'lucide-astro';
+import { navigation, panelForPath } from '@/data/navigation';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale: Lang;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const activePanel = panelForPath(Astro.url.pathname);
+const icons = {
+  now: Home,
+  projects: FolderKanban,
+  games: Gamepad2,
+  library: LibraryBig,
+  tools: Wrench,
+  bookmarks: Bookmark,
+  writing: PenLine,
+  ideas: Lightbulb,
+  about: UserRound,
+} as const;
+---
+
+<nav class="stage-dock" aria-label="主导航" data-stage-dock>
+  {navigation.map((item) => {
+    const Icon = icons[item.panel];
+    const active = activePanel === item.panel;
+    return (
+      <a
+        class:list={['dock-item', { active }]}
+        href={localizePath(item.href, locale)}
+        data-panel={item.panel}
+        aria-current={active ? 'page' : undefined}
+      >
+        <Icon aria-hidden="true" />
+        <span>{t(item.key)}</span>
+      </a>
+    );
+  })}
+</nav>
