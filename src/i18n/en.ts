@@ -62,6 +62,7 @@ export const en: Record<keyof typeof zh, string> = {
   'library.heading': 'Links',
   'library.note': 'Saving a link is not hoarding — it is a signpost for future me.',
   'library.external': 'External link',
+  'library.ungrouped': 'Other links',
   'writing.eyebrow': '06 / WORDS',
   'writing.heading': 'Essays',
   'writing.viewAll': 'All essays',

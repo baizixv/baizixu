@@ -60,6 +60,7 @@ export const zh = {
   'library.heading': '外链',
   'library.note': '收藏不是囤积链接，是给未来的自己留路标。',
   'library.external': '外部链接',
+  'library.ungrouped': '其他外链',
   'writing.eyebrow': '06 / WORDS',
   'writing.heading': '文章',
   'writing.viewAll': '查看全部',

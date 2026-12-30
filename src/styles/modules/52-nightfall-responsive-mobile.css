@@ -211,16 +211,15 @@
   .stage-panel .tiny-tool-card p {
     font-size: 9.5px;
   }
-  .stage-panel .library-list {
-    padding: 3px 8px;
-  }
+  .stage-panel .library-groups { gap: 10px; }
+  .stage-panel .library-group { padding: 2px 8px 3px; }
+  .stage-panel .library-group-heading { padding: 11px 2px 8px; }
   .stage-panel .library-row {
     grid-template-columns: 20px 28px 1fr 13px;
     gap: 8px;
     min-height: 62px;
     padding: 7px 2px;
   }
-  .stage-panel .library-kind,
   .stage-panel .external-label {
     display: none;
   }
