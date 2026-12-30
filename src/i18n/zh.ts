@@ -127,6 +127,7 @@ export const zh = {
   'articles.heading': '文章集',
   'articles.desc': '记录产品、开发、阅读和那些暂时没有结论的想法。',
   'articles.more': '更多文章',
+  'articles.back': '返回文章',
   'projects.title': '项目 · 白子诩',
   'projects.desc': '把想法做成可以被使用、被打开、被玩一下的东西。',
   'projects.more': '更多项目',

@@ -13,7 +13,7 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 <Layout title={t('zhihu.title')} description={t('zhihu.archiveDesc')}>
   <main class="archive-page section-wrap zhihu-archive-page">
-    <a class="back-link" href="/en/"><ArrowLeft /> {t('back.home')}</a>
+    <a class="back-link" href="/en/articles/"><ArrowLeft /> {t('articles.back')}</a>
     <div class="archive-heading"><p class="eyebrow">{t('writing.eyebrow')}</p><h1>{t('zhihu.heading')}</h1><p>{t('zhihu.archiveDesc')}</p></div>
     {localized.length > 0 ? <div class="archive-list zhihu-archive-list">
       {localized.map(({ entry, title, description, tag, author }) => <a class="archive-row zhihu-archive-row" href={`/en/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`}>

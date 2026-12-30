@@ -8,7 +8,7 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 <Layout title="知乎专栏 · 白子诩" description="收藏值得反复阅读的知乎回答，附上推荐笔记。">
   <main class="archive-page section-wrap zhihu-archive-page">
-    <a class="back-link" href="/"><ArrowLeft /> 返回首页</a>
+    <a class="back-link" href="/articles/"><ArrowLeft /> 返回文章</a>
     <div class="archive-heading"><p class="eyebrow">06 / WORDS</p><h1>知乎专栏</h1><p>把值得反复读的知乎回答收在这里，附上我的推荐笔记。点进卡片可以先看笔记，再跳转到知乎阅读原回答。</p></div>
     {items.length > 0 ? <div class="archive-list zhihu-archive-list">
       {items.map((item) => <a class="archive-row zhihu-archive-row" href={`/articles/zhihu/${item.id.replace(/\.md$/, '')}/`}>

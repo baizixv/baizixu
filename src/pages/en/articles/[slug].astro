@@ -18,7 +18,7 @@ const { Content } = await render(localized.translation ?? article);
 ---
 <Layout title={`${localized.title} · Baizixu`} description={localized.description}>
   <main class="detail-page section-wrap">
-    <a class="back-link" href="/en/"><ArrowLeft /> {t('back.home')}</a>
+    <a class="back-link" href="/en/articles/"><ArrowLeft /> {t('articles.back')}</a>
     <article class="detail-article">
       <div class="article-meta"><span class={`tag tag-${article.data.color ?? 'blue'}`}>{article.data.tag}</span><span class="mono">{article.data.date.toISOString().slice(0, 10)} · {article.data.minutes}</span></div>
       <h1>{localized.title}</h1>

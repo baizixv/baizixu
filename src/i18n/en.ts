@@ -129,6 +129,7 @@ export const en: Record<keyof typeof zh, string> = {
   'articles.heading': 'Essays',
   'articles.desc': 'Notes on products, development, reading, and questions without conclusions yet.',
   'articles.more': 'More essays',
+  'articles.back': 'Back to essays',
   'projects.title': 'Projects · Baizixu',
   'projects.desc': 'Turning ideas into things you can use, open, and play with.',
   'projects.more': 'More projects',
