@@ -2,28 +2,24 @@
 import { getCollection } from 'astro:content';
 import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
-import WritingTabs from '@/components/shared/WritingTabs.astro';
 import { useTranslations } from '@/i18n/utils';
-import { groupByCategory } from '@/lib/category-groups';
 import { localizeEntries } from '@/lib/i18n-content';
+import { buildWritingGroups } from '@/lib/writing-groups';
 
 const locale = 'en' as const;
 const t = useTranslations(locale);
 const articles = (await getCollection('entries', ({ data }) => data.kind === 'article')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const zhihu = (await getCollection('entries', ({ data }) => data.kind === 'zhihu')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const items = await localizeEntries(articles, locale);
-const groups = groupByCategory(items, {
-  categoryOf: ({ entry }) => entry.data.category ?? entry.data.tag,
-  labelOf: ({ category, tag, entry }) => category ?? tag ?? entry.data.category ?? entry.data.tag,
-  fallbackLabel: t('articles.ungrouped'),
-});
+const zhihuItems = await localizeEntries(zhihu, locale);
+const groups = buildWritingGroups(items, zhihuItems, { zhihu: t('zhihu.heading'), essaysFallback: t('articles.ungrouped') });
 const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 <Layout title={t('articles.title')} description={t('articles.desc')}>
   <main class="archive-page section-wrap">
     <a class="back-link" href="/en/"><ArrowLeft /> {t('back.home')}</a>
     <div class="archive-heading"><p class="eyebrow">{t('writing.eyebrow')}</p><h1>{t('articles.heading')}</h1><p>{t('articles.desc')}</p></div>
-    <WritingTabs locale={locale} active="essays" />
-    {groups.length > 0 && <div class="article-archive-groups" data-category-tabs>
+    <div class="article-archive-groups" data-category-tabs>
       <div class="category-tabs" role="tablist" aria-label={t('articles.categoryLabel')}>
         {groups.map((group, groupIndex) => (
           <button type="button" class="category-tab" id={`archive-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`archive-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex}>
@@ -33,14 +29,24 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
       </div>
       {groups.map((group, groupIndex) => (
         <section class="category-panel" id={`archive-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`archive-tab-${groupIndex}`} data-category-panel={groupIndex}>
-          <div class="archive-list">
-            {group.items.map(({ entry, title, description, tag }) => <a class="archive-row" href={`/en/articles/${entry.id.replace(/\.md$/, '')}/`}>
-              <span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><div><h2>{title}</h2><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
-            </a>)}
-          </div>
+          {group.kind === 'zhihu' ? (
+            group.items.length > 0 ? <div class="archive-list zhihu-archive-list">
+              {group.items.map(({ entry, title, description, tag, author }) => <a class="archive-row zhihu-archive-row" href={`/en/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`}>
+                <span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag ?? 'Zhihu'}</span>
+                <div><span class="zhihu-source">{t('zhihu.source')}{author ? ` · ${author}` : ''}</span><h2>{title}</h2><p>{description}</p></div>
+                <span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
+              </a>)}
+            </div> : <div class="zhihu-empty"><div><p class="eyebrow">ZHIHU COLUMN</p><h2>{t('zhihu.empty.title')}</h2><p>{t('zhihu.empty.body')}</p></div></div>
+          ) : (
+            <div class="archive-list">
+              {group.items.map(({ entry, title, description, tag }) => <a class="archive-row" href={`/en/articles/${entry.id.replace(/\.md$/, '')}/`}>
+                <span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><div><h2>{title}</h2><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
+              </a>)}
+            </div>
+          )}
         </section>
       ))}
-    </div>}
+    </div>
   </main>
 </Layout>
 <script src="../../../scripts/category-tabs.ts"></script>

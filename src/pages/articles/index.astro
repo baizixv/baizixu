@@ -2,25 +2,21 @@
 import { getCollection } from 'astro:content';
 import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
-import WritingTabs from '@/components/shared/WritingTabs.astro';
-import { groupByCategory } from '@/lib/category-groups';
 import { localizeEntries } from '@/lib/i18n-content';
+import { buildWritingGroups } from '@/lib/writing-groups';
 
 const articles = (await getCollection('entries', ({ data }) => data.kind === 'article')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const zhihu = (await getCollection('entries', ({ data }) => data.kind === 'zhihu')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const items = await localizeEntries(articles, 'zh');
-const groups = groupByCategory(items, {
-  categoryOf: ({ entry }) => entry.data.category ?? entry.data.tag,
-  labelOf: ({ category, tag, entry }) => category ?? tag ?? entry.data.category ?? entry.data.tag,
-  fallbackLabel: '其他文章',
-});
+const zhihuItems = await localizeEntries(zhihu, 'zh');
+const groups = buildWritingGroups(items, zhihuItems, { zhihu: '知乎专栏', essaysFallback: '其他文章' });
 const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 <Layout title="文章 · 白子诩">
   <main class="archive-page section-wrap">
     <a class="back-link" href="/"><ArrowLeft /> 返回首页</a>
     <div class="archive-heading"><p class="eyebrow">06 / WORDS</p><h1>文章集</h1><p>记录产品、开发、阅读和那些暂时没有结论的想法。</p></div>
-    <WritingTabs locale="zh" active="essays" />
-    {groups.length > 0 && <div class="article-archive-groups" data-category-tabs>
+    <div class="article-archive-groups" data-category-tabs>
       <div class="category-tabs" role="tablist" aria-label="文章分类">
         {groups.map((group, groupIndex) => (
           <button type="button" class="category-tab" id={`archive-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`archive-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex}>
@@ -30,14 +26,24 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
       </div>
       {groups.map((group, groupIndex) => (
         <section class="category-panel" id={`archive-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`archive-tab-${groupIndex}`} data-category-panel={groupIndex}>
-          <div class="archive-list">
-            {group.items.map(({ entry, title, description, tag }) => <a class="archive-row" href={`/articles/${entry.id.replace(/\.md$/, '')}/`}>
-              <span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><div><h2>{title}</h2><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
-            </a>)}
-          </div>
+          {group.kind === 'zhihu' ? (
+            group.items.length > 0 ? <div class="archive-list zhihu-archive-list">
+              {group.items.map(({ entry, title, description, tag, author }) => <a class="archive-row zhihu-archive-row" href={`/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`}>
+                <span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag ?? '知乎'}</span>
+                <div><span class="zhihu-source">知乎回答{author ?? entry.data.author ? ` · ${author ?? entry.data.author}` : ''}</span><h2>{title}</h2><p>{description}</p></div>
+                <span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
+              </a>)}
+            </div> : <div class="zhihu-empty"><div><p class="eyebrow">ZHIHU COLUMN</p><h2>还没有收藏的回答</h2><p>遇到值得反复读的回答时，把它收进这里，再写两句为什么推荐。</p></div></div>
+          ) : (
+            <div class="archive-list">
+              {group.items.map(({ entry, title, description, tag }) => <a class="archive-row" href={`/articles/${entry.id.replace(/\.md$/, '')}/`}>
+                <span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><div><h2>{title}</h2><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
+              </a>)}
+            </div>
+          )}
         </section>
       ))}
-    </div>}
+    </div>
   </main>
 </Layout>
 <script src="../../scripts/category-tabs.ts"></script>

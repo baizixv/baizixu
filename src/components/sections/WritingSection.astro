@@ -2,8 +2,8 @@
 import { ArrowUpRight, MessageSquareQuote } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
-import { groupByCategory } from '@/lib/category-groups';
 import type { LocalizedEntry } from '@/lib/i18n-content';
+import { buildWritingGroups } from '@/lib/writing-groups';
 
 interface Props {
   locale: Lang;
@@ -13,61 +13,59 @@ interface Props {
 const { locale, articles, zhihu } = Astro.props;
 const t = useTranslations(locale);
 const formatDate = (date: Date) => date.toISOString().slice(5, 10).replace('-', '.');
-const articleGroups = groupByCategory(articles, {
-  categoryOf: ({ entry }) => entry.data.category ?? entry.data.tag,
-  labelOf: ({ category, tag, entry }) => category ?? tag ?? entry.data.category ?? entry.data.tag,
-  fallbackLabel: t('articles.ungrouped'),
-});
+const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), essaysFallback: t('articles.ungrouped') });
 ---
 <section class="content-section section-wrap" id="writing">
   <div class="section-heading">
     <div><p class="eyebrow">{t('writing.eyebrow')}</p><h2>{t('writing.heading')}</h2></div>
     <a class="view-all" href={localizePath('/articles/', locale)}>{t('writing.viewAll')} <ArrowUpRight /></a>
   </div>
-  {articleGroups.length > 0 && <div class="writing-groups" data-category-tabs>
+  <div class="writing-groups" data-category-tabs>
     <div class="category-tabs" role="tablist" aria-label={t('articles.categoryLabel')}>
-      {articleGroups.map((group, groupIndex) => (
+      {groups.map((group, groupIndex) => (
         <button type="button" class="category-tab" id={`article-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`article-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex}>
           <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
         </button>
       ))}
     </div>
     <div class="writing-panels">
-      {articleGroups.map((group, groupIndex) => {
-        const featured = group.items.find(({ entry }) => entry.data.featured) ?? group.items[0];
-        const others = group.items.filter(({ entry }) => entry.id !== featured.entry.id).slice(0, 3);
-        return <section class="writing-group category-panel" id={`article-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`article-tab-${groupIndex}`} data-category-panel={groupIndex}>
-          <div class:list={['content-grid', 'searchable-group', { 'is-single': others.length === 0 }]}>
-            <article class="writing-feature searchable-item" data-search={`${featured.title} ${featured.description} ${featured.entry.data.tag ?? ''}`}>
-              <div class="article-meta"><span class={`tag tag-${featured.entry.data.color ?? 'blue'}`}>{featured.tag ?? featured.entry.data.tag}</span><span class="mono">{formatDate(featured.entry.data.date)} · {featured.entry.data.minutes}</span></div>
-              <h3>{featured.title}</h3>
-              <p>{featured.description}</p>
-              <a class="circle-link" href={localizePath(`/articles/${featured.entry.id.replace(/\.md$/, '')}/`, locale)} aria-label={featured.title}><ArrowUpRight /></a>
-            </article>
-            {others.length > 0 && <div class="article-list">
-              {others.map(({ entry, title, description, tag }) => <a class="article-row searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''}`} href={localizePath(`/articles/${entry.id.replace(/\.md$/, '')}/`, locale)}>
-                <div><span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><h3>{title}</h3><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
-              </a>)}
-            </div>}
-          </div>
-        </section>;
-      })}
+      {groups.map((group, groupIndex) => (
+        <section class="writing-group category-panel" id={`article-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`article-tab-${groupIndex}`} data-category-panel={groupIndex}>
+          {group.kind === 'zhihu' ? (
+            <div class="zhihu-panel">
+              <div class="zhihu-panel-head">
+                <p class="zhihu-column-intro">{t('zhihu.intro')}</p>
+                {group.items.length > 0 && <a class="view-all" href={localizePath('/articles/zhihu/', locale)}>{t('zhihu.viewAll')} <ArrowUpRight /></a>}
+              </div>
+              {group.items.length > 0 ? <div class="zhihu-mini-grid searchable-group">
+                {group.items.slice(0, 2).map(({ entry, title, description, tag, author }) => <a class="zhihu-mini-card searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''}`} href={localizePath(`/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`, locale)}>
+                  <div class="zhihu-mini-top"><span class="zhihu-source">{t('zhihu.source')}{author ? ` · ${author}` : ''}</span><span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag ?? '知乎'}</span></div>
+                  <h4>{title}</h4>
+                  <p>{description}</p>
+                  <div class="zhihu-mini-foot"><span class="mono">{formatDate(entry.data.date)}</span><span class="zhihu-mini-link">{t('zhihu.note')} <ArrowUpRight /></span></div>
+                </a>)}
+              </div> : <div class="zhihu-empty zhihu-empty-compact"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h4>{t('zhihu.empty.title')}</h4><p>{t('zhihu.empty.body')}</p></div></div>}
+            </div>
+          ) : (() => {
+            const featured = group.items.find(({ entry }) => entry.data.featured) ?? group.items[0];
+            const others = group.items.filter(({ entry }) => entry.id !== featured.entry.id).slice(0, 3);
+            return <div class:list={['content-grid', 'searchable-group', { 'is-single': others.length === 0 }]}>
+              <article class="writing-feature searchable-item" data-search={`${featured.title} ${featured.description} ${featured.entry.data.tag ?? ''}`}>
+                <div class="article-meta"><span class={`tag tag-${featured.entry.data.color ?? 'blue'}`}>{featured.tag ?? featured.entry.data.tag}</span><span class="mono">{formatDate(featured.entry.data.date)} · {featured.entry.data.minutes}</span></div>
+                <h3>{featured.title}</h3>
+                <p>{featured.description}</p>
+                <a class="circle-link" href={localizePath(`/articles/${featured.entry.id.replace(/\.md$/, '')}/`, locale)} aria-label={featured.title}><ArrowUpRight /></a>
+              </article>
+              {others.length > 0 && <div class="article-list">
+                {others.map(({ entry, title, description, tag }) => <a class="article-row searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''}`} href={localizePath(`/articles/${entry.id.replace(/\.md$/, '')}/`, locale)}>
+                  <div><span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><h3>{title}</h3><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
+                </a>)}
+              </div>}
+            </div>;
+          })()}
+        </section>
+      ))}
     </div>
-  </div>}
-  <div class="zhihu-column">
-    <div class="zhihu-column-head">
-      <div><p class="eyebrow">{t('zhihu.eyebrow')}</p><h3>{t('zhihu.heading')}</h3></div>
-      {zhihu.length > 0 && <a class="view-all" href={localizePath('/articles/zhihu/', locale)}>{t('zhihu.viewAll')} <ArrowUpRight /></a>}
-    </div>
-    <p class="zhihu-column-intro">{t('zhihu.intro')}</p>
-    {zhihu.length > 0 ? <div class="zhihu-mini-grid searchable-group">
-      {zhihu.slice(0, 2).map(({ entry, title, description, tag, author }) => <a class="zhihu-mini-card searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''}`} href={localizePath(`/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`, locale)}>
-        <div class="zhihu-mini-top"><span class="zhihu-source">{t('zhihu.source')}{author ? ` · ${author}` : ''}</span><span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag ?? '知乎'}</span></div>
-        <h4>{title}</h4>
-        <p>{description}</p>
-        <div class="zhihu-mini-foot"><span class="mono">{formatDate(entry.data.date)}</span><span class="zhihu-mini-link">{t('zhihu.note')} <ArrowUpRight /></span></div>
-      </a>)}
-    </div> : <div class="zhihu-empty zhihu-empty-compact"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h4>{t('zhihu.empty.title')}</h4><p>{t('zhihu.empty.body')}</p></div></div>}
   </div>
 </section>
 <script src="../../scripts/category-tabs.ts"></script>

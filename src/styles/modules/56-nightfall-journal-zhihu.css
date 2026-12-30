@@ -1,41 +1,7 @@
 /* 56 Nightfall journal & Zhihu column
- * Writing-section tabs, homepage journal cards and the Zhihu column inside
- * the writing panel. Empty states, archive details and responsive live in 57.
+ * Homepage journal cards and the Zhihu panel inside the writing section.
+ * Empty states, archive details and responsive live in 57.
  */
-
-/* Writing section tabs ---------------------------------------------------- */
-.writing-tabs {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: fit-content;
-  margin: -14px auto 24px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(9, 19, 22, 0.5);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-.writing-tabs a {
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  color: var(--muted);
-  font: 500 10px "DM Mono", monospace;
-  letter-spacing: 0.04em;
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-}
-.writing-tabs a:hover {
-  color: var(--ink-strong);
-}
-.writing-tabs a.active {
-  background: #eef2ee;
-  color: #22322f;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-}
 
 /* Journal ---------------------------------------------------------------- */
 .stage-panel .journal-intro {
@@ -134,28 +100,20 @@
   transform: translate(2px, -2px);
 }
 
-/* Zhihu column inside the writing panel ---------------------------------- */
-.stage-panel .zhihu-column {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.stage-panel .zhihu-column-head {
+/* Zhihu panel inside the writing section --------------------------------- */
+.stage-panel .zhihu-panel-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 7px;
+  margin-bottom: 14px;
 }
-.stage-panel .zhihu-column-head .eyebrow {
-  margin-bottom: 5px;
+.stage-panel .zhihu-panel-head .view-all {
+  flex: none;
+  white-space: nowrap;
 }
-.stage-panel .zhihu-column-head h3 {
+.stage-panel .zhihu-panel-head .zhihu-column-intro {
   margin: 0;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: 0.015em;
-  color: var(--ink-strong);
 }
 .stage-panel .zhihu-column-intro {
   max-width: 620px;
