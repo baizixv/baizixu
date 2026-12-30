@@ -2,7 +2,8 @@
 kind: bookmark
 title: EasyAIoT
 description: 基于云边端协同架构的智能视觉算法应用平台
-label: GitHub · 开源
+label: AI · 视觉
+category: GitHub · 开源
 icon: github
 color: blue
 url: https://gitcode.com/volara/easyaiot

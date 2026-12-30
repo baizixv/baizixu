@@ -3,6 +3,7 @@ kind: bookmark
 title: 码愿 WishToApp
 description: AI API Gateway，一个入口接入模型 API
 label: AI · 网关
+category: AI
 icon: layers
 color: yellow
 url: https://sub2api.wishtoapp.com/register?aff=FZ7TTAC62V2C

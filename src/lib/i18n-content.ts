@@ -10,6 +10,8 @@ export interface LocalizedEntry {
   description: string;
   /** 可选的英文覆盖，缺省回退中文 frontmatter。 */
   label?: string;
+  /** 英文外链分组名覆盖，缺省回退中文 frontmatter。 */
+  category?: string;
   tag?: string;
   status?: string;
   creator?: string;
@@ -34,6 +36,7 @@ export const localizeEntry = async (entry: Entry, lang: Lang): Promise<Localized
         title: translation.data.title,
         description: translation.data.description,
         label: translation.data.label,
+        category: translation.data.category,
         tag: translation.data.tag,
         status: translation.data.status,
         creator: translation.data.creator,

@@ -5,6 +5,7 @@ type SearchEntry = {
   description: string;
   tag: string;
   label: string;
+  category: string;
   creator: string;
   status: string;
   date: string;
@@ -42,7 +43,7 @@ const rankEntries = (query: string): SearchEntry[] => {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return searchIndex
     .map((entry) => {
-      const hay = `${entry.title} ${entry.description} ${entry.tag} ${entry.label} ${entry.creator} ${entry.status} ${entry.body}`.toLowerCase();
+      const hay = `${entry.title} ${entry.description} ${entry.tag} ${entry.label} ${entry.category} ${entry.creator} ${entry.status} ${entry.body}`.toLowerCase();
       let score = 0;
       for (const word of words) {
         if (!hay.includes(word)) continue;

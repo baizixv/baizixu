@@ -10,6 +10,7 @@ export interface SearchItem {
   description: string;
   tag: string;
   label: string;
+  category: string;
   creator: string;
   status: string;
   date: string;
@@ -35,13 +36,14 @@ export const buildSearchIndex = async (lang: Lang): Promise<SearchItem[]> => {
   const entries = await getCollection('entries');
   const base = entries.filter((entry) => entry.data.kind !== 'idea-version');
   const localized = await localizeEntries(base, lang);
-  return localized.map(({ entry, title, description, tag, label, status, translation }) => ({
+  return localized.map(({ entry, title, description, tag, label, category, status, translation }) => ({
     id: entry.id,
     kind: entry.data.kind,
     title,
     description,
     tag: tag ?? entry.data.tag ?? '',
     label: label ?? entry.data.label ?? '',
+    category: category ?? entry.data.category ?? '',
     creator: entry.data.creator ?? '',
     status: status ?? entry.data.status ?? '',
     date: entry.data.date.toISOString().slice(0, 10),

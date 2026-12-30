@@ -21,12 +21,12 @@ interface BookmarkGroup {
 
 const groupsByKey = new Map<string, BookmarkGroup>();
 for (const item of bookmarks) {
-  const key = item.entry.data.label ?? '';
+  const key = item.entry.data.category ?? '';
   let group = groupsByKey.get(key);
   if (!group) {
     group = {
       key,
-      label: item.label ?? item.entry.data.label ?? t('library.ungrouped'),
+      label: item.category ?? item.entry.data.category ?? t('library.ungrouped'),
       latest: 0,
       items: [],
     };
@@ -42,20 +42,26 @@ const groups = [...groupsByKey.values()].sort((a, b) => Number(!a.key) - Number(
     <div class="library-layout">
       <div class="section-heading library-heading"><div><p class="eyebrow">{t('library.eyebrow')}</p><h2>{t('library.heading')}</h2></div><p class="heading-note">{t('library.note')}</p></div>
       <div class="library-groups searchable-group">
-        {groups.map((group) => (
-          <section class="library-group" aria-label={group.label}>
-            <div class="library-group-heading">
-              <h3 class="library-group-title">{group.label}</h3>
-              <span class="library-group-count">{String(group.items.length).padStart(2, '0')}</span>
-            </div>
-            <div class="library-list">
-              {group.items.map(({ entry, title, description, label }, index) => { const Icon = iconMap[entry.data.icon ?? 'layers']; return <a class="library-row searchable-item" data-search={`${title} ${description} ${label ?? entry.data.label ?? ''}`} href={entry.data.url} target="_blank" rel="noreferrer">
-                <span class="library-index">{String(index + 1).padStart(2, '0')}</span><span class={`library-icon ${entry.data.color}-icon`}><Icon /></span><span class="library-name"><strong>{title}</strong><small>{description}</small></span><span class="external-label">{t('library.external')}</span><ExternalLink />
-              </a>; })}
-            </div>
-          </section>
-        ))}
+        <div class="library-tabs" role="tablist" aria-label={t('library.switchLabel')}>
+          {groups.map((group, groupIndex) => (
+            <button type="button" class="library-tab" id={`library-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`library-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-library-tab={groupIndex}>
+              <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
+            </button>
+          ))}
+        </div>
+        <div class="library-panels">
+          {groups.map((group, groupIndex) => (
+            <section class="library-group" id={`library-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`library-tab-${groupIndex}`} data-library-panel={groupIndex}>
+              <div class="library-list">
+                {group.items.map(({ entry, title, description, label }, index) => { const Icon = iconMap[entry.data.icon ?? 'layers']; return <a class="library-row searchable-item" data-search={`${title} ${description} ${label ?? entry.data.label ?? ''} ${entry.data.category ?? ''}`} href={entry.data.url} target="_blank" rel="noreferrer">
+                  <span class="library-index">{String(index + 1).padStart(2, '0')}</span><span class={`library-icon ${entry.data.color}-icon`}><Icon /></span><span class="library-name"><strong>{title}</strong><small>{description}</small></span><span class="library-kind">{label ?? entry.data.label}</span><span class="external-label">{t('library.external')}</span><ExternalLink />
+                </a>; })}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   </div>
 </section>
+<script src="../../scripts/library-tabs.ts"></script>

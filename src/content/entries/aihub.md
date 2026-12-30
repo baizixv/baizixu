@@ -3,6 +3,7 @@ kind: bookmark
 title: AIHub
 description: OpenAI 兼容的 AI API 中转站
 label: AI · API
+category: AI
 icon: layers
 color: blue
 url: https://aihub.top/register?aff=X8AUB6DCP567
