@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="知了账项目封面">
+  <rect width="900" height="600" fill="#f4eddd" />
+  <g fill="none" stroke="#c4ad83" stroke-width="2">
+    <rect x="36" y="36" width="828" height="528" rx="10" />
+  </g>
+  <text x="60" y="80" fill="#8a6d3b" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">PERSONAL LEDGER / DAILY FLOW</text>
+  <line x1="60" y1="98" x2="840" y2="98" stroke="#c4ad83" stroke-width="2" />
+
+  <!-- ledger app -->
+  <g>
+    <rect x="60" y="128" width="520" height="368" rx="16" fill="#fffdf8" stroke="#17191c" stroke-width="2.5" />
+    <text x="90" y="199" fill="#8a8478" font-family="DM Mono, monospace" font-size="9" letter-spacing="1.4">NOVEMBER · CASH FLOW</text>
+    <rect x="90" y="220" width="232" height="102" rx="12" fill="#eef1f8" stroke="#4264f5" stroke-width="1.6" />
+    <text x="108" y="250" fill="#6b7a9a" font-family="Manrope, Noto Sans SC, Arial, sans-serif" font-size="11">本月结余</text>
+    <text x="108" y="294" fill="#17191c" font-family="Manrope, Arial, sans-serif" font-size="31" font-weight="700">¥ 3,280.00</text>
+    <circle cx="415" cy="262" r="34" fill="none" stroke="#e4dfd2" stroke-width="8" />
+    <circle cx="415" cy="262" r="34" fill="none" stroke="#4264f5" stroke-width="8" stroke-dasharray="138 214" stroke-linecap="round" transform="rotate(-90 415 262)" />
+    <text x="415" y="266" fill="#17191c" font-family="DM Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">64%</text>
+
+    <g font-family="Manrope, Noto Sans SC, Arial, sans-serif">
+      <line x1="90" y1="348" x2="550" y2="348" stroke="#ece6d8" stroke-width="1.5" />
+      <circle cx="102" cy="374" r="10" fill="#f0c9a8" />
+      <text x="122" y="379" fill="#17191c" font-size="13" font-weight="600">午餐</text>
+      <text x="122" y="396" fill="#9a9488" font-size="9">餐饮 · 今天 12:30</text>
+      <text x="550" y="381" fill="#b65d68" font-family="DM Mono, monospace" font-size="13" text-anchor="end">-¥32.00</text>
+
+      <line x1="90" y1="410" x2="550" y2="410" stroke="#ece6d8" stroke-width="1.5" />
+      <circle cx="102" cy="436" r="10" fill="#b9d9c2" />
+      <text x="122" y="441" fill="#17191c" font-size="13" font-weight="600">工资</text>
+      <text x="122" y="458" fill="#9a9488" font-size="9">收入 · 11月5日</text>
+      <text x="550" y="443" fill="#2f7a57" font-family="DM Mono, monospace" font-size="13" text-anchor="end">+¥8,000.00</text>
+    </g>
+  </g>
+
+  <!-- summary cards -->
+  <g font-family="Manrope, Noto Sans SC, Arial, sans-serif">
+    <rect x="612" y="128" width="228" height="108" rx="14" fill="#e8eef7" stroke="#4264f5" stroke-width="2" />
+    <text x="632" y="180" fill="#5e6f90" font-size="11">本月支出</text>
+    <text x="632" y="216" fill="#17191c" font-size="26" font-weight="700">¥ 1,286.50</text>
+    <rect x="632" y="228" width="168" height="4" rx="2" fill="#cfd8e8" />
+    <rect x="632" y="228" width="94" height="4" rx="2" fill="#4264f5" />
+
+    <rect x="612" y="250" width="228" height="120" rx="14" fill="#f8efe0" stroke="#c4ad83" stroke-width="2" />
+    <text x="632" y="280" fill="#8a6d3b" font-size="11">去向</text>
+    <text x="632" y="304" fill="#17191c" font-size="12" font-weight="600">餐饮</text>
+    <rect x="686" y="294" width="118" height="6" rx="3" fill="#eadfc9" />
+    <rect x="686" y="294" width="64" height="6" rx="3" fill="#c4ad83" />
+    <text x="632" y="328" fill="#17191c" font-size="12" font-weight="600">交通</text>
+    <rect x="686" y="318" width="118" height="6" rx="3" fill="#eadfc9" />
+    <rect x="686" y="318" width="38" height="6" rx="3" fill="#4264f5" />
+    <text x="632" y="352" fill="#17191c" font-size="12" font-weight="600">其他</text>
+    <rect x="686" y="342" width="118" height="6" rx="3" fill="#eadfc9" />
+    <rect x="686" y="342" width="74" height="6" rx="3" fill="#b65d68" />
+
+    <rect x="612" y="386" width="228" height="110" rx="14" fill="#17191c" />
+    <circle cx="652" cy="441" r="22" fill="#f0d58c" />
+    <path d="M652 429 v24 M640 441 h24" stroke="#17191c" stroke-width="3" stroke-linecap="round" />
+    <text x="688" y="434" fill="#fbf8f3" font-size="15" font-weight="700">记一笔</text>
+    <text x="688" y="454" fill="#aeb3b0" font-size="9" letter-spacing="1">QUICK ENTRY</text>
+  </g>
+
+  <text x="60" y="534" fill="#17191c" font-family="Manrope, Noto Sans SC, Arial, sans-serif" font-size="22" font-weight="700">知了账</text>
+  <text x="840" y="536" fill="#8a6d3b" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="end">08</text>
+</svg>
