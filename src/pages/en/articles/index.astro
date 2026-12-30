@@ -19,10 +19,10 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
   <main class="archive-page section-wrap">
     <a class="back-link" href="/en/"><ArrowLeft /> {t('back.home')}</a>
     <div class="archive-heading"><p class="eyebrow">{t('writing.eyebrow')}</p><h1>{t('articles.heading')}</h1><p>{t('articles.desc')}</p></div>
-    <div class="article-archive-groups" data-category-tabs>
+    <div class="article-archive-groups" data-category-tabs data-category-sync>
       <div class="category-tabs" role="tablist" aria-label={t('articles.categoryLabel')}>
         {groups.map((group, groupIndex) => (
-          <button type="button" class="category-tab" id={`archive-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`archive-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex}>
+          <button type="button" class="category-tab" id={`archive-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`archive-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex} data-category-key={group.key}>
             <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
           </button>
         ))}

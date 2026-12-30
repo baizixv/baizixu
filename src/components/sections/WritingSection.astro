@@ -20,10 +20,10 @@ const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), 
     <div><p class="eyebrow">{t('writing.eyebrow')}</p><h2>{t('writing.heading')}</h2></div>
     <a class="view-all" href={localizePath('/articles/', locale)}>{t('writing.viewAll')} <ArrowUpRight /></a>
   </div>
-  <div class="writing-groups" data-category-tabs>
+  <div class="writing-groups" data-category-tabs data-category-sync>
     <div class="category-tabs" role="tablist" aria-label={t('articles.categoryLabel')}>
       {groups.map((group, groupIndex) => (
-        <button type="button" class="category-tab" id={`article-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`article-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex}>
+        <button type="button" class="category-tab" id={`article-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`article-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex} data-category-key={group.key}>
           <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
         </button>
       ))}

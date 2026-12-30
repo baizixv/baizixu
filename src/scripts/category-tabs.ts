@@ -5,6 +5,7 @@ const initCategoryTabs = (root: HTMLElement) => {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-category-tab]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-category-panel]')];
   if (tabs.length === 0) return;
+  const syncUrl = root.hasAttribute('data-category-sync');
 
   const activate = (index: number, focusTab = false) => {
     tabs.forEach((tab, tabIndex) => {
@@ -18,10 +19,23 @@ const initCategoryTabs = (root: HTMLElement) => {
     });
   };
 
-  activate(0);
+  const syncCategory = (index: number) => {
+    const key = tabs[index]?.dataset.categoryKey;
+    if (!syncUrl || !key) return;
+    const url = new URL(location.href);
+    url.searchParams.set('category', key);
+    history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  };
+
+  const requested = syncUrl ? new URLSearchParams(location.search).get('category') : null;
+  const initialIndex = requested ? tabs.findIndex((tab) => tab.dataset.categoryKey === requested) : -1;
+  activate(initialIndex >= 0 ? initialIndex : 0);
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(index));
+    tab.addEventListener('click', () => {
+      activate(index);
+      syncCategory(index);
+    });
     tab.addEventListener('keydown', (event) => {
       const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
       if (!keys.includes(event.key)) return;
@@ -29,6 +43,7 @@ const initCategoryTabs = (root: HTMLElement) => {
       const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length;
       activate(next, true);
+      syncCategory(next);
     });
   });
 };
