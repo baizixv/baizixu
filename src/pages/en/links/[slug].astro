@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { useTranslations } from '@/i18n/utils';
+import { localizeEntry } from '@/lib/i18n-content';
+
+export async function getStaticPaths() {
+  const bookmarks = await getCollection('entries', ({ data }) => data.kind === 'bookmark');
+  return bookmarks.map((bookmark) => ({ params: { slug: bookmark.id.replace(/\.md$/, '') }, props: { bookmark } }));
+}
+
+const { bookmark } = Astro.props;
+const locale = 'en' as const;
+const t = useTranslations(locale);
+const localized = await localizeEntry(bookmark, locale);
+const source = localized.translation ?? bookmark;
+const { Content } = await render(source);
+const category = localized.category ?? bookmark.data.category ?? t('library.heading');
+---
+<Layout title={`${localized.title} · ${t('library.heading')} · Baizixu`} description={localized.description}>
+  <main class="detail-page section-wrap link-detail-page">
+    <a class="back-link" href="/en/#bookmarks"><ArrowLeft /> {t('library.back')}</a>
+    <article class="detail-article">
+      <span class="project-type">{category}</span>
+      <h1>{localized.title}</h1>
+      <p class="detail-lede">{localized.description}</p>
+      {bookmark.data.url && <div class="detail-actions"><a class="external-project-link" href={bookmark.data.url} target="_blank" rel="noreferrer"><ExternalLink /><span>{t('library.visit')}</span><ArrowUpRight /></a></div>}
+      {source.body.trim() && <div class="detail-body"><Content /></div>}
+    </article>
+    <a class="next-link" href="/en/#bookmarks">{t('library.more')} <ArrowUpRight /></a>
+  </main>
+</Layout>

@@ -27,7 +27,8 @@ const entryPath = (id: string, kind: string, demoUrl: string | undefined, lang: 
   if (kind === 'zhihu') return localizePath(`/articles/zhihu/${slug}/`, lang);
   if (kind === 'idea') return localizePath(`/ideas/${slug}/`, lang);
   if (kind === 'project') return localizePath(`/projects/${slug}/`, lang);
-  // 工具 / 收藏 / 媒体：暂时指向现有页面，外部链接保持原样。
+  if (kind === 'bookmark') return localizePath(`/links/${slug}/`, lang);
+  // 工具 / 媒体：暂时指向现有页面。
   if (kind === 'tool') return demoUrl ?? '/tools/';
   return '/library/';
 };

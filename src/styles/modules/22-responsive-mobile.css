@@ -266,7 +266,7 @@
     margin-top: 22px;
   }
   .library-row {
-    grid-template-columns: 24px 38px 1fr 15px;
+    grid-template-columns: 24px 38px 1fr auto;
     gap: 10px;
   }
   .library-kind,

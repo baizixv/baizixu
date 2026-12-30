@@ -225,6 +225,31 @@
   border: 1px solid var(--line);
   border-radius: 12px;
 }
+.link-detail-page .detail-article {
+  max-width: 1040px;
+}
+.detail-body figure {
+  margin: 24px 0 30px;
+}
+.detail-body figure a {
+  display: block;
+}
+.detail-body figure img {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  transition: border-color 0.2s;
+}
+.detail-body figure a:hover img {
+  border-color: var(--accent);
+}
+.detail-body figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.75;
+  text-align: center;
+}
 .detail-page > .next-link {
   display: flex;
   width: fit-content;

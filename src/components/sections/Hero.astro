@@ -15,24 +15,25 @@ const t = useTranslations(locale);
 const about = getAbout(locale);
 const entry = current.entry;
 const slug = entry.id.replace(/\.md$/, '');
-// bookmark / media 没有独立详情页，优先跳外部链接，缺省回落到 library 列表页
-const isExternalNow = entry.data.kind === 'bookmark' || entry.data.kind === 'media';
-const entryPath = isExternalNow
-  ? (entry.data.url ?? localizePath('/library/', locale))
-  : localizePath(
-      entry.data.kind === 'game'
-        ? `/games/${slug}/`
-        : entry.data.kind === 'article'
-          ? `/articles/${slug}/`
-          : entry.data.kind === 'journal'
-            ? `/journal/${slug}/`
-            : entry.data.kind === 'zhihu'
-              ? `/articles/zhihu/${slug}/`
+// media 没有独立详情页，优先跳外部链接；bookmark 进入站内简介页。
+const isExternalNow = entry.data.kind === 'media';
+const internalPath =
+  entry.data.kind === 'game'
+    ? `/games/${slug}/`
+    : entry.data.kind === 'article'
+      ? `/articles/${slug}/`
+      : entry.data.kind === 'journal'
+        ? `/journal/${slug}/`
+        : entry.data.kind === 'zhihu'
+          ? `/articles/zhihu/${slug}/`
           : entry.data.kind === 'idea'
             ? `/ideas/${slug}/`
-            : entry.data.demoUrl ?? `/projects/${slug}/`,
-      locale,
-    );
+            : entry.data.kind === 'bookmark'
+              ? `/links/${slug}/`
+              : entry.data.demoUrl ?? `/projects/${slug}/`;
+const entryPath = isExternalNow
+  ? (entry.data.url ?? localizePath('/library/', locale))
+  : localizePath(internalPath, locale);
 const currentDate = entry.data.date.toISOString().slice(5, 10).replace('-', '.');
 const progress = entry.data.progress ?? (entry.data.status === '已上线' ? 100 : undefined);
 const statusLabel = entry.data.status === '已上线' ? (locale === 'en' ? 'Live' : '已上线') : entry.data.status;

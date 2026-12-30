@@ -24,6 +24,7 @@ export const routeToPanel: Record<string, PanelId> = {
   '/projects': 'projects',
   '/games': 'games',
   '/library': 'library',
+  '/links': 'bookmarks',
   '/tools': 'tools',
   '/articles': 'writing',
   '/journal': 'journal',

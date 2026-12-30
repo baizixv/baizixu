@@ -96,7 +96,7 @@
 }
 .stage-panel .library-row {
   display: grid;
-  grid-template-columns: 24px 32px 1fr auto auto 15px;
+  grid-template-columns: 24px 32px 1fr auto auto;
   gap: 11px;
   align-items: center;
   min-height: 68px;
@@ -131,14 +131,28 @@
 }
 .stage-panel .pink-icon { background: rgba(231, 165, 143, 0.14); color: #f0b9a8; }
 .stage-panel .green-icon { background: rgba(147, 201, 176, 0.14); color: #b3e0cc; }
+.stage-panel .library-name {
+  color: inherit;
+  text-decoration: none;
+}
 .stage-panel .library-name strong {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-strong);
+  transition: color 0.2s;
+}
+.stage-panel .library-name:hover strong {
+  color: var(--accent-bright);
 }
 .stage-panel .library-name small {
   color: var(--muted);
   font-size: 10.5px;
+}
+.stage-panel .library-name:focus-visible,
+.stage-panel .library-external:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 .stage-panel .library-kind {
   color: var(--faint);
@@ -148,10 +162,25 @@
   color: var(--accent);
   font: 8px "DM Mono", monospace;
 }
-.stage-panel .library-row > svg {
+.stage-panel .library-external {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  padding: 8px 0 8px 10px;
+  margin: -8px 0;
+  color: var(--faint);
+  text-decoration: none;
+}
+.stage-panel .library-external svg {
   width: 13px;
   height: 13px;
   color: var(--faint);
+  transition: color 0.2s;
+}
+.stage-panel .library-external:hover .external-label,
+.stage-panel .library-external:hover svg {
+  color: var(--ink-strong);
 }
 
 /* Essays ----------------------------------------------------------------- */

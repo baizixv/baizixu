@@ -216,7 +216,7 @@
   .stage-panel .library-tabs { max-width: 100%; overflow-x: auto; }
   .stage-panel .library-tab { height: 30px; padding: 0 11px; }
   .stage-panel .library-row {
-    grid-template-columns: 20px 28px 1fr 13px;
+    grid-template-columns: 20px 28px 1fr auto;
     gap: 8px;
     min-height: 62px;
     padding: 7px 2px;
