@@ -19,7 +19,7 @@ const date = item.data.date.toISOString().slice(0, 10);
 ---
 <Layout title={`${localized.title} · ${t('zhihu.heading')} · Baizixu`} description={localized.description}>
   <main class="detail-page section-wrap zhihu-detail-page">
-    <a class="back-link" href="/en/articles/zhihu/"><ArrowLeft /> {t('zhihu.back')}</a>
+    <a class="back-link" href="/en/articles/" data-article-list-link><ArrowLeft /> {t('articles.back')}</a>
     <article class="detail-article">
       <div class="article-meta"><span class={`tag tag-${item.data.color ?? 'blue'}`}>{localized.tag ?? item.data.tag ?? 'Zhihu'}</span><span class="mono">{t('zhihu.source')}{localized.author ? ` · ${localized.author}` : ''} · {date}</span></div>
       <h1>{localized.title}</h1>
@@ -27,6 +27,7 @@ const date = item.data.date.toISOString().slice(0, 10);
       {item.data.url && <div class="detail-actions"><a class="external-project-link" href={item.data.url} target="_blank" rel="noreferrer"><ExternalLink /> {t('zhihu.external')} <ArrowUpRight /></a></div>}
       {item.body.trim() && <div class="detail-body"><Content /></div>}
     </article>
-    <a class="next-link" href="/en/articles/zhihu/">{t('zhihu.more')} <ArrowUpRight /></a>
+    <a class="next-link" href="/en/articles/" data-article-list-link>{t('zhihu.more')} <ArrowUpRight /></a>
   </main>
 </Layout>
+<script src="../../../../scripts/article-back.ts"></script>

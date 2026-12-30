@@ -13,13 +13,14 @@ const { Content } = await render(article);
 ---
 <Layout title={`${article.data.title} · 白子诩`} description={article.data.description}>
   <main class="detail-page section-wrap">
-    <a class="back-link" href="/articles/"><ArrowLeft /> 返回文章</a>
+    <a class="back-link" href="/articles/" data-article-list-link><ArrowLeft /> 返回文章</a>
     <article class="detail-article">
       <div class="article-meta"><span class={`tag tag-${article.data.color ?? 'blue'}`}>{article.data.tag}</span><span class="mono">{article.data.date.toISOString().slice(0, 10)} · {article.data.minutes}</span></div>
       <h1>{article.data.title}</h1>
       <p class="detail-lede">{article.data.description}</p>
       <div class="detail-body"><Content /></div>
     </article>
-    <a class="next-link" href="/#writing">更多文章 <ArrowUpRight /></a>
+    <a class="next-link" href="/#writing" data-article-list-link>更多文章 <ArrowUpRight /></a>
   </main>
 </Layout>
+<script src="../../scripts/article-back.ts"></script>

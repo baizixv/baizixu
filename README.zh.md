@@ -89,7 +89,7 @@ python3 scripts/generate_assets.py
 - 参考 baizixv.com 的工具分类思路，但所有工具在本站独立实现；当前包括时间、编码、颜色、二维码和财务计算工具。默认采用浏览器本地处理，不上传或保存用户输入。
 - `kind: media` 用于图书馆条目，通过 `mediaType: book | screen | music | game` 区分书籍、影视剧、音乐和游戏，可补充作者/导演、年份、评分、书籍字数、`color` 区分视觉主题和外部链接；书名展示统一使用中文书名号。
 - `kind: journal` 用于日志：正文为 Markdown，`tag`、`minutes`、`color` 可选；自动进入首页“日志”面板、`/journal/` 归档和 `/journal/[slug]/` 详情页，英文对应 `/en/journal/`。
-- `kind: zhihu` 用于知乎专栏收藏：`url` 指向知乎原回答，`author` 可选，正文写推荐笔记；卡片出现在“文章”面板、`/articles/zhihu/` 归档和 `/articles/zhihu/[slug]/` 详情页，英文对应 `/en/articles/zhihu/`。
+- `kind: zhihu` 用于知乎专栏收藏：`url` 指向知乎原回答，`author` 可选，正文写推荐笔记；条目出现在“文章”面板的「知乎专栏」分类和 `/articles/` 归档，详情页为 `/articles/zhihu/[slug]/`，英文对应 `/en/articles/zhihu/[slug]/`；旧的 `/articles/zhihu/` 归档地址重定向到 `/articles/`。
 - Ogden 850 是独立实现的英语学习项目，数据放在 `public/data/ogden850.json`，学习进度和收藏只保存在浏览器 `localStorage`。
 
 ## 版本

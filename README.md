@@ -89,7 +89,7 @@ The reference project uses GNU GPL v3. This implementation uses independent code
 - Based on the tool categories at baizixv.com, but every tool is implemented independently here; currently time, encoding, color, QR code and finance tools. Processing is local in the browser by default, with no upload or storage of input.
 - `kind: media` is used for library entries, distinguishing books, screen, music and games via `mediaType: book | screen | music | game`, and may add creator/director, year, rating, book word count, `color` for a visual theme and an external link; book titles always use the Chinese title marks.
 - `kind: journal` is a journal entry: Markdown body with optional `tag`, `minutes` and `color`; it appears in the homepage Journal panel, `/journal/` archive and `/journal/[slug]/` detail page (English at `/en/journal/`).
-- `kind: zhihu` is a saved Zhihu answer: `url` points to the original answer, `author` is optional, and the body holds the recommendation note; cards appear in the Writing panel, `/articles/zhihu/` archive and `/articles/zhihu/[slug]/` detail page (English at `/en/articles/zhihu/`).
+- `kind: zhihu` is a saved Zhihu answer: `url` points to the original answer, `author` is optional, and the body holds the recommendation note; entries appear in the Writing panel's Zhihu Column category and the `/articles/` archive, with detail pages at `/articles/zhihu/[slug]/` (English at `/en/articles/zhihu/[slug]/`); the old `/articles/zhihu/` archive redirects to `/articles/`.
 - Ogden 850 is an independently implemented English learning project; data lives in `public/data/ogden850.json` and progress and saved words stay in browser `localStorage`.
 
 ## Versioning

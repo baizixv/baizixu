@@ -12,5 +12,9 @@ export default defineConfig({
     routing: {
       prefixDefaultLocale: false
     }
+  },
+  redirects: {
+    '/articles/zhihu': '/articles/',
+    '/en/articles/zhihu': '/en/articles/'
   }
 });

@@ -33,7 +33,7 @@ const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), 
         <section class="writing-group category-panel" id={`article-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`article-tab-${groupIndex}`} data-category-panel={groupIndex}>
           {group.kind === 'zhihu' && <div class="zhihu-panel-head">
             <p class="zhihu-column-intro">{t('zhihu.intro')}</p>
-            {group.items.length > 0 && <a class="view-all" href={localizePath('/articles/zhihu/', locale)}>{t('zhihu.viewAll')} <ArrowUpRight /></a>}
+            {group.items.length > 0 && <a class="view-all" href={localizePath('/articles/', locale)}>{t('zhihu.viewAll')} <ArrowUpRight /></a>}
           </div>}
           {group.items.length > 0 ? <div class="writing-list searchable-group">
             {group.items.map(({ entry, title, description, tag, author }, index) => {

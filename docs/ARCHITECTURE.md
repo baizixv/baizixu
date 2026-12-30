@@ -80,7 +80,7 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 - Markdown frontmatter 必须通过 `src/content/config.ts` 的 schema 校验。
 - 新增条目优先使用 Markdown，不在页面中硬编码想法、项目、工具或收藏内容。
 - 日志使用 `kind: journal`，自动进入首页“日志”面板、`/journal/` 归档、`/journal/[slug]/` 详情和英文 `/en/journal/`；正文是 Markdown，可选 `tag`、`minutes`、`color`。
-- 知乎专栏使用 `kind: zhihu`，`url` 指向知乎原回答，`author` 可选，正文是推荐笔记；自动进入“文章”面板的「知乎专栏」分类、`/articles/zhihu/` 归档与 `/articles/zhihu/[slug]/` 详情，以及英文 `/en/articles/zhihu/`。
+- 知乎专栏使用 `kind: zhihu`，`url` 指向知乎原回答，`author` 可选，正文是推荐笔记；自动进入“文章”面板的「知乎专栏」分类与 `/articles/` 归档的「知乎专栏」分类，详情页为 `/articles/zhihu/[slug]/`（英文 `/en/articles/zhihu/[slug]/`）；旧的 `/articles/zhihu/` 归档地址重定向到 `/articles/`。
 - 新增或调整首页面板时，同时更新 `src/data/navigation.ts` 的 `panel` / `href` 和 `HomePage.astro` 的 `data-panel` 包装；面板内区块仍保留自身 `id` 供锚点与样式使用。`/#panel` 直达必须能打开对应面板并高亮 dock。
 - 想法使用 `kind: idea`，进入首页“起一个想法”、想法归档和详情页；可通过 `status` 记录想法萌芽、推敲中、准备实现、实现中或已实现。
 - 工具使用 `kind: tool`，通过 `area: tiny` 或 `area: standalone` 进入对应区域。
