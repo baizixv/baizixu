@@ -5,6 +5,7 @@ description: 让记忆有地方落脚，才有余力去思考。
 date: 2025-02-09
 minutes: 07 min
 tag: 工作流
+category: 工作流
 color: green
 ---
 

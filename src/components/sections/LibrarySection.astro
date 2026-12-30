@@ -2,6 +2,7 @@
 import { BookOpen, ExternalLink, Github, Layers, Type } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
+import { groupByCategory } from '@/lib/category-groups';
 import type { LocalizedEntry } from '@/lib/i18n-content';
 
 interface Props {
@@ -12,46 +13,27 @@ const { locale, bookmarks } = Astro.props;
 const t = useTranslations(locale);
 const iconMap = { layers: Layers, type: Type, github: Github, 'book-open': BookOpen };
 
-interface BookmarkGroup {
-  key: string;
-  label: string;
-  latest: number;
-  items: LocalizedEntry[];
-}
-
-const groupsByKey = new Map<string, BookmarkGroup>();
-for (const item of bookmarks) {
-  const key = item.entry.data.category ?? '';
-  let group = groupsByKey.get(key);
-  if (!group) {
-    group = {
-      key,
-      label: item.category ?? item.entry.data.category ?? t('library.ungrouped'),
-      latest: 0,
-      items: [],
-    };
-    groupsByKey.set(key, group);
-  }
-  group.items.push(item);
-  group.latest = Math.max(group.latest, item.entry.data.date.valueOf());
-}
-const groups = [...groupsByKey.values()].sort((a, b) => Number(!a.key) - Number(!b.key) || b.latest - a.latest);
+const groups = groupByCategory(bookmarks, {
+  categoryOf: ({ entry }) => entry.data.category,
+  labelOf: ({ category }) => category,
+  fallbackLabel: t('library.ungrouped'),
+});
 ---
 <section class="content-section library-section" id="bookmarks">
   <div class="section-wrap">
     <div class="library-layout">
       <div class="section-heading library-heading"><div><p class="eyebrow">{t('library.eyebrow')}</p><h2>{t('library.heading')}</h2></div><p class="heading-note">{t('library.note')}</p></div>
-      <div class="library-groups searchable-group">
-        <div class="library-tabs" role="tablist" aria-label={t('library.switchLabel')}>
+      <div class="library-groups searchable-group" data-category-tabs>
+        <div class="category-tabs" role="tablist" aria-label={t('library.switchLabel')}>
           {groups.map((group, groupIndex) => (
-            <button type="button" class="library-tab" id={`library-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`library-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-library-tab={groupIndex}>
+            <button type="button" class="category-tab" id={`library-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`library-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex}>
               <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
             </button>
           ))}
         </div>
         <div class="library-panels">
           {groups.map((group, groupIndex) => (
-            <section class="library-group" id={`library-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`library-tab-${groupIndex}`} data-library-panel={groupIndex}>
+            <section class="library-group category-panel" id={`library-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`library-tab-${groupIndex}`} data-category-panel={groupIndex}>
               <div class="library-list">
                 {group.items.map(({ entry, title, description, label }, index) => {
                   const Icon = iconMap[entry.data.icon ?? 'layers'];
@@ -80,4 +62,4 @@ const groups = [...groupsByKey.values()].sort((a, b) => Number(!a.key) - Number(
     </div>
   </div>
 </section>
-<script src="../../scripts/library-tabs.ts"></script>
+<script src="../../scripts/category-tabs.ts"></script>

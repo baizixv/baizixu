@@ -5,6 +5,7 @@ description: 好设计首先是一种对细节保持诚实的态度。
 date: 2025-02-22
 minutes: 05 min
 tag: 随笔
+category: 随笔
 color: pink
 ---
 

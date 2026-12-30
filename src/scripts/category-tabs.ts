@@ -1,9 +1,10 @@
-/** 首页外链面板：通过分类标签切换列表，一次只展示一个分类。 */
-const section = document.querySelector<HTMLElement>('.library-section');
-
-if (section) {
-  const tabs = [...section.querySelectorAll<HTMLButtonElement>('[data-library-tab]')];
-  const panels = [...section.querySelectorAll<HTMLElement>('[data-library-panel]')];
+/** 通用分类标签切换：一次只展示一个分类面板，支持点击与方向键。 */
+const initCategoryTabs = (root: HTMLElement) => {
+  if (root.dataset.categoryTabsReady === 'true') return;
+  root.dataset.categoryTabsReady = 'true';
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-category-tab]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-category-panel]')];
+  if (tabs.length === 0) return;
 
   const activate = (index: number, focusTab = false) => {
     tabs.forEach((tab, tabIndex) => {
@@ -30,4 +31,6 @@ if (section) {
       activate(next, true);
     });
   });
-}
+};
+
+document.querySelectorAll<HTMLElement>('[data-category-tabs]').forEach(initCategoryTabs);

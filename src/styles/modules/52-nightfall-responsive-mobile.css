@@ -213,8 +213,6 @@
   }
   .stage-panel .library-groups { gap: 10px; }
   .stage-panel .library-group { padding: 3px 8px; }
-  .stage-panel .library-tabs { max-width: 100%; overflow-x: auto; }
-  .stage-panel .library-tab { height: 30px; padding: 0 11px; }
   .stage-panel .library-row {
     grid-template-columns: 20px 28px 1fr auto;
     gap: 8px;

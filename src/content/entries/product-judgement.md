@@ -5,6 +5,7 @@ description: 不是把功能做完，而是知道什么可以不做。
 date: 2025-03-04
 minutes: 06 min
 tag: 开发
+category: 开发
 color: yellow
 ---
 

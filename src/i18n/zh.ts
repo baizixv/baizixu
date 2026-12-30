@@ -71,6 +71,8 @@ export const zh = {
   'articles.tabEssays': '文章',
   'articles.tabZhihu': '知乎专栏',
   'articles.switchLabel': '文章分区',
+  'articles.categoryLabel': '文章分类',
+  'articles.ungrouped': '其他文章',
   'zhihu.eyebrow': 'ZHIHU COLUMN',
   'zhihu.heading': '知乎专栏',
   'zhihu.viewAll': '全部收藏',

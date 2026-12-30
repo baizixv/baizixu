@@ -73,6 +73,8 @@ export const en: Record<keyof typeof zh, string> = {
   'articles.tabEssays': 'Essays',
   'articles.tabZhihu': 'Zhihu Column',
   'articles.switchLabel': 'Writing sections',
+  'articles.categoryLabel': 'Essay categories',
+  'articles.ungrouped': 'Other essays',
   'zhihu.eyebrow': 'ZHIHU COLUMN',
   'zhihu.heading': 'Zhihu Column',
   'zhihu.viewAll': 'All picks',
