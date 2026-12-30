@@ -24,6 +24,10 @@ const entryPath = isExternalNow
         ? `/games/${slug}/`
         : entry.data.kind === 'article'
           ? `/articles/${slug}/`
+          : entry.data.kind === 'journal'
+            ? `/journal/${slug}/`
+            : entry.data.kind === 'zhihu'
+              ? `/articles/zhihu/${slug}/`
           : entry.data.kind === 'idea'
             ? `/ideas/${slug}/`
             : entry.data.demoUrl ?? `/projects/${slug}/`,

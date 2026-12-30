@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { useTranslations } from '@/i18n/utils';
+import { localizeEntry } from '@/lib/i18n-content';
+
+export async function getStaticPaths() {
+  const journals = await getCollection('entries', ({ data }) => data.kind === 'journal');
+  return journals.map((journal) => ({ params: { slug: journal.id.replace(/\.md$/, '') }, props: { journal } }));
+}
+
+const { journal } = Astro.props;
+const locale = 'en' as const;
+const t = useTranslations(locale);
+const localized = await localizeEntry(journal, locale);
+const { Content } = await render(localized.translation ?? journal);
+const date = journal.data.date.toISOString().slice(0, 10);
+---
+<Layout title={`${localized.title} · ${t('journal.heading')} · Baizixu`} description={localized.description}>
+  <main class="detail-page section-wrap journal-detail-page">
+    <a class="back-link" href="/en/journal/"><ArrowLeft /> {t('journal.back')}</a>
+    <article class="detail-article">
+      <div class="article-meta"><span class={`tag tag-${journal.data.color ?? 'yellow'}`}>{localized.tag ?? journal.data.tag ?? 'Journal'}</span><span class="mono">{date}{journal.data.minutes ? ` · ${journal.data.minutes}` : ''}</span></div>
+      <h1>{localized.title}</h1>
+      <p class="detail-lede">{localized.description}</p>
+      <div class="detail-body"><Content /></div>
+    </article>
+    <a class="next-link" href="/en/journal/">{t('journal.more')} <ArrowUpRight /></a>
+  </main>
+</Layout>

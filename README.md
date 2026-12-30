@@ -24,17 +24,17 @@ npm run preview           # preview the build output
 
 ## Directory structure
 
-- `src/content/entries/`: Chinese Markdown content for essays, ideas, projects, tools, games and bookmarks. Add a file and it appears on the site.
+- `src/content/entries/`: Chinese Markdown content for essays, journal entries, Zhihu picks, ideas, projects, tools, games and bookmarks. Add a file and it appears on the site.
 - `src/content/entriesEn/`: English translations matching the Chinese entry ids; falls back to Chinese when a translation is missing.
-- `src/i18n/`: language dictionary (`ui.ts`) and path/translation helpers (`utils.ts`).
+- `src/i18n/`: dictionary entry (`ui.ts`; Chinese and English dictionaries live in `zh.ts` / `en.ts`) and path/translation helpers (`utils.ts`).
 - `src/pages/`: routes for the homepage, article/project/game/idea lists, about page and detail pages; the English routes live in `src/pages/en/`.
-- `src/components/sections/`: homepage stage panels (now, projects, games, media, tools, links, essays, ideas, about).
-- `src/components/shared/`: cross-page components (ambient backdrop, desktop side / mobile bottom dock, footer, closing CTA, contact dialog).
+- `src/components/sections/`: homepage stage panels (now, projects, games, media, tools, links, essays, journal, ideas, about).
+- `src/components/shared/`: cross-page components (ambient backdrop, desktop side / mobile bottom dock, footer, closing CTA, contact dialog, writing/Zhihu section tabs).
 - `src/components/pages/`: page components shared by the Chinese and English routes.
 - `src/scripts/`: global interaction scripts (atmosphere/dialog, ambient fireflies, site search, PWA install).
 - `src/scripts/pages/`: tool/game scripts bound to a specific page.
 - `src/styles/global.css`: global style entry, importing CSS modules in order.
-- `src/styles/modules/`: 01-30 hold structure (base, content areas, standalone tools, games, pages and legacy responsive rules), 31-50 hold the immersive theme (atmosphere, shell, stage, cards, inner pages, standalone games and tool workbench), and 51-55 hold responsive rules; the numeric prefix is the import (cascade) order and every file stays under 300 lines.
+- `src/styles/modules/`: 01-30 hold structure (base, content areas, standalone tools, games, pages and legacy responsive rules), 31-50 hold the immersive theme (atmosphere, shell, stage, cards, inner pages, standalone games and tool workbench), and 51-57 hold responsive rules and journal/Zhihu styles; the numeric prefix is the import (cascade) order and every file stays under 300 lines.
 - `src/data/themes.ts`: atmosphere config (id / name / description). All four moods share one layout and only swap the backdrop, glow and accent.
 - `src/data/navigation.ts`: single source of truth for homepage panels and the side dock; register a panel here when adding one.
 - `src/lib/`: browser utilities shared across features, e.g. defensive localStorage helpers.
@@ -56,7 +56,7 @@ Files for games and tools:
 
 ## Languages and themes
 
-- **Languages**: Chinese is the default with no URL prefix; English lives under `/en/`. UI copy is in `src/i18n/ui.ts`; components read it with `useTranslations(locale)` and build paths with `localizePath()`. Content translations live in `src/content/entriesEn/` and fall back to Chinese when missing.
+- **Languages**: Chinese is the default with no URL prefix; English lives under `/en/`. UI copy is exported from `src/i18n/ui.ts` (dictionaries live in `zh.ts` / `en.ts` and must keep the same keys); components read it with `useTranslations(locale)` and build paths with `localizePath()`. Content translations live in `src/content/entriesEn/` and fall back to Chinese when missing.
 - **Immersive homepage**: a single-screen stage where the dock switches content panels. Panels are identified by `data-panel`, and URL hashes such as `/#projects` and `/#about` open them directly. Desktop uses a vertical rail on the left; at ≤900px it becomes a swipeable bottom dock with full-width content, inner-page headers scroll away, and the footer clears the dock. The switching logic is inlined in `HomePage.astro` so first paint and navigation do not depend on an async module. Inactive panels are `inert` and `aria-hidden`, and each panel keeps its own scroll position. With JavaScript disabled, tiny `noscript` CSS degrades the stage into a complete scrollable document.
 - **Atmosphere themes**: configured in `src/data/themes.ts` with four night-forest moods: Nightfall, Moss, Tide and Ember. Module 31 defines the tokens and backdrops; every theme is driven by tokens on `html[data-skin]`. The palette menu in the top bar switches them online and remembers the choice in `localStorage.bai-skin`.
 
@@ -88,6 +88,8 @@ The reference project uses GNU GPL v3. This implementation uses independent code
 - Online tools use `kind: tool`, entering the “more tools” collection via `area: tiny` or a standalone entry via `area: standalone`; prefer an on-site `demoUrl` and keep them out of the project archive.
 - Based on the tool categories at baizixv.com, but every tool is implemented independently here; currently time, encoding, color, QR code and finance tools. Processing is local in the browser by default, with no upload or storage of input.
 - `kind: media` is used for library entries, distinguishing books, screen, music and games via `mediaType: book | screen | music | game`, and may add creator/director, year, rating, book word count, `color` for a visual theme and an external link; book titles always use the Chinese title marks.
+- `kind: journal` is a journal entry: Markdown body with optional `tag`, `minutes` and `color`; it appears in the homepage Journal panel, `/journal/` archive and `/journal/[slug]/` detail page (English at `/en/journal/`).
+- `kind: zhihu` is a saved Zhihu answer: `url` points to the original answer, `author` is optional, and the body holds the recommendation note; cards appear in the Writing panel, `/articles/zhihu/` archive and `/articles/zhihu/[slug]/` detail page (English at `/en/articles/zhihu/`).
 - Ogden 850 is an independently implemented English learning project; data lives in `public/data/ogden850.json` and progress and saved words stay in browser `localStorage`.
 
 ## Versioning
@@ -120,4 +122,34 @@ featured: false
 ---
 
 Write the body here; the build generates a standalone detail page.
+```
+
+### Journal and Zhihu pick examples
+
+```md
+---
+kind: journal
+title: A journal entry
+description: One-line summary.
+date: 2026-12-30
+minutes: 02 min
+tag: Daily
+color: yellow
+---
+
+Write the entry here.
+```
+
+```md
+---
+kind: zhihu
+title: An answer worth rereading
+description: Why it is worth reading.
+date: 2026-12-30
+tag: Probability
+url: https://www.zhihu.com/question/.../answer/...
+author: Author name (optional)
+---
+
+Longer recommendation notes go here.
 ```

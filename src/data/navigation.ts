@@ -10,6 +10,7 @@ export const navigation = [
   { panel: 'tools', key: 'nav.tools', href: '/#tools' },
   { panel: 'bookmarks', key: 'nav.bookmarks', href: '/#bookmarks' },
   { panel: 'writing', key: 'nav.writing', href: '/#writing' },
+  { panel: 'journal', key: 'nav.journal', href: '/#journal' },
   { panel: 'ideas', key: 'nav.ideas', href: '/#ideas' },
   { panel: 'about', key: 'nav.about', href: '/#about' },
 ] as const;
@@ -25,6 +26,7 @@ export const routeToPanel: Record<string, PanelId> = {
   '/library': 'library',
   '/tools': 'tools',
   '/articles': 'writing',
+  '/journal': 'journal',
   '/ideas': 'ideas',
   '/about': 'about',
 };

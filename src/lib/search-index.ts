@@ -22,6 +22,8 @@ const entryPath = (id: string, kind: string, demoUrl: string | undefined, lang: 
   const slug = id.replace(/\.md$/, '');
   if (kind === 'game') return localizePath(`/games/${slug}/`, lang);
   if (kind === 'article') return localizePath(`/articles/${slug}/`, lang);
+  if (kind === 'journal') return localizePath(`/journal/${slug}/`, lang);
+  if (kind === 'zhihu') return localizePath(`/articles/zhihu/${slug}/`, lang);
   if (kind === 'idea') return localizePath(`/ideas/${slug}/`, lang);
   if (kind === 'project') return localizePath(`/projects/${slug}/`, lang);
   // 工具 / 收藏 / 媒体：暂时指向现有页面，外部链接保持原样。

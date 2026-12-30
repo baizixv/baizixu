@@ -15,8 +15,8 @@ type SearchEntry = {
 const isEn = typeof document !== "undefined" && document.documentElement.lang === "en";
 
 const KIND_LABEL: Record<string, string> = isEn
-  ? { article: "Essays", idea: "Ideas", project: "Projects", tool: "Tools", game: "Games", bookmark: "Links", media: "Library" }
-  : { article: "文章", idea: "想法", project: "项目", tool: "工具", game: "游戏", bookmark: "外链", media: "媒体" };
+  ? { article: "Essays", journal: "Journal", zhihu: "Zhihu", idea: "Ideas", project: "Projects", tool: "Tools", game: "Games", bookmark: "Links", media: "Library" }
+  : { article: "文章", journal: "日志", zhihu: "知乎", idea: "想法", project: "项目", tool: "工具", game: "游戏", bookmark: "外链", media: "媒体" };
 
 const SEARCH_INDEX_URL = isEn ? "/en/search-index.json" : "/search-index.json";
 const AI_SOON_LABEL = isEn ? "AI search · coming soon" : "AI 搜索 · 即将上线";

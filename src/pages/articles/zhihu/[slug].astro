@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('entries', ({ data }) => data.kind === 'zhihu');
+  return items.map((item) => ({ params: { slug: item.id.replace(/\.md$/, '') }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const date = item.data.date.toISOString().slice(0, 10);
+---
+<Layout title={`${item.data.title} · 知乎专栏 · 白子诩`} description={item.data.description}>
+  <main class="detail-page section-wrap zhihu-detail-page">
+    <a class="back-link" href="/articles/zhihu/"><ArrowLeft /> 返回知乎专栏</a>
+    <article class="detail-article">
+      <div class="article-meta"><span class={`tag tag-${item.data.color ?? 'blue'}`}>{item.data.tag ?? '知乎'}</span><span class="mono">知乎回答{item.data.author ? ` · ${item.data.author}` : ''} · {date}</span></div>
+      <h1>{item.data.title}</h1>
+      <p class="detail-lede">{item.data.description}</p>
+      {item.data.url && <div class="detail-actions"><a class="external-project-link" href={item.data.url} target="_blank" rel="noreferrer"><ExternalLink /> 在知乎阅读原回答 <ArrowUpRight /></a></div>}
+      {item.body.trim() && <div class="detail-body"><Content /></div>}
+    </article>
+    <a class="next-link" href="/articles/zhihu/">更多回答 <ArrowUpRight /></a>
+  </main>
+</Layout>

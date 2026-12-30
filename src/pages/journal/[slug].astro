@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const journals = await getCollection('entries', ({ data }) => data.kind === 'journal');
+  return journals.map((journal) => ({ params: { slug: journal.id.replace(/\.md$/, '') }, props: { journal } }));
+}
+
+const { journal } = Astro.props;
+const { Content } = await render(journal);
+const date = journal.data.date.toISOString().slice(0, 10);
+---
+<Layout title={`${journal.data.title} · 日志 · 白子诩`} description={journal.data.description}>
+  <main class="detail-page section-wrap journal-detail-page">
+    <a class="back-link" href="/journal/"><ArrowLeft /> 返回日志</a>
+    <article class="detail-article">
+      <div class="article-meta"><span class={`tag tag-${journal.data.color ?? 'yellow'}`}>{journal.data.tag ?? '日志'}</span><span class="mono">{date}{journal.data.minutes ? ` · ${journal.data.minutes}` : ''}</span></div>
+      <h1>{journal.data.title}</h1>
+      <p class="detail-lede">{journal.data.description}</p>
+      <div class="detail-body"><Content /></div>
+    </article>
+    <a class="next-link" href="/journal/">更多日志 <ArrowUpRight /></a>
+  </main>
+</Layout>

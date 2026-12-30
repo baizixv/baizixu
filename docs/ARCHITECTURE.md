@@ -15,10 +15,11 @@
 ```text
 src/
 ├── components/
-│   ├── sections/     首页舞台的内容面板（Hero、文章、项目、工具、游戏、媒体、想法、关于）
-│   └── shared/       跨页面复用的通用组件（AmbientStage、StageDock、Footer、ClosingCta、联系我弹窗）
-├── content/entries/  文章、项目、工具、游戏、书签和媒体 Markdown
+│   ├── sections/     首页舞台的内容面板（Hero、文章、日志、项目、工具、游戏、媒体、想法、关于）
+│   └── shared/       跨页面复用的通用组件（AmbientStage、StageDock、Footer、ClosingCta、WritingTabs、联系我弹窗）
+├── content/entries/  文章、日志、知乎收藏、项目、工具、游戏、书签和媒体 Markdown
 ├── data/             稳定的静态配置与测试参考数据
+├── i18n/             词典入口（ui.ts）、中英文词典（zh.ts / en.ts）与语言路径助手
 ├── lib/              跨功能复用的纯工具，如 storage
 ├── layouts/          页面骨架、全局导航和 meta
 ├── pages/            路由入口；尽量只做数据查询和组件编排
@@ -26,13 +27,13 @@ src/
 │   └── pages/        绑定具体页面的工具/游戏脚本（benchmark、tiny-tools、ogden850 等）
 ├── styles/
 │   ├── global.css    入口：按分组、按顺序导入 modules
-│   └── modules/      01-30 结构层；31-50 沉浸主题层（氛围、壳层、舞台、卡片、内页、游戏与工作台）；51-55 响应式
+│   └── modules/      01-30 结构层；31-50 沉浸主题层；51-55 响应式；56-57 日志与知乎专栏
 └── types/            多个功能共享的 TypeScript 类型
 ```
 
 `public/` 只放需要原样发布的资源，例如图片、favicon 和 Ogden 词库 JSON；它不是业务逻辑目录。
 
-CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则时，把规则放到更靠后的模块。01-30 是结构与旧页面基础；31-50 负责「流萤夜航」沉浸主题的全部视觉与首页舞台；51-55 覆盖响应式：≤900px 左侧竖向 dock 切换为底部横向滑动 dock、内容占满宽度、内页顶栏改为绝对定位随页面滚动，701–900px 保留两栏英雄区，≤560px 进一步收紧字号与卡片。新增视觉调整优先改主题层，不要回到基础层打补丁。
+CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则时，把规则放到更靠后的模块。01-30 是结构与旧页面基础；31-50 负责「流萤夜航」沉浸主题的全部视觉与首页舞台；51-55 覆盖响应式：≤900px 左侧竖向 dock 切换为底部横向滑动 dock、内容占满宽度、内页顶栏改为绝对定位随页面滚动，701–900px 保留两栏英雄区，≤560px 进一步收紧字号与卡片；56-57 负责日志卡片、写作面板里的知乎专栏、归档分区切换条与空状态。新增视觉调整优先改主题层，不要回到基础层打补丁。
 
 氛围主题由 `src/data/themes.ts` 配置（id / 名称 / 描述），默认 `nightfall`；四套主题共用同一套布局，只切换背景画面、光晕与强调色。主题菜单读写 `bai-skin` 并切换 `html[data-skin]`。**主题 token 必须定义在 `html[data-skin]` 上，不要写成 `html[data-skin] body`**：`body.lottery-game`、`body.snake-game` 等独立游戏舞台会在 body 上覆盖变量，`html[data-skin] body` 会压过它们并破坏游戏配色。新增主题时在 `src/data/themes.ts` 追加配置，并在 `31-nightfall-core.css` 增加变量、背景图与 `--firefly-rgb` / `--firefly-alt-rgb`。
 
@@ -68,7 +69,7 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 ## 4. 多语言约定
 
 - 路由：`zh` 为默认语言且不带前缀（现有 URL 不变），英文在 `/en/` 下；配置见 `astro.config.mjs` 的 `i18n`。
-- UI 文案全部放进 `src/i18n/ui.ts`（zh/en 词典），组件用 `useTranslations(locale)`；路径一律用 `localizePath()` 拼语言前缀，不要硬拼 `/en`。
+- UI 文案从 `src/i18n/ui.ts` 导出，中英文分别维护在 `src/i18n/zh.ts` 与 `src/i18n/en.ts`，两边 key 必须一致（`en.ts` 用 `Record<keyof typeof zh, string>` 约束）；组件用 `useTranslations(locale)`；路径一律用 `localizePath()` 拼语言前缀，不要硬拼 `/en`。
 - 内容：`entries` 是中文原文，`entriesEn` 是英文译文，两者按同名 id 对应；`localizeEntry()` 优先取译文，缺失时自动回退中文，所以译文可以逐条补。
 - 译文的 frontmatter 除 `title` / `description` 外，可按需覆盖 `label`、`tag`、`status`、`creator`、`versionLabel`。
 - 新增页面时同时提供中文与 `/en/` 两个路由文件（共享逻辑可抽到 `src/components/pages`）。
@@ -78,6 +79,8 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 
 - Markdown frontmatter 必须通过 `src/content/config.ts` 的 schema 校验。
 - 新增条目优先使用 Markdown，不在页面中硬编码想法、项目、工具或收藏内容。
+- 日志使用 `kind: journal`，自动进入首页“日志”面板、`/journal/` 归档、`/journal/[slug]/` 详情和英文 `/en/journal/`；正文是 Markdown，可选 `tag`、`minutes`、`color`。
+- 知乎专栏使用 `kind: zhihu`，`url` 指向知乎原回答，`author` 可选，正文是推荐笔记；自动进入“文章”面板的知乎专栏区、`/articles/zhihu/` 归档与 `/articles/zhihu/[slug]/` 详情，以及英文 `/en/articles/zhihu/`。文章归档与知乎归档之间通过 `WritingTabs` 切换。
 - 新增或调整首页面板时，同时更新 `src/data/navigation.ts` 的 `panel` / `href` 和 `HomePage.astro` 的 `data-panel` 包装；面板内区块仍保留自身 `id` 供锚点与样式使用。`/#panel` 直达必须能打开对应面板并高亮 dock。
 - 想法使用 `kind: idea`，进入首页“起一个想法”、想法归档和详情页；可通过 `status` 记录想法萌芽、推敲中、准备实现、实现中或已实现。
 - 工具使用 `kind: tool`，通过 `area: tiny` 或 `area: standalone` 进入对应区域。

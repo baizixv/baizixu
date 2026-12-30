@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowLeft, ArrowUpRight, BookText } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { localizeEntries } from '@/lib/i18n-content';
+
+const entries = (await getCollection('entries', ({ data }) => data.kind === 'journal')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const journals = await localizeEntries(entries, 'zh');
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+---
+<Layout title="日志 · 白子诩" description="白子诩的日志：一些不赶时间的感想与日常记录。">
+  <main class="archive-page section-wrap journal-archive-page">
+    <a class="back-link" href="/"><ArrowLeft /> 返回首页</a>
+    <div class="archive-heading"><p class="eyebrow">07 / JOURNAL</p><h1>日志</h1><p>这里放一些不赶时间的感想：读过的书、做完的事、没想明白的问题，以及日常里突然停下来的瞬间。</p></div>
+    {journals.length > 0 ? <div class="archive-list journal-archive-list">
+      {journals.map(({ entry, title, description, tag }) => <a class="archive-row journal-archive-row" href={`/journal/${entry.id.replace(/\.md$/, '')}/`}>
+        <span class={`tag tag-${entry.data.color ?? 'yellow'}`}>{tag ?? entry.data.tag ?? '日志'}</span><div><h2>{title}</h2><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
+      </a>)}
+    </div> : <div class="journal-empty"><BookText /><div><p class="eyebrow">JOURNAL</p><h2>第一篇日志还在路上</h2><p>最近有什么想记下来的吗？留一句话也好，写成一篇也好。</p></div></div>}
+  </main>
+</Layout>

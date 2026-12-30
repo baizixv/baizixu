@@ -24,17 +24,17 @@ npm run preview           # 预览构建产物
 
 ## 目录结构
 
-- `src/content/entries/`：文章、想法、项目、工具、游戏、收藏的中文 Markdown 内容。新增文件即可进入页面。
+- `src/content/entries/`：文章、日志、知乎收藏、想法、项目、工具、游戏、收藏的中文 Markdown 内容。新增文件即可进入页面。
 - `src/content/entriesEn/`：与中文条目同名的英文译文，缺失时自动回退中文。
-- `src/i18n/`：多语言词典（`ui.ts`）与路径/翻译助手（`utils.ts`）。
+- `src/i18n/`：多语言词典入口（`ui.ts`，中英文分别维护在 `zh.ts` / `en.ts`）与路径/翻译助手（`utils.ts`）。
 - `src/pages/`：首页、文章/项目/游戏/想法列表、关于页和详情页路由；英文版本位于 `src/pages/en/`。
-- `src/components/sections/`：首页舞台里的各内容面板（现在、项目、游戏、媒体、工具、外链、文章、想法、关于）。
-- `src/components/shared/`：跨页面复用的通用组件（氛围背景、桌面左侧 / 移动底部 dock、Footer、ClosingCta、联系我弹窗）。
+- `src/components/sections/`：首页舞台里的各内容面板（现在、项目、游戏、媒体、工具、外链、文章、日志、想法、关于）。
+- `src/components/shared/`：跨页面复用的通用组件（氛围背景、桌面左侧 / 移动底部 dock、Footer、ClosingCta、联系我弹窗、文章/知乎分区切换条）。
 - `src/components/pages/`：中英路由共用的页面组件。
 - `src/scripts/`：全局交互脚本（site 氛围/弹窗、ambient 流萤背景、search 站内搜索、pwa 安装）。
 - `src/scripts/pages/`：绑定具体页面的工具/游戏脚本。
 - `src/styles/global.css`：全局样式入口，只负责按顺序导入 CSS 模块。
-- `src/styles/modules/`：01-30 为结构层（基础、内容区、独立工具、游戏、页面和旧响应式），31-50 为沉浸主题层（氛围、壳层、舞台、卡片、内页、独立游戏与工具工作台），51-55 为响应式；文件名前缀数字即导入顺序，每个文件不超过 300 行。
+- `src/styles/modules/`：01-30 为结构层（基础、内容区、独立工具、游戏、页面和旧响应式），31-50 为沉浸主题层（氛围、壳层、舞台、卡片、内页、独立游戏与工具工作台），51-57 为响应式与日志/知乎专栏样式；文件名前缀数字即导入顺序，每个文件不超过 300 行。
 - `src/data/themes.ts`：氛围主题配置（id / 名称 / 描述），四套氛围共用同一布局，只切换背景、光晕与强调色。
 - `src/data/navigation.ts`：首页面板与 dock 导航的唯一配置；新增面板时在这里登记。
 - `src/lib/`：跨功能复用的浏览器工具，例如防御性 localStorage 读写。
@@ -56,7 +56,7 @@ npm run preview           # 预览构建产物
 
 ## 多语言与主题
 
-- **语言**：默认中文且不带前缀，英文在 `/en/` 下。UI 文案在 `src/i18n/ui.ts`，组件用 `useTranslations(locale)` 取词、用 `localizePath()` 拼路径。内容译文放在 `src/content/entriesEn/`，缺译文时自动回退中文。
+- **语言**：默认中文且不带前缀，英文在 `/en/` 下。UI 文案从 `src/i18n/ui.ts` 导出（词典正文在 `zh.ts` / `en.ts`，两边 key 必须一致），组件用 `useTranslations(locale)` 取词、用 `localizePath()` 拼路径。内容译文放在 `src/content/entriesEn/`，缺译文时自动回退中文。
 - **沉浸式首页**：首页是单屏舞台，面板由 `data-panel` 标识，URL hash（如 `/#projects`、`/#about`）可直接定位。桌面端使用左侧竖向 dock；≤900px 改为底部可横向滑动的 dock，内容占满宽度，内页顶栏随页面滚动，footer 在页尾自动避让 dock。切换逻辑内联在 `HomePage.astro`，保证首屏和交互不依赖异步模块加载；非当前面板带 `inert` / `aria-hidden`，各面板滚动位置独立保留。无 JavaScript 时，`noscript` 样式会把舞台降级为包含全部面板的完整可滚动内容页。
 - **氛围主题**：配置在 `src/data/themes.ts`，提供「流萤夜航 / 苔影深林 / 雾海潮汐 / 余烬微光」四套深夜森林氛围。31 号模块定义主题变量与四套背景，主题逻辑统一通过 `html[data-skin]` 上的 token 驱动；顶栏调色板菜单在线切换，`localStorage.bai-skin` 记忆选择。
 
@@ -88,6 +88,8 @@ python3 scripts/generate_assets.py
 - 在线工具统一使用 `kind: tool`，通过 `area: tiny` 放入“更多工具”集合，或通过 `area: standalone` 使用独立工具入口；工具应优先提供本站 `demoUrl`，不再混入项目档案。
 - 参考 baizixv.com 的工具分类思路，但所有工具在本站独立实现；当前包括时间、编码、颜色、二维码和财务计算工具。默认采用浏览器本地处理，不上传或保存用户输入。
 - `kind: media` 用于图书馆条目，通过 `mediaType: book | screen | music | game` 区分书籍、影视剧、音乐和游戏，可补充作者/导演、年份、评分、书籍字数、`color` 区分视觉主题和外部链接；书名展示统一使用中文书名号。
+- `kind: journal` 用于日志：正文为 Markdown，`tag`、`minutes`、`color` 可选；自动进入首页“日志”面板、`/journal/` 归档和 `/journal/[slug]/` 详情页，英文对应 `/en/journal/`。
+- `kind: zhihu` 用于知乎专栏收藏：`url` 指向知乎原回答，`author` 可选，正文写推荐笔记；卡片出现在“文章”面板、`/articles/zhihu/` 归档和 `/articles/zhihu/[slug]/` 详情页，英文对应 `/en/articles/zhihu/`。
 - Ogden 850 是独立实现的英语学习项目，数据放在 `public/data/ogden850.json`，学习进度和收藏只保存在浏览器 `localStorage`。
 
 ## 版本
@@ -120,4 +122,34 @@ featured: false
 ---
 
 正文写在这里，构建时会生成独立详情页。
+```
+
+### 日志与知乎收藏示例
+
+```md
+---
+kind: journal
+title: 一篇日志
+description: 一句话摘要。
+date: 2026-12-30
+minutes: 02 min
+tag: 日常
+color: yellow
+---
+
+正文写在这里。
+```
+
+```md
+---
+kind: zhihu
+title: 一个值得反复读的回答
+description: 推荐理由摘要。
+date: 2026-12-30
+tag: 概率
+url: https://www.zhihu.com/question/.../answer/...
+author: 答主名（可选）
+---
+
+更完整的推荐笔记写在这里。
 ```

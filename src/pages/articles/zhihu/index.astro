@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowLeft, ArrowUpRight, MessageSquareQuote } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import WritingTabs from '@/components/shared/WritingTabs.astro';
+
+const items = (await getCollection('entries', ({ data }) => data.kind === 'zhihu')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+---
+<Layout title="知乎专栏 · 白子诩" description="收藏值得反复阅读的知乎回答，附上推荐笔记。">
+  <main class="archive-page section-wrap zhihu-archive-page">
+    <a class="back-link" href="/"><ArrowLeft /> 返回首页</a>
+    <div class="archive-heading"><p class="eyebrow">06 / WORDS</p><h1>知乎专栏</h1><p>把值得反复读的知乎回答收在这里，附上我的推荐笔记。点进卡片可以先看笔记，再跳转到知乎阅读原回答。</p></div>
+    <WritingTabs locale="zh" active="zhihu" />
+    {items.length > 0 ? <div class="archive-list zhihu-archive-list">
+      {items.map((item) => <a class="archive-row zhihu-archive-row" href={`/articles/zhihu/${item.id.replace(/\.md$/, '')}/`}>
+        <span class={`tag tag-${item.data.color ?? 'blue'}`}>{item.data.tag ?? '知乎'}</span>
+        <div><span class="zhihu-source">知乎回答{item.data.author ? ` · ${item.data.author}` : ''}</span><h2>{item.data.title}</h2><p>{item.data.description}</p></div>
+        <span class="mono">{formatDate(item.data.date)}</span><ArrowUpRight />
+      </a>)}
+    </div> : <div class="zhihu-empty"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h2>还没有收藏的回答</h2><p>遇到值得反复读的回答时，把它收进这里，再写两句为什么推荐。</p></div></div>}
+  </main>
+</Layout>

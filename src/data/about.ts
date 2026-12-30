@@ -24,6 +24,7 @@ const zh = {
     { name: '个人网站 2.0', detail: '内容系统与视觉改版', status: '进行中', percent: 82, color: 'blue' }
   ],
   releases: [
+    { version: 'v1.2.0', date: '2026.12.30', title: '日志与知乎专栏', description: '新增日志分区、归档与详情页；文章区新增知乎专栏，收藏值得反复阅读的知乎回答并附推荐笔记。' },
     { version: 'v1.1.2', date: '2026.12.29', title: '移动端导航与版式重做', description: '手机与平板改用底部横向 dock，内容占满可用宽度；内页顶栏随页面滚动，footer 与 dock 自动避让；重排 320–900px 的标题、卡片与工具面板。' },
     { version: 'v1.1.1', date: '2026.12.29', title: '交互稳健性补强', description: '首页在无 JavaScript 时降级为完整可滚动内容页；隐藏面板启用 inert / aria-hidden；切换面板时保留各自滚动位置。' },
     { version: 'v1.1.0', date: '2026.12.29', title: '沉浸式视觉改版', description: '全新深夜森林氛围与四套氛围主题；玻璃材质与单屏舞台式首页；左侧竖向导航；内页、工具与游戏页面统一换新。' },
@@ -53,6 +54,7 @@ const en: typeof zh = {
     { name: 'Personal site 2.0', detail: 'Content system & visual redesign', status: 'In progress', percent: 82, color: 'blue' }
   ],
   releases: [
+    { version: 'v1.2.0', date: '2026.12.30', title: 'Journal and Zhihu column', description: 'Added a journal section with archive and detail pages, plus a Zhihu column in Writing for saving answers worth rereading with short recommendation notes.' },
     { version: 'v1.1.2', date: '2026.12.29', title: 'Mobile navigation and layout rework', description: 'Phones and tablets now use a horizontal bottom dock and full-width content; inner-page headers scroll with the page, the footer clears the dock, and 320–900px typography, cards and tool panels were reflowed.' },
     { version: 'v1.1.1', date: '2026.12.29', title: 'Interaction hardening', description: 'The homepage now degrades to a complete scrollable document without JavaScript, hidden panels are inert and aria-hidden, and each panel keeps its own scroll position.' },
     { version: 'v1.1.0', date: '2026.12.29', title: 'Immersive visual redesign', description: 'A new night-forest atmosphere with four moods, glass surfaces, a single-screen stage homepage and a side dock; inner pages, tools and game pages restyled.' },

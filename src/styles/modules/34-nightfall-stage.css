@@ -91,10 +91,11 @@ body[data-atmosphere="ideas"] { --ambient-glow-a: rgba(228, 191, 112, 0.28); }
 }
 .stage-panel .view-all {
   padding-bottom: 4px;
-  color: var(--muted);
+  color: var(--ink-soft);
   font: 10px "DM Mono", monospace;
   letter-spacing: 0.06em;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(238, 244, 241, 0.3);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
   transition: color 0.2s, border-color 0.2s;
 }
 .stage-panel .view-all:hover {

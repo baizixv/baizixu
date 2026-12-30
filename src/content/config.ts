@@ -3,7 +3,7 @@ import { defineCollection, z } from "astro:content";
 const entries = defineCollection({
   type: "content",
   schema: z.object({
-    kind: z.enum(["article", "idea", "idea-version", "project", "tool", "game", "bookmark", "media"]),
+    kind: z.enum(["article", "journal", "zhihu", "idea", "idea-version", "project", "tool", "game", "bookmark", "media"]),
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -19,6 +19,7 @@ const entries = defineCollection({
     wordCount: z.number().int().positive().optional(),
     mediaType: z.enum(["book", "screen", "music", "game"]).optional(),
     creator: z.string().optional(),
+    author: z.string().optional(),
     originalTitle: z.string().optional(),
     year: z.number().int().optional(),
     rating: z.number().min(0).max(5).optional(),
@@ -56,6 +57,7 @@ const entriesEn = defineCollection({
     tag: z.string().optional(),
     status: z.string().optional(),
     creator: z.string().optional(),
+    author: z.string().optional(),
     versionLabel: z.string().optional(),
   }),
 });

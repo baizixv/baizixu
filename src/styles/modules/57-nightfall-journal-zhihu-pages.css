@@ -1,0 +1,129 @@
+/* 57 Nightfall journal & Zhihu pages
+ * Empty states, Zhihu archive metadata and responsive rules for the
+ * journal cards, Zhihu column, writing tabs and archive pages.
+ */
+
+/* Empty states & Zhihu archive ------------------------------------------- */
+.journal-empty,
+.zhihu-empty {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 26px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--muted);
+}
+.archive-page > .journal-empty,
+.archive-page > .zhihu-empty {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.journal-empty > svg,
+.zhihu-empty > svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.journal-empty h2,
+.journal-empty h3,
+.zhihu-empty h2,
+.zhihu-empty h4 {
+  margin: 5px 0 5px;
+  color: var(--ink-strong);
+  font-size: 17px;
+  font-weight: 500;
+}
+.journal-empty p,
+.zhihu-empty p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+.stage-panel .journal-empty .eyebrow,
+.stage-panel .zhihu-empty .eyebrow,
+.zhihu-empty-compact .eyebrow {
+  margin-bottom: 0;
+}
+.stage-panel .zhihu-empty-compact {
+  gap: 14px;
+  padding: 17px 19px;
+  border-radius: 13px;
+}
+.zhihu-archive-row .zhihu-source {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.zhihu-archive-row .tag {
+  align-self: start;
+}
+
+@media (max-width: 900px) {
+  .stage-panel .section-heading + .journal-intro {
+    margin-top: -4px;
+  }
+  .writing-tabs {
+    margin-top: -10px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage-panel .journal-grid,
+  .stage-panel .zhihu-mini-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage-panel .journal-card:only-child h3 {
+    font-size: 21px;
+  }
+  .stage-panel .zhihu-column {
+    margin-top: 18px;
+    padding-top: 15px;
+  }
+  .stage-panel .zhihu-column-head h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .stage-panel .journal-card {
+    min-height: 170px;
+    padding: 17px;
+  }
+  .stage-panel .journal-card h3 {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .stage-panel .journal-card p {
+    font-size: 11.5px;
+  }
+  .writing-tabs {
+    margin: -8px auto 18px;
+  }
+  .writing-tabs a {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+  .journal-empty,
+  .zhihu-empty {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px 16px;
+  }
+  .stage-panel .zhihu-mini-card {
+    padding: 14px;
+  }
+  .stage-panel .zhihu-mini-card h4 {
+    font-size: 15px;
+  }
+  .zhihu-archive-row .zhihu-source {
+    font-size: 8px;
+  }
+}

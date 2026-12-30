@@ -13,6 +13,8 @@ export interface LocalizedEntry {
   tag?: string;
   status?: string;
   creator?: string;
+  /** 知乎回答等外部内容的作者覆盖。 */
+  author?: string;
   /** 英文译文条目（存在时用于渲染正文）。 */
   translation?: EntryEn;
 }
@@ -35,6 +37,7 @@ export const localizeEntry = async (entry: Entry, lang: Lang): Promise<Localized
         tag: translation.data.tag,
         status: translation.data.status,
         creator: translation.data.creator,
+        author: translation.data.author ?? entry.data.author,
         translation,
       };
     }
