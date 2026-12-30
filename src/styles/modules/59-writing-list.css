@@ -1,0 +1,111 @@
+/* 59 Writing list
+ * Essay and Zhihu rows inside the writing panel, matching the external-link list rhythm.
+ */
+
+.stage-panel .writing-list {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.stage-panel .writing-row {
+  display: grid;
+  grid-template-columns: 24px 32px 1fr auto auto 15px;
+  gap: 11px;
+  align-items: center;
+  min-height: 68px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s, padding 0.2s;
+}
+.stage-panel .writing-row:last-child {
+  border-bottom: 0;
+}
+.stage-panel .writing-row:hover {
+  padding-left: 8px;
+  background: rgba(238, 244, 241, 0.045);
+}
+.stage-panel .writing-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.stage-panel .writing-index {
+  color: var(--faint);
+  font: 9px "DM Mono", monospace;
+}
+.stage-panel .writing-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.stage-panel .writing-icon.pink-icon {
+  background: rgba(231, 165, 143, 0.14);
+  color: #f0b9a8;
+}
+.stage-panel .writing-icon.green-icon {
+  background: rgba(147, 201, 176, 0.14);
+  color: #b3e0cc;
+}
+.stage-panel .writing-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.stage-panel .writing-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.stage-panel .writing-name strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  transition: color 0.2s;
+}
+.stage-panel .writing-row:hover .writing-name strong {
+  color: var(--accent-bright);
+}
+.stage-panel .writing-name small {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+.stage-panel .writing-kind {
+  color: var(--faint);
+  font-size: 8px;
+}
+.stage-panel .writing-date {
+  color: var(--accent);
+  font: 8px "DM Mono", monospace;
+  white-space: nowrap;
+}
+.stage-panel .writing-row > svg {
+  width: 13px;
+  height: 13px;
+  color: var(--faint);
+}
+
+@media (max-width: 560px) {
+  .stage-panel .writing-list { padding: 3px 8px; }
+  .stage-panel .writing-row {
+    grid-template-columns: 20px 28px 1fr auto;
+    gap: 8px;
+    min-height: 62px;
+    padding: 7px 2px;
+  }
+  .stage-panel .writing-kind,
+  .stage-panel .writing-date { display: none; }
+  .stage-panel .writing-icon { width: 28px; height: 28px; }
+  .stage-panel .writing-name strong { font-size: 13px; }
+  .stage-panel .writing-name small { font-size: 9.5px; line-height: 1.5; }
+}

@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, MessageSquareQuote } from 'lucide-astro';
+import { ArrowUpRight, FileText, MessageSquareQuote } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
 import type { LocalizedEntry } from '@/lib/i18n-content';
@@ -31,38 +31,26 @@ const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), 
     <div class="writing-panels">
       {groups.map((group, groupIndex) => (
         <section class="writing-group category-panel" id={`article-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`article-tab-${groupIndex}`} data-category-panel={groupIndex}>
-          {group.kind === 'zhihu' ? (
-            <div class="zhihu-panel">
-              <div class="zhihu-panel-head">
-                <p class="zhihu-column-intro">{t('zhihu.intro')}</p>
-                {group.items.length > 0 && <a class="view-all" href={localizePath('/articles/zhihu/', locale)}>{t('zhihu.viewAll')} <ArrowUpRight /></a>}
-              </div>
-              {group.items.length > 0 ? <div class="zhihu-mini-grid searchable-group">
-                {group.items.slice(0, 2).map(({ entry, title, description, tag, author }) => <a class="zhihu-mini-card searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''}`} href={localizePath(`/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`, locale)}>
-                  <div class="zhihu-mini-top"><span class="zhihu-source">{t('zhihu.source')}{author ? ` · ${author}` : ''}</span><span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag ?? '知乎'}</span></div>
-                  <h4>{title}</h4>
-                  <p>{description}</p>
-                  <div class="zhihu-mini-foot"><span class="mono">{formatDate(entry.data.date)}</span><span class="zhihu-mini-link">{t('zhihu.note')} <ArrowUpRight /></span></div>
-                </a>)}
-              </div> : <div class="zhihu-empty zhihu-empty-compact"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h4>{t('zhihu.empty.title')}</h4><p>{t('zhihu.empty.body')}</p></div></div>}
-            </div>
-          ) : (() => {
-            const featured = group.items.find(({ entry }) => entry.data.featured) ?? group.items[0];
-            const others = group.items.filter(({ entry }) => entry.id !== featured.entry.id).slice(0, 3);
-            return <div class:list={['content-grid', 'searchable-group', { 'is-single': others.length === 0 }]}>
-              <article class="writing-feature searchable-item" data-search={`${featured.title} ${featured.description} ${featured.entry.data.tag ?? ''}`}>
-                <div class="article-meta"><span class={`tag tag-${featured.entry.data.color ?? 'blue'}`}>{featured.tag ?? featured.entry.data.tag}</span><span class="mono">{formatDate(featured.entry.data.date)} · {featured.entry.data.minutes}</span></div>
-                <h3>{featured.title}</h3>
-                <p>{featured.description}</p>
-                <a class="circle-link" href={localizePath(`/articles/${featured.entry.id.replace(/\.md$/, '')}/`, locale)} aria-label={featured.title}><ArrowUpRight /></a>
-              </article>
-              {others.length > 0 && <div class="article-list">
-                {others.map(({ entry, title, description, tag }) => <a class="article-row searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''}`} href={localizePath(`/articles/${entry.id.replace(/\.md$/, '')}/`, locale)}>
-                  <div><span class={`tag tag-${entry.data.color ?? 'blue'}`}>{tag ?? entry.data.tag}</span><h3>{title}</h3><p>{description}</p></div><span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
-                </a>)}
-              </div>}
-            </div>;
-          })()}
+          {group.kind === 'zhihu' && <div class="zhihu-panel-head">
+            <p class="zhihu-column-intro">{t('zhihu.intro')}</p>
+            {group.items.length > 0 && <a class="view-all" href={localizePath('/articles/zhihu/', locale)}>{t('zhihu.viewAll')} <ArrowUpRight /></a>}
+          </div>}
+          {group.items.length > 0 ? <div class="writing-list searchable-group">
+            {group.items.map(({ entry, title, description, tag, author }, index) => {
+              const Icon = group.kind === 'zhihu' ? MessageSquareQuote : FileText;
+              const href = group.kind === 'zhihu'
+                ? localizePath(`/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`, locale)
+                : localizePath(`/articles/${entry.id.replace(/\.md$/, '')}/`, locale);
+              return <a class="writing-row searchable-item" data-search={`${title} ${description} ${tag ?? entry.data.tag ?? ''} ${entry.data.category ?? ''}`} href={href}>
+                <span class="writing-index">{String(index + 1).padStart(2, '0')}</span>
+                <span class={`writing-icon ${entry.data.color ?? 'blue'}-icon`}><Icon /></span>
+                <span class="writing-name"><strong>{title}</strong><small>{group.kind === 'zhihu' && author ? `${author} · ` : ''}{description}</small></span>
+                <span class="writing-kind">{tag ?? entry.data.tag}</span>
+                <span class="writing-date">{formatDate(entry.data.date)}</span>
+                <ArrowUpRight />
+              </a>;
+            })}
+          </div> : <div class="zhihu-empty zhihu-empty-compact"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h4>{t('zhihu.empty.title')}</h4><p>{t('zhihu.empty.body')}</p></div></div>}
         </section>
       ))}
     </div>
