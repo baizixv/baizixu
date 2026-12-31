@@ -84,7 +84,7 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 - 新增或调整首页面板时，同时更新 `src/data/navigation.ts` 的 `panel` / `href` 和 `HomePage.astro` 的 `data-panel` 包装；面板内区块仍保留自身 `id` 供锚点与样式使用。`/#panel` 直达必须能打开对应面板并高亮 dock。
 - 想法使用 `kind: idea`，进入首页“起一个想法”、想法归档和详情页；可通过 `status` 记录想法萌芽、推敲中、准备实现、实现中或已实现。
 - 工具使用 `kind: tool`，通过 `area: tiny` 或 `area: standalone` 进入对应区域。
-- 外链使用 `kind: bookmark`，首页“外链”面板按 `category` 自动分组成分类标签页（按分类内最新条目排序），一次只展示一个分类，标签支持点击与方向键切换；`label` 仍作为每条的细分标签展示；未填写 `category` 的条目归入“其他外链”。每条外链的标题进入 `/links/[slug]/` 简介页（英文 `/en/links/[slug]/`），列表中右侧的“外部链接”保留新标签页打开。
+- 外链使用 `kind: bookmark`，首页“外链”面板按 `category` 自动分组成分类标签页，一次只展示一个分类，标签支持点击与方向键切换；分类顺序由 `src/data/bookmarks.ts` 的 `bookmarkCategoryOrder` 固定（新增条目不会改变顺序，新增分类需在此追加），未列出的分类排在已列分类之后，未填写 `category` 的条目归入最后的“其他外链”。`label` 仍作为每条的细分标签展示。每条外链的标题进入 `/links/[slug]/` 简介页（英文 `/en/links/[slug]/`），列表中右侧的“外部链接”保留新标签页打开。
 - 文章使用 `kind: article`，首页“文章”面板与 `/articles/` 归档同样按 `category` 分组成分类标签页（一次只展示一个分类）；「知乎专栏」固定排在第一个分类，其余文章按 `category` 分组并按最新条目排序；`tag` 仍作为卡片上的细分标签，未填写 `category` 时回退到 `tag`，仍未归类则归入“其他文章”。切换分类时会把分类写入 `?category=`（刷新或从详情页返回时恢复对应分类）；详情页的返回链接按来源回到首页文章面板或文章归档的对应分类。
 - 媒体使用 `kind: media`，通过 `mediaType: book | screen | music | game` 分类；书名统一用中文书名号展示，书籍可填写 `wordCount`，并使用 `color` 为不同条目分配视觉主题。`status` 只在用户明确说明阅读/观看状态时填写；未填写时卡片不显示状态，`/library/` 归档将其归入“未标记”分组。
 - 详情页按钮统一放入 `.detail-actions`，**本站体验在前，外部项目在后**。

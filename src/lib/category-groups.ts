@@ -14,12 +14,14 @@ interface CategoryGroupOptions {
   labelOf: (item: LocalizedEntry) => string | undefined;
   /** 没有分类时使用的展示名。 */
   fallbackLabel: string;
+  /** 可选固定分类顺序；未列出的分类排在已列分类之后，未分类始终最后。 */
+  order?: readonly string[];
 }
 
 /** 按分类聚合条目：组内保持传入顺序，组间按最新条目倒序，未分类排最后。 */
 export const groupByCategory = (
   items: LocalizedEntry[],
-  { categoryOf, labelOf, fallbackLabel }: CategoryGroupOptions,
+  { categoryOf, labelOf, fallbackLabel, order }: CategoryGroupOptions,
 ): CategoryGroup[] => {
   const groups = new Map<string, CategoryGroup>();
   for (const item of items) {
@@ -32,5 +34,16 @@ export const groupByCategory = (
     group.items.push(item);
     group.latest = Math.max(group.latest, item.entry.data.date.valueOf());
   }
-  return [...groups.values()].sort((a, b) => Number(!a.key) - Number(!b.key) || b.latest - a.latest);
+  return [...groups.values()].sort((a, b) => {
+    if (order) {
+      const rankOf = (group: CategoryGroup) => {
+        if (!group.key) return Number.POSITIVE_INFINITY;
+        const index = order.indexOf(group.key);
+        return index === -1 ? order.length : index;
+      };
+      const rankDiff = rankOf(a) - rankOf(b);
+      if (rankDiff !== 0) return rankDiff;
+    }
+    return Number(!a.key) - Number(!b.key) || b.latest - a.latest;
+  });
 };

@@ -2,6 +2,7 @@
 import { BookOpen, ExternalLink, Github, Layers, Type } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
+import { bookmarkCategoryOrder } from '@/data/bookmarks';
 import { groupByCategory } from '@/lib/category-groups';
 import type { LocalizedEntry } from '@/lib/i18n-content';
 
@@ -17,6 +18,7 @@ const groups = groupByCategory(bookmarks, {
   categoryOf: ({ entry }) => entry.data.category,
   labelOf: ({ category }) => category,
   fallbackLabel: t('library.ungrouped'),
+  order: bookmarkCategoryOrder,
 });
 ---
 <section class="content-section library-section" id="bookmarks">
