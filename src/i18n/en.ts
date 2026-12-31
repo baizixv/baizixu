@@ -151,6 +151,7 @@ export const en: Record<keyof typeof zh, string> = {
   'library.watched': 'Watched',
   'library.watching': 'Watching',
   'library.planned': 'Planned',
+  'library.unmarked': 'Unmarked',
   'tools.title': 'Tools · Baizixu',
   'tools.desc': 'Starting from the toolbox at baizixv.com, everyday utilities rebuilt as local tools on this site.',
   'tools.moreTools.title': 'More tools',

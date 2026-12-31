@@ -2,7 +2,7 @@
 title: "Sapiens: A Brief History of Humankind"
 description: Yuval Noah Harari traces the Cognitive, Agricultural and Scientific Revolutions to explain how Homo sapiens went from an ordinary animal to the planet's dominant species, and re-examines money, religion, the state and happiness along the way.
 label: WeRead
-status: Planned
+status: Watched
 creator: Yuval Noah Harari
 ---
 

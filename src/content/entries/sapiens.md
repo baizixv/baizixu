@@ -8,7 +8,7 @@ color: green
 creator: 尤瓦尔·赫拉利
 originalTitle: "Sapiens: A Brief History of Humankind"
 year: 2014
-status: 将要看
+status: 已经看
 label: 微信读书
 url: "https://weread.qq.com/web/reader/d4a322a05d0f04d4a01f0d6"
 ---

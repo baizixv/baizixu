@@ -149,6 +149,7 @@ export const zh = {
   'library.watched': '已经看',
   'library.watching': '正在看',
   'library.planned': '将要看',
+  'library.unmarked': '未标记',
   'tools.title': '在线工具 · 白子诩',
   'tools.desc': '从 baizixv.com 的工具思路出发，把常用的小功能重新实现为本站的本地工具。',
   'tools.moreTools.title': '更多工具',
