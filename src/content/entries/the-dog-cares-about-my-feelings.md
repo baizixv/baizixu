@@ -9,6 +9,8 @@ category: published
 color: yellow
 ---
 
+平台原文：[公众号](https://mp.weixin.qq.com/s/AFfim9qFBhqYPkQLpE-6aw) · [知乎回答](https://www.zhihu.com/question/267068448/answer/2122414293157269748) · [小红书](https://www.xiaohongshu.com/discovery/item/6b37905c000000000f02807e?source=webshare&xhsshare=pc_web&xsec_token=YBSR5kDbM9szt3Eys74rNShB2CcDi573j6-_COp-sjrqE=&xsec_source=pc_share)
+
 简画故事 · 燕子系列，共 18 页。点击任意一页可查看大图。
 
 <figure class="detail-figure">
