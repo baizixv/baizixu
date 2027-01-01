@@ -147,3 +147,64 @@
   margin-top: 40px;
   margin-bottom: 0;
 }
+
+/* Homepage about panel: compact version history */
+.stage-panel .about-preview-releases {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.stage-panel .about-preview-releases-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.stage-panel .about-preview-releases-head .eyebrow {
+  margin: 0;
+}
+.stage-panel .about-preview-releases .release-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 18px;
+  max-width: none;
+  margin-left: 0;
+}
+.stage-panel .about-preview-releases .release-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.stage-panel .about-preview-releases .release-item:last-child {
+  border-bottom: 0;
+}
+.stage-panel .about-preview-releases .release-version {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.stage-panel .about-preview-releases .release-version strong {
+  font-size: 12px;
+}
+.stage-panel .about-preview-releases .release-version small {
+  font-size: 8.5px;
+}
+.stage-panel .about-preview-releases .current-release {
+  flex: none;
+}
+@media (max-width: 900px) {
+  .stage-panel .about-preview-releases .release-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .stage-panel .about-preview-releases .release-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+}

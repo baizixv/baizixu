@@ -205,6 +205,7 @@ export const en: Record<keyof typeof zh, string> = {
   'about.changelog': 'Version history',
   'about.changelogNote': 'Every version is a re-organization.',
   'about.versionAria': 'View version history',
+  'about.viewHistory': 'Full version history',
   'about.progressLabel': 'Progress',
   'about.current': 'Current',
   'about.back': 'Back home',

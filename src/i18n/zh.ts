@@ -203,6 +203,7 @@ export const zh = {
   'about.changelog': '版本记录',
   'about.changelogNote': '每一个版本，都是一次重新整理。',
   'about.versionAria': '查看版本记录',
+  'about.viewHistory': '完整版本记录',
   'about.progressLabel': '进度',
   'about.current': '当前',
   'about.back': '返回首页',

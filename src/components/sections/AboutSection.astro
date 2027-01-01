@@ -1,6 +1,6 @@
 ---
-import { ArrowUpRight, Mail } from 'lucide-astro';
-import { getAbout } from '@/data/about';
+import { ArrowUpRight, Check, Mail } from 'lucide-astro';
+import { getAbout, releases } from '@/data/about';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
 
@@ -10,6 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const about = getAbout(locale);
+const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
 ---
 <section class="about-preview content-section section-wrap" id="about">
   <div class="about-preview-copy">
@@ -22,5 +23,14 @@ const about = getAbout(locale);
     <div class="about-avatar">B</div>
     <div class="about-preview-info"><span class="project-type">{about.role}</span><strong>{about.location}</strong><small>{about.availability}</small></div>
     <a class="about-contact" href={`mailto:${about.email}`} aria-label={t('about.sendMail')}><Mail /></a>
+  </div>
+  <div class="about-preview-releases">
+    <div class="about-preview-releases-head">
+      <p class="eyebrow">{t('about.changelog')}</p>
+      <a class="view-all" href={`${localizePath('/about/', locale)}#releases`}>{t('about.viewHistory')} <ArrowUpRight /></a>
+    </div>
+    <div class="release-list">
+      {releases.map((release, index) => <article class="release-item"><div class="release-version"><strong>{release.version}</strong><small>{formatReleaseDate(release.date)}</small></div>{index === 0 && <span class="current-release"><Check /> {t('about.current')}</span>}</article>)}
+    </div>
   </div>
 </section>
