@@ -37,8 +37,8 @@ export const en: Record<keyof typeof zh, string> = {
   'stats.tools': 'Tools',
   'stats.updated': 'Updated',
 
-  'now.label': 'NOW PLAYING',
-  'now.kicker': 'Currently building',
+  'now.label': 'LATEST UPDATE',
+  'now.kicker': 'Latest updates',
   'now.updated': 'UPDATED',
   'now.progress': 'Progress',
 

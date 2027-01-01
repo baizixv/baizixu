@@ -35,8 +35,8 @@ export const zh = {
   'stats.tools': '工具',
   'stats.updated': '最后更新',
 
-  'now.label': 'NOW PLAYING',
-  'now.kicker': '最近在做',
+  'now.label': 'LATEST UPDATE',
+  'now.kicker': '最近更新',
   'now.updated': 'UPDATED',
   'now.progress': '进度',
 
