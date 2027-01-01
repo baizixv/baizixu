@@ -3,7 +3,7 @@ import { ArrowUpRight, BookOpen, Film, Gamepad2, Music } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
 import type { LocalizedEntry } from '@/lib/i18n-content';
-import { formatMediaTitle, getMediaTone, mediaTypeOrder, type MediaTone } from '@/lib/media';
+import { formatMediaTitle, mediaTypeOrder } from '@/lib/media';
 
 interface Props {
   locale: Lang;
@@ -12,9 +12,6 @@ interface Props {
 const { locale, media } = Astro.props;
 const t = useTranslations(locale);
 const iconMap = { book: BookOpen, screen: Film, music: Music, game: Gamepad2 };
-const typeLabelsZh = { book: '书籍', screen: '影视剧', music: '音乐', game: '游戏' };
-const typeLabelsEn = { book: 'Book', screen: 'Screen', music: 'Music', game: 'Game' };
-const typeLabels = locale === 'en' ? typeLabelsEn : typeLabelsZh;
 const tabLabels = {
   book: t('media.type.book'),
   screen: t('media.type.screen'),
@@ -25,7 +22,6 @@ const statusMap: Record<string, string> = locale === 'en'
   ? { '已经看': 'Watched', '正在看': 'Watching', '将要看': 'Planned' }
   : { '已经看': '已经看', '正在看': '正在看', '将要看': '将要看' };
 const statusClass: Record<string, string> = { '已经看': 'done', '正在看': 'current', '将要看': 'next' };
-const tones: MediaTone[] = ['blue', 'yellow', 'pink', 'green'];
 const groups = mediaTypeOrder.map((type) => ({
   type,
   label: tabLabels[type],
@@ -50,13 +46,22 @@ const groups = mediaTypeOrder.map((type) => ({
       <div class="media-library-panels">
         {groups.map((group, groupIndex) => (
           <section class="category-panel" id={`media-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`media-tab-${groupIndex}`} data-category-panel={groupIndex}>
-            {group.items.length > 0 ? <div class="media-library-grid searchable-group">
-              {group.items.map(({ entry, title, description, status, creator }, index) => {
-                const type = group.type;
-                const Icon = iconMap[type];
-                const tone = getMediaTone(entry.data.color ?? tones[index % tones.length]);
-                return <a class={`media-card media-${type} media-tone-${tone} searchable-item`} data-search={`${title} ${description} ${entry.data.creator ?? ''} ${entry.data.status ?? ''}`} href={entry.data.url ?? localizePath('/library/', locale)} target={entry.data.url ? '_blank' : undefined} rel={entry.data.url ? 'noreferrer' : undefined}>
-                  <div class="media-card-head"><div class="media-card-mark"><Icon /></div><div class="media-card-tags"><span class={`media-type-badge media-type-badge-${type}`}>{typeLabels[type]}</span>{entry.data.status && <><span class="media-tag-separator">·</span><span class={`media-status media-status-${statusClass[entry.data.status] ?? 'next'}`}>{statusMap[entry.data.status] ?? status ?? entry.data.status}</span></>}</div></div><div class="media-card-copy"><h3>{formatMediaTitle(title, type, locale)}</h3><p>{description}</p>{entry.data.creator && <small class="media-creator">{creator ?? entry.data.creator}</small>}</div>{entry.data.rating !== undefined && <span class="media-rating">{'★'.repeat(Math.round(entry.data.rating))}</span>}<ArrowUpRight />
+            {group.items.length > 0 ? <div class="media-list searchable-group">
+              {group.items.map(({ entry, title, description, status, label }, index) => {
+                const Icon = iconMap[group.type];
+                const rowLabel = label ?? entry.data.label;
+                const rowStatus = entry.data.status;
+                return <a class="media-row searchable-item" data-search={`${title} ${description} ${entry.data.creator ?? ''} ${entry.data.status ?? ''} ${entry.data.label ?? ''}`} href={entry.data.url ?? localizePath('/library/', locale)} target={entry.data.url ? '_blank' : undefined} rel={entry.data.url ? 'noreferrer' : undefined}>
+                  <span class="media-row-index">{String(index + 1).padStart(2, '0')}</span>
+                  <span class={`media-row-icon ${entry.data.color ?? 'blue'}-icon`}><Icon /></span>
+                  <span class="media-row-name"><strong>{formatMediaTitle(title, group.type, locale)}</strong><small>{description}</small></span>
+                  <span class="media-row-meta">
+                    {rowLabel && <span class="media-row-label">{rowLabel}</span>}
+                    {rowStatus && <span class={`media-row-status media-row-status-${statusClass[rowStatus] ?? 'next'}`}>{statusMap[rowStatus] ?? status ?? rowStatus}</span>}
+                    {entry.data.rating !== undefined && <span class="media-row-rating">{'★'.repeat(Math.round(entry.data.rating))}</span>}
+                    {entry.data.year && <span class="media-row-year">{entry.data.year}</span>}
+                  </span>
+                  <ArrowUpRight />
                 </a>;
               })}
             </div> : <div class="media-category-empty">{t('media.categoryEmpty')}</div>}
