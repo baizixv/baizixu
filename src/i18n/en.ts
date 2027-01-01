@@ -202,7 +202,7 @@ export const en: Record<keyof typeof zh, string> = {
   'about.progress': 'Progress',
   'about.progressNote': 'A public record of what is happening, and a checkpoint for future self.',
   'about.changelogEyebrow': '02 / CHANGELOG',
-  'about.changelog': 'Changelog',
+  'about.changelog': 'Version history',
   'about.changelogNote': 'Every version is a re-organization.',
   'about.progressLabel': 'Progress',
   'about.current': 'Current',

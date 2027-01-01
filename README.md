@@ -97,9 +97,9 @@ The reference project uses GNU GPL v3. This implementation uses independent code
 ## Versioning
 
 - The version has a single source: `version` in `package.json`. The About page reads it directly (`currentVersion`).
-- The changelog lives in `src/data/about.ts` under `releases` (Chinese and English); its **first entry must match** `package.json`.
-- `npm run check:version` verifies they match and is already part of `npm run build`, so a forgotten bump fails the build.
-- To release: bump `package.json` and add a matching release entry at the top of `releases` in both languages.
+- Release history lives in `src/data/about.ts` under `releases`; each entry only has `{ version, date }` (newest first), and the About page lists versions and dates only.
+- To release, run `npm run release -- patch|minor|major`; it bumps `package.json` and prepends the new release in sync. `npm run check:version` (already part of `npm run build`) validates consistency, ordering and dates.
+- Version rules: new features, sections or entry points → `minor`; fixes, polish, copy and content updates → `patch`; full redesigns or breaking changes → `major`. Internal-only changes do not trigger a release.
 
 ## Deployment
 

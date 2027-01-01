@@ -7,6 +7,15 @@
 - 提交前必须查看 `git status` 和 diff，不得把用户已有的无关修改、临时文件、构建产物或敏感信息混入提交。
 - 检查或推送失败时不得隐瞒或宣称成功；应保留本地修改或本地 commit，并向用户说明失败步骤和原因。
 - 除非用户明确要求，否则不要使用 `--force`、不要改写历史，也不要跳过检查。
+- 用户可见的功能、修复或内容更新完成后，按「版本管理」自动递增版本号，并把版本记录与功能一起提交、推送。
 - 最终回复中简要说明检查结果、commit hash 和推送结果。
+
+## 版本管理
+
+- 版本号遵循 SemVer：新功能、新栏目、新入口 → `minor`；修复、优化、样式/文案调整与内容更新 → `patch`；整体改版或破坏性调整 → `major`。纯内部改动（文档、重构、构建脚本、依赖、格式）不发版。
+- 发版运行 `npm run release -- patch|minor|major`：脚本会递增 `package.json` 的 `version`，并在 `src/data/about.ts` 的 `releases` 顶部插入 `{ version, date }`（日期为本地当天，格式 `YYYY-MM-DD`）。
+- `package.json` 的 `version` 是唯一版本来源；`releases` 只记录版本号与发布时间，最新在前，不写标题、说明，也不重写历史版本。关于页的「版本记录」直接读取该列表。
+- `npm run check:version` 会校验 `package.json` 与最新版本一致、版本倒序、日期合法且不倒退；已包含在 `npm run build` 中。
+- 发版后照常执行检查、提交并推送，例如提交信息 `release: v1.3.1` 或随功能提交一起完成。
 
 其他工程规范见 `docs/ARCHITECTURE.md`。

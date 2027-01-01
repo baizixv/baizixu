@@ -94,13 +94,6 @@
     margin-top: 78px;
     padding-top: 55px;
   }
-  .release-item {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .release-copy h3 {
-    flex-wrap: wrap;
-  }
 }
 @media (max-width: 560px) {
   .detail-page,

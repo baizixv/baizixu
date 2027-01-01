@@ -238,19 +238,6 @@
     9px "DM Mono",
     monospace;
 }
-.release-copy h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  margin: 0 0 7px;
-}
-.release-copy p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0;
-  line-height: 1.8;
-}
 .current-release {
   display: inline-flex;
   align-items: center;

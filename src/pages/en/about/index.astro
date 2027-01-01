@@ -1,12 +1,13 @@
 ---
 import { ArrowUpRight, Check, Clock3, Compass, Github, Mail, Sparkles } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
-import { getAbout } from '@/data/about';
+import { getAbout, releases } from '@/data/about';
 import { useTranslations } from '@/i18n/utils';
 
 const locale = 'en' as const;
 const t = useTranslations(locale);
 const about = getAbout(locale);
+const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
 ---
 <Layout title={t('about.title')} description={t('meta.description')}>
   <main class="about-page section-wrap">
@@ -35,7 +36,7 @@ const about = getAbout(locale);
     <section class="about-releases">
       <div class="about-section-heading"><div><p class="eyebrow">{t('about.changelogEyebrow')}</p><h2>{t('about.changelog')}</h2></div><p>{t('about.changelogNote')}</p></div>
       <div class="release-list">
-        {about.releases.map((release, index) => <article class="release-item"><div class="release-version"><strong>{release.version}</strong><small>{release.date}</small></div><div class="release-copy"><h3>{release.title} {index === 0 && <span class="current-release"><Check /> {t('about.current')}</span>}</h3><p>{release.description}</p></div></article>)}
+        {releases.map((release, index) => <article class="release-item"><div class="release-version"><strong>{release.version}</strong><small>{formatReleaseDate(release.date)}</small></div>{index === 0 && <span class="current-release"><Check /> {t('about.current')}</span>}</article>)}
       </div>
     </section>
 

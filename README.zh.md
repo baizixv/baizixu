@@ -51,7 +51,7 @@ npm run preview           # 预览构建产物
 - `src/data/benchmark.ts`：人类基准测试的测试项配置。
 - `src/scripts/pages/benchmark.ts`：人类基准测试状态、页面控制和成绩逻辑。
 - `src/scripts/pages/benchmark/`：按记忆、速度和逻辑分组的人类基准测试实现。
-- `src/data/about.ts`：作者介绍、开发进度和版本说明的集中数据。
+- `src/data/about.ts`：作者介绍、开发进度和版本记录的集中数据。
 - `src/content/config.ts`：统一定义 frontmatter 字段和类型校验。
 
 ## 多语言与主题
@@ -97,9 +97,9 @@ python3 scripts/generate_assets.py
 ## 版本
 
 - 版本号只有一个来源：`package.json` 的 `version`；关于页的“当前版本”直接读取它（`currentVersion`）。
-- 版本说明（changelog）放在 `src/data/about.ts` 的 `releases`，中英各一份，**最新一条必须与 `package.json` 一致**。
-- `npm run check:version` 会校验两者一致，并已包含在 `npm run build` 里；忘了改会被构建拦住。
-- 发布时：改 `package.json` 的版本号，并在 `releases` 顶部（中英各加一条）补上对应版本说明。
+- 版本记录放在 `src/data/about.ts` 的 `releases`，每条只包含 `{ version, date }`（最新在前）；关于页「版本记录」只展示版本号与日期。
+- 发版运行 `npm run release -- patch|minor|major`，脚本会同步更新 `package.json` 和 `releases`；`npm run check:version`（已包含在 `npm run build`）会校验两者一致、版本倒序和日期合法。
+- 版本号规则：新功能/新栏目/新入口 → `minor`；修复、优化、样式/文案调整与内容更新 → `patch`；整体改版或破坏性调整 → `major`；纯内部改动不发版。
 
 ## 部署
 

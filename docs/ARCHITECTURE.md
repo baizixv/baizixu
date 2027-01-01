@@ -127,3 +127,10 @@ git diff --check
 - 除非用户明确要求，否则禁止强制推送、改写历史或跳过检查。
 - 不提交 `dist/`、临时抓取文件、调试日志或本地环境配置。
 - 完成后报告检查结果、commit hash 和推送状态；部署后记录生产地址、构建结果和 commit，方便回溯。
+
+## 9. 版本管理
+
+- 版本号唯一来源是 `package.json` 的 `version`；关于页“当前版本”读取它（`currentVersion`）。`src/data/about.ts` 的 `releases` 只记录 `{ version, date }`（最新在前），关于页「版本记录」按版本号与日期展示。
+- 发版运行 `npm run release -- patch|minor|major`：脚本同步递增 `package.json` 并插入新版本记录（日期为本地当天 `YYYY-MM-DD`）。
+- `npm run check:version` 校验 `package.json` 与 `releases[0]` 一致、版本倒序、日期合法且不倒退，已包含在 `npm run build` 中。
+- 规则：新功能/新栏目/新入口 → `minor`；修复、优化、样式/文案与内容更新 → `patch`；整体改版或破坏性调整 → `major`；纯内部改动不升版本。版本记录不写标题与说明，历史版本不重写。
