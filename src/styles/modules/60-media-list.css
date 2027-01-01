@@ -88,7 +88,31 @@
   font: 8px "DM Mono", monospace;
   white-space: nowrap;
 }
-.stage-panel .media-row-status,
+.stage-panel .media-row-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.stage-panel .media-row-status-current {
+  border-color: rgba(233, 192, 124, 0.4);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.stage-panel .media-row-status-next {
+  border-color: rgba(231, 165, 143, 0.36);
+  background: rgba(231, 165, 143, 0.12);
+  color: #f0b9a8;
+}
+.stage-panel .media-row-status-done {
+  border-color: rgba(147, 201, 176, 0.36);
+  background: rgba(147, 201, 176, 0.12);
+  color: #b3e0cc;
+}
 .stage-panel .media-row-rating {
   color: var(--accent);
 }
