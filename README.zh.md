@@ -59,7 +59,7 @@ npm run preview           # 预览构建产物
 - **语言**：默认中文且不带前缀，英文在 `/en/` 下。UI 文案从 `src/i18n/ui.ts` 导出（词典正文在 `zh.ts` / `en.ts`，两边 key 必须一致），组件用 `useTranslations(locale)` 取词、用 `localizePath()` 拼路径。内容译文放在 `src/content/entriesEn/`，缺译文时自动回退中文。
 - **沉浸式首页**：首页是单屏舞台，面板由 `data-panel` 标识，URL hash（如 `/#projects`、`/#about`）可直接定位。桌面端使用左侧竖向 dock；≤900px 改为底部可横向滑动的 dock，内容占满宽度，内页顶栏随页面滚动，footer 在页尾自动避让 dock。切换逻辑内联在 `HomePage.astro`，保证首屏和交互不依赖异步模块加载；非当前面板带 `inert` / `aria-hidden`，各面板滚动位置独立保留。无 JavaScript 时，`noscript` 样式会把舞台降级为包含全部面板的完整可滚动内容页。
 - **氛围主题**：配置在 `src/data/themes.ts`，提供「流萤夜航 / 苔影深林 / 雾海潮汐 / 余烬微光」四套深夜森林氛围。31 号模块定义主题变量与四套背景，主题逻辑统一通过 `html[data-skin]` 上的 token 驱动；顶栏调色板菜单在线切换，`localStorage.bai-skin` 记忆选择。
-- **PWA 安装**：`public/manifest.webmanifest` 与 `public/sw.js` 提供安装能力。顶栏下载按钮在桌面端和移动端一致显示（已以独立应用打开时隐藏）：支持 `beforeinstallprompt` 的浏览器点击后直接调起安装，iOS Safari 等不支持的浏览器则弹出对应平台的「添加到主屏幕」说明。
+- **PWA 安装**：`public/manifest.webmanifest` 与 `public/sw.js` 提供安装能力。顶栏下载按钮在桌面端和移动端一致显示（已以独立应用打开时隐藏）：支持 `beforeinstallprompt` 的浏览器点击后直接调起安装，iOS Safari 等不支持的浏览器则弹出对应平台的「添加到主屏幕」说明。检测到微信、QQ、微博等应用内浏览器时，会弹出「在默认浏览器中打开」引导，提供右上角菜单步骤、复制链接，以及 Android 上的 `intent://` 跳转尝试（微信新版可能拦截，网页无法强制拉起系统浏览器）。
 
 ## 图形资源
 

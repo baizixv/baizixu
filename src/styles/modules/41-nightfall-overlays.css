@@ -213,6 +213,18 @@ body.modal-open {
 .install-help-step[hidden] {
   display: none;
 }
+.open-browser-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+.open-browser-actions .button {
+  width: 100%;
+}
+.open-browser-actions .button[hidden] {
+  display: none;
+}
 
 /* Toast ------------------------------------------------------------------ */
 .pwa-toast {

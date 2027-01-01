@@ -1,0 +1,32 @@
+---
+import { Copy, ExternalLink, X } from 'lucide-astro';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale?: Lang;
+}
+const { locale = 'zh' } = Astro.props;
+const t = useTranslations(locale);
+---
+<div class="contact-modal open-browser" id="open-browser" hidden>
+  <div class="contact-modal-card" role="dialog" aria-modal="true" aria-labelledby="open-browser-title">
+    <button class="icon-button contact-close" id="open-browser-close" type="button" aria-label={t('openBrowser.close')}>
+      <X aria-hidden="true" />
+    </button>
+    <p class="eyebrow">{t('openBrowser.eyebrow')}</p>
+    <h3 id="open-browser-title">{t('openBrowser.title')}</h3>
+    <p class="contact-note">{t('openBrowser.note')}</p>
+    <p class="install-help-step" data-open-browser="wechat" hidden>{t('openBrowser.wechat')}</p>
+    <p class="install-help-step" data-open-browser="qq" hidden>{t('openBrowser.qq')}</p>
+    <p class="install-help-step" data-open-browser="other" hidden>{t('openBrowser.other')}</p>
+    <div class="open-browser-actions">
+      <button class="button button-dark open-browser-jump" id="open-browser-jump" type="button" hidden>
+        <ExternalLink aria-hidden="true" />{t('openBrowser.jump')}
+      </button>
+      <button class="button open-browser-copy" id="open-browser-copy" type="button" data-copy-message={t('openBrowser.copied')}>
+        <Copy aria-hidden="true" />{t('openBrowser.copy')}
+      </button>
+    </div>
+  </div>
+</div>

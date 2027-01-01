@@ -99,6 +99,7 @@ CSS 模块的编号即导入顺序（层叠顺序），需要覆盖已有规则�
 - 异步操作要有失败状态，不能让网络或 JSON 数据加载异常变成空白页面。
 - 定时器、动画帧和全局事件必须在页面切换或测试重启时清理。
 - PWA 安装按钮在所有屏幕宽度下保持可见（standalone 模式除外）；点击时优先使用捕获到的 `beforeinstallprompt`，否则打开 `InstallHelp` 弹层，按 iOS / Android / 桌面展示对应的「添加到主屏幕」步骤。安装说明弹层由 `src/scripts/pwa.ts` 负责焦点、遮罩点击关闭与 Escape 关闭。
+- 微信、企业微信、QQ、微博、钉钉、支付宝、抖音等应用内浏览器无法安装 PWA，也无法由网页直接拉起系统浏览器：`src/scripts/pwa.ts` 通过 UA 识别后打开 `OpenInBrowser` 弹层，给出右上角菜单引导与复制链接；Android 额外提供 `intent://` 跳转尝试，但被拦截时仍以菜单引导为准。
 - 用户输入进入 `innerHTML` 前必须转义；能使用 DOM API 时优先使用 DOM API。
 - 每个功能的键名集中管理，避免 localStorage key 在多个位置散落。
 
