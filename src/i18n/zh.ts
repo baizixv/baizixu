@@ -24,8 +24,8 @@ export const zh = {
   'search.placeholder': '搜索内容',
 
   'hero.eyebrow': '正在持续更新',
-  'hero.title': '把好奇心，',
-  'hero.titleAccent': '做成可以访问的东西。',
+  'hero.title': '好奇，不止于想；',
+  'hero.titleAccent': '所试所记，皆可造访。',
   'hero.lede': '这里是白子诩的个人空间。记录代码之外的观察，整理反复使用的工具，也展示一些还在生长中的实验。',
   'hero.browse': '浏览文章',
   'hero.contact': '联系我',

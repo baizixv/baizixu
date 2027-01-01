@@ -26,8 +26,8 @@ export const en: Record<keyof typeof zh, string> = {
   'search.placeholder': 'Search',
 
   'hero.eyebrow': 'Continuously updated',
-  'hero.title': 'Turning curiosity',
-  'hero.titleAccent': 'into things you can visit.',
+  'hero.title': 'Curious beyond thought;',
+  'hero.titleAccent': 'everything tried and recorded is open to visit.',
   'hero.lede': 'This is Baizixu’s personal space: observations beyond code, tools I keep reusing, and experiments still growing.',
   'hero.browse': 'Read essays',
   'hero.contact': 'Get in touch',
