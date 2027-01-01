@@ -202,6 +202,18 @@ body.modal-open {
   margin-top: 20px;
 }
 
+/* Install help dialog ---------------------------------------------------- */
+.install-help-step {
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.install-help-step[hidden] {
+  display: none;
+}
+
 /* Toast ------------------------------------------------------------------ */
 .pwa-toast {
   position: fixed;

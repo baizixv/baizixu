@@ -9,6 +9,11 @@ let cleanupInstall: (() => void) | undefined;
 let toastTimer: number | undefined;
 let lastToastAt = 0;
 
+const fallbackInstallMessage = "安装成功，已添加到主屏幕";
+
+const getInstallMessage = () =>
+  document.querySelector<HTMLButtonElement>("#install-button")?.dataset.installSuccess || fallbackInstallMessage;
+
 const showToast = (message: string) => {
   // userChoice(accepted) 和 appinstalled 可能先后触发，去重避免重复提示。
   const now = Date.now();
@@ -33,7 +38,33 @@ const showToast = (message: string) => {
 const updateInstallButton = () => {
   const button = document.querySelector<HTMLButtonElement>("#install-button");
   const standalone = window.matchMedia("(display-mode: standalone)").matches;
-  if (button) button.hidden = !deferredPrompt || standalone;
+  // 支持 beforeinstallprompt 的浏览器直接调起安装；其余浏览器（如 iOS Safari）点击后显示安装说明。
+  if (button) button.hidden = standalone;
+};
+
+const closeInstallHelp = () => {
+  document.querySelector<HTMLDivElement>("#install-help")?.setAttribute("hidden", "");
+  document.body.classList.remove("modal-open");
+};
+
+const detectPlatform = (): "ios" | "android" | "desktop" => {
+  const ua = navigator.userAgent;
+  const isIpad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  if (/iPad|iPhone|iPod/.test(ua) || isIpad) return "ios";
+  if (/Android/i.test(ua)) return "android";
+  return "desktop";
+};
+
+const openInstallHelp = () => {
+  const help = document.querySelector<HTMLDivElement>("#install-help");
+  if (!help) return;
+  const platform = detectPlatform();
+  help.querySelectorAll<HTMLElement>("[data-install-help]").forEach((step) => {
+    step.hidden = step.dataset.installHelp !== platform;
+  });
+  help.removeAttribute("hidden");
+  document.body.classList.add("modal-open");
+  help.querySelector<HTMLButtonElement>("#install-help-close")?.focus();
 };
 
 const setupPwa = () => {
@@ -60,16 +91,38 @@ const setupPwa = () => {
   });
 
   const installButton = document.querySelector<HTMLButtonElement>("#install-button");
+  const installHelp = document.querySelector<HTMLDivElement>("#install-help");
+  const installHelpClose = document.querySelector<HTMLButtonElement>("#install-help-close");
+
   const onInstallClick = async () => {
-    if (!deferredPrompt) return;
+    if (!deferredPrompt) {
+      openInstallHelp();
+      return;
+    }
     deferredPrompt.prompt();
     const choice = await deferredPrompt.userChoice;
     deferredPrompt = undefined;
     updateInstallButton();
-    if (choice.outcome === "accepted") showToast("安装成功，已添加到主屏幕");
+    if (choice.outcome === "accepted") showToast(getInstallMessage());
   };
+  const onInstallHelpClick = (event: MouseEvent) => {
+    if (event.target === installHelp) closeInstallHelp();
+  };
+  const onInstallHelpKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") closeInstallHelp();
+  };
+
   installButton?.addEventListener("click", onInstallClick);
-  cleanupInstall = () => installButton?.removeEventListener("click", onInstallClick);
+  installHelp?.addEventListener("click", onInstallHelpClick);
+  installHelpClose?.addEventListener("click", closeInstallHelp);
+  document.addEventListener("keydown", onInstallHelpKeyDown);
+  cleanupInstall = () => {
+    installButton?.removeEventListener("click", onInstallClick);
+    installHelp?.removeEventListener("click", onInstallHelpClick);
+    installHelpClose?.removeEventListener("click", closeInstallHelp);
+    document.removeEventListener("keydown", onInstallHelpKeyDown);
+    closeInstallHelp();
+  };
   updateInstallButton();
 };
 
@@ -79,13 +132,15 @@ setupPwa();
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredPrompt = event as BeforeInstallPromptEvent;
+  closeInstallHelp();
   updateInstallButton();
 });
 
 window.addEventListener("appinstalled", () => {
   deferredPrompt = undefined;
+  closeInstallHelp();
   updateInstallButton();
-  showToast("安装成功，已添加到主屏幕");
+  showToast(getInstallMessage());
 });
 
 if ("serviceWorker" in navigator) {
