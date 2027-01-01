@@ -1,6 +1,7 @@
 ---
 import { Check, Download, Globe, Palette, Search } from 'lucide-astro';
 import AmbientStage from '@/components/shared/AmbientStage.astro';
+import BackToTop from '@/components/shared/BackToTop.astro';
 import ContactModal from '@/components/shared/ContactModal.astro';
 import Footer from '@/components/shared/Footer.astro';
 import InstallHelp from '@/components/shared/InstallHelp.astro';
@@ -170,7 +171,9 @@ const langLinks = (Object.keys(languages) as Lang[]).map((lng) => ({
     <ContactModal locale={locale} />
     <InstallHelp locale={locale} />
     <OpenInBrowser locale={locale} />
+    <BackToTop locale={locale} />
     <script src="../scripts/ambient.ts"></script>
+    <script src="../scripts/back-to-top.ts"></script>
     <script src="../scripts/site.ts"></script>
     <script src="../scripts/pwa.ts"></script>
   </body>

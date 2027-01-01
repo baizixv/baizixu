@@ -151,6 +151,7 @@ const [current, localizedArticles, localizedJournals, localizedZhihu, localizedI
           });
         }
         document.body.dataset.atmosphere = id;
+        window.dispatchEvent(new CustomEvent('bai:panelchange', { detail: { panel: id } }));
       };
       state.target = resolve();
       state.animate = false;

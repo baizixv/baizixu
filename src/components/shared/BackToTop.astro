@@ -1,0 +1,22 @@
+---
+import { ArrowUp } from 'lucide-astro';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale?: Lang;
+}
+const { locale = 'zh' } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<button
+  class="back-to-top"
+  type="button"
+  aria-label={t('footer.top')}
+  title={t('footer.top')}
+  data-back-to-top
+  hidden
+>
+  <ArrowUp aria-hidden="true" />
+</button>

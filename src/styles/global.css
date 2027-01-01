@@ -84,3 +84,6 @@
 @import './modules/58-category-tabs.css';
 @import './modules/59-writing-list.css';
 @import './modules/60-media-list.css';
+
+/* 全局快捷入口：回到顶部 */
+@import './modules/61-back-to-top.css';
