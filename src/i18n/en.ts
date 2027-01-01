@@ -28,7 +28,7 @@ export const en: Record<keyof typeof zh, string> = {
   'hero.eyebrow': 'Continuously updated',
   'hero.title': 'Curious beyond thought;',
   'hero.titleAccent': 'everything tried and recorded is open to visit.',
-  'hero.lede': 'This is Baizixu’s personal space: observations beyond code, tools I keep reusing, and experiments still growing.',
+  'hero.lede': 'This is Baizixu’s personal lab: essays, tools and small games, plus books I’ve read and answers worth rereading. Whatever I’ve seriously tried and written down is collected here.',
   'hero.browse': 'Read essays',
   'hero.contact': 'Get in touch',
   'hero.quote': 'Small curiosities, given time to glow.',
