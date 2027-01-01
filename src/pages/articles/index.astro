@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import { ArrowLeft, ArrowUpRight, Newspaper } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
 import { localizeEntries } from '@/lib/i18n-content';
 import { buildWritingGroups } from '@/lib/writing-groups';
@@ -9,7 +9,7 @@ const articles = (await getCollection('entries', ({ data }) => data.kind === 'ar
 const zhihu = (await getCollection('entries', ({ data }) => data.kind === 'zhihu')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const items = await localizeEntries(articles, 'zh');
 const zhihuItems = await localizeEntries(zhihu, 'zh');
-const groups = buildWritingGroups(items, zhihuItems, { zhihu: '知乎专栏', essaysFallback: '其他文章' });
+const groups = buildWritingGroups(items, zhihuItems, { zhihu: '知乎专栏', published: '公众号 · 知乎 · 小红书', essaysFallback: '其他文章' });
 const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 <Layout title="文章 · 白子诩">
@@ -34,6 +34,8 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
                 <span class="mono">{formatDate(entry.data.date)}</span><ArrowUpRight />
               </a>)}
             </div> : <div class="zhihu-empty"><div><p class="eyebrow">ZHIHU COLUMN</p><h2>还没有收藏的回答</h2><p>遇到值得反复读的回答时，把它收进这里，再写两句为什么推荐。</p></div></div>
+          ) : group.kind === 'published' && group.items.length === 0 ? (
+            <div class="zhihu-empty"><Newspaper /><div><p class="eyebrow">PUBLISHED</p><h2>还没有已发表的文章</h2><p>发在公众号、知乎和小红书的文章，会陆续收在这里。</p></div></div>
           ) : (
             <div class="archive-list">
               {group.items.map(({ entry, title, description, tag }) => <a class="archive-row" href={`/articles/${entry.id.replace(/\.md$/, '')}/`}>

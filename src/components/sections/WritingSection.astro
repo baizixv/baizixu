@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, FileText, MessageSquareQuote } from 'lucide-astro';
+import { ArrowUpRight, FileText, MessageSquareQuote, Newspaper } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
 import type { LocalizedEntry } from '@/lib/i18n-content';
@@ -13,7 +13,7 @@ interface Props {
 const { locale, articles, zhihu } = Astro.props;
 const t = useTranslations(locale);
 const formatDate = (date: Date) => date.toISOString().slice(5, 10).replace('-', '.');
-const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), essaysFallback: t('articles.ungrouped') });
+const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), published: t('published.heading'), essaysFallback: t('articles.ungrouped') });
 ---
 <section class="content-section section-wrap" id="writing">
   <div class="section-heading">
@@ -37,7 +37,7 @@ const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), 
           </div>}
           {group.items.length > 0 ? <div class="writing-list searchable-group">
             {group.items.map(({ entry, title, description, tag, author }, index) => {
-              const Icon = group.kind === 'zhihu' ? MessageSquareQuote : FileText;
+              const Icon = group.kind === 'zhihu' ? MessageSquareQuote : group.kind === 'published' ? Newspaper : FileText;
               const href = group.kind === 'zhihu'
                 ? localizePath(`/articles/zhihu/${entry.id.replace(/\.md$/, '')}/`, locale)
                 : localizePath(`/articles/${entry.id.replace(/\.md$/, '')}/`, locale);
@@ -50,7 +50,7 @@ const groups = buildWritingGroups(articles, zhihu, { zhihu: t('zhihu.heading'), 
                 <ArrowUpRight />
               </a>;
             })}
-          </div> : <div class="zhihu-empty zhihu-empty-compact"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h4>{t('zhihu.empty.title')}</h4><p>{t('zhihu.empty.body')}</p></div></div>}
+          </div> : group.kind === 'published' ? <div class="zhihu-empty zhihu-empty-compact"><Newspaper /><div><p class="eyebrow">{t('published.eyebrow')}</p><h4>{t('published.empty.title')}</h4><p>{t('published.empty.body')}</p></div></div> : <div class="zhihu-empty zhihu-empty-compact"><MessageSquareQuote /><div><p class="eyebrow">ZHIHU COLUMN</p><h4>{t('zhihu.empty.title')}</h4><p>{t('zhihu.empty.body')}</p></div></div>}
         </section>
       ))}
     </div>

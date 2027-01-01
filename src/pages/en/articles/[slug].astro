@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
 import { localizePath, useTranslations } from '@/i18n/utils';
 import { localizeEntry } from '@/lib/i18n-content';
@@ -22,9 +22,10 @@ const listPath = localizePath(`/articles/${categoryKey ? `?category=${encodeURIC
   <main class="detail-page section-wrap">
     <a class="back-link" href={listPath} data-article-list-link><ArrowLeft /> {t('articles.back')}</a>
     <article class="detail-article">
-      <div class="article-meta"><span class={`tag tag-${article.data.color ?? 'blue'}`}>{article.data.tag}</span><span class="mono">{article.data.date.toISOString().slice(0, 10)} · {article.data.minutes}</span></div>
+      <div class="article-meta"><span class={`tag tag-${article.data.color ?? 'blue'}`}>{localized.tag ?? article.data.tag}</span><span class="mono">{article.data.date.toISOString().slice(0, 10)}{article.data.minutes ? ` · ${article.data.minutes}` : ''}</span></div>
       <h1>{localized.title}</h1>
       <p class="detail-lede">{localized.description}</p>
+      {article.data.url && <div class="detail-actions"><a class="external-project-link" href={article.data.url} target="_blank" rel="noreferrer"><ExternalLink /> {t('articles.external')} <ArrowUpRight /></a></div>}
       <div class="detail-body"><Content /></div>
     </article>
     <a class="next-link" href={listPath} data-article-list-link>{t('articles.more')} <ArrowUpRight /></a>

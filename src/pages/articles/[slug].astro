@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -17,9 +17,10 @@ const listPath = `/articles/${categoryKey ? `?category=${encodeURIComponent(cate
   <main class="detail-page section-wrap">
     <a class="back-link" href={listPath} data-article-list-link><ArrowLeft /> 返回文章</a>
     <article class="detail-article">
-      <div class="article-meta"><span class={`tag tag-${article.data.color ?? 'blue'}`}>{article.data.tag}</span><span class="mono">{article.data.date.toISOString().slice(0, 10)} · {article.data.minutes}</span></div>
+      <div class="article-meta"><span class={`tag tag-${article.data.color ?? 'blue'}`}>{article.data.tag}</span><span class="mono">{article.data.date.toISOString().slice(0, 10)}{article.data.minutes ? ` · ${article.data.minutes}` : ''}</span></div>
       <h1>{article.data.title}</h1>
       <p class="detail-lede">{article.data.description}</p>
+      {article.data.url && <div class="detail-actions"><a class="external-project-link" href={article.data.url} target="_blank" rel="noreferrer"><ExternalLink /> 阅读原文 <ArrowUpRight /></a></div>}
       <div class="detail-body"><Content /></div>
     </article>
     <a class="next-link" href={listPath} data-article-list-link>更多文章 <ArrowUpRight /></a>

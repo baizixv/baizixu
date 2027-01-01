@@ -91,6 +91,7 @@ python3 scripts/generate_assets.py
 - `kind: media` 用于图书馆条目，通过 `mediaType: book | screen | music | game` 区分书籍、影视剧、音乐和游戏，可补充作者/导演、年份、评分、书籍字数、`color` 区分视觉主题和外部链接；首页与 `/library/` 按 `mediaType` 分组成分类标签页，条目还有 `/library/[slug]/` 简介页承载正文与配图；`status` 只在明确说明阅读/观看状态时填写，未填写时归入图书馆归档的“未标记”分组；书名展示统一使用中文书名号。
 - `kind: journal` 用于日志：正文为 Markdown，`tag`、`minutes`、`color` 可选；自动进入首页“日志”面板、`/journal/` 归档和 `/journal/[slug]/` 详情页，英文对应 `/en/journal/`。
 - `kind: zhihu` 用于知乎专栏收藏：`url` 指向知乎原回答，`author` 可选，正文写推荐笔记；条目出现在“文章”面板的「知乎专栏」分类和 `/articles/` 归档，详情页为 `/articles/zhihu/[slug]/`，英文对应 `/en/articles/zhihu/[slug]/`；旧的 `/articles/zhihu/` 归档地址重定向到 `/articles/`。
+- `kind: article` 用于站内文章；`category: published` 表示发表在公众号、知乎或小红书的文章，归入「公众号 · 知乎 · 小红书」分类（固定排在「知乎专栏」之后，无条目时也显示空状态）；`tag` 填发布平台，可选 `url` 指向原文并在详情页显示“阅读原文”。
 - Ogden 850 是独立实现的英语学习项目，数据放在 `public/data/ogden850.json`，学习进度和收藏只保存在浏览器 `localStorage`。
 
 ## 版本
