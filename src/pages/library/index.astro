@@ -1,8 +1,8 @@
 ---
-import { ArrowLeft, ArrowUpRight, BookOpen, Film, Gamepad2, Music } from 'lucide-astro';
+import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import { formatMediaTitle, formatWordCount, getMediaTone, type MediaTone } from '@/lib/media';
+import { formatMediaTitle, formatWordCount, getMediaTone, mediaTypeOrder, type MediaTone } from '@/lib/media';
 
 const media = (await getCollection('entries', ({ data }) => data.kind === 'media')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const tones: MediaTone[] = ['blue', 'yellow', 'pink', 'green'];
@@ -11,39 +11,45 @@ const statusBuckets = [
   { key: '将要看', label: '将要看', tone: 'next' },
   { key: '已经看', label: '已经看', tone: 'done' },
 ] as const;
-const groups = [
-  { type: 'book' as const, label: '书籍', icon: BookOpen },
-  { type: 'screen' as const, label: '影视剧', icon: Film },
-  { type: 'music' as const, label: '音乐', icon: Music },
-  { type: 'game' as const, label: '游戏', icon: Gamepad2 }
-];
+const typeLabels = { book: '书籍', screen: '影视剧', music: '音乐', game: '游戏' };
+const groups = mediaTypeOrder.map((type) => ({
+  type,
+  label: typeLabels[type],
+  items: media.filter((item) => (item.data.mediaType ?? 'book') === type),
+}));
 ---
 <Layout title="图书馆 · 白子诩" description="白子诩收藏的书籍、影视剧、音乐和游戏。">
   <main class="archive-page library-page section-wrap">
     <a class="back-link" href="/"><ArrowLeft /> 返回首页</a>
     <div class="archive-heading"><p class="eyebrow">03 / LIBRARY</p><h1>图书馆</h1><p>记录看过的书籍、影视剧、音乐和游戏。每个分类都按观看或阅读状态分开，方便找到下一件想打开的东西。</p></div>
-    <div class="library-catalog">
-      {groups.map(({ type, label, icon: Icon }) => {
-        const items = media.filter((item) => item.data.mediaType === type);
+    <div class="library-catalog" data-category-tabs data-category-sync data-category-param="media">
+      <div class="category-tabs" role="tablist" aria-label="图书馆分类">
+        {groups.map((group, groupIndex) => (
+          <button type="button" class="category-tab" id={`media-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`media-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex} data-category-key={group.type}>
+            <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
+          </button>
+        ))}
+      </div>
+      {groups.map((group, groupIndex) => {
         const buckets = [
-          ...statusBuckets.map((bucket) => ({ ...bucket, items: items.filter((item) => item.data.status === bucket.key) })),
-          { key: 'unmarked', label: '未标记', tone: 'unmarked', items: items.filter((item) => !item.data.status) },
+          ...statusBuckets.map((bucket) => ({ ...bucket, items: group.items.filter((item) => item.data.status === bucket.key) })),
+          { key: 'unmarked', label: '未标记', tone: 'unmarked', items: group.items.filter((item) => !item.data.status) },
         ].filter((bucket) => bucket.tone !== 'unmarked' || bucket.items.length > 0);
-        return <section class="library-catalog-group">
-          <div class="library-catalog-heading"><span class="library-catalog-icon"><Icon /></span><div><span class="eyebrow">{type.toUpperCase()}</span><h2>{label}</h2></div><span class="library-count">{items.length}</span></div>
-          {items.length > 0 ? <div class="library-status-groups">
+        return <section class="category-panel library-category-panel" id={`media-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`media-tab-${groupIndex}`} data-category-panel={groupIndex}>
+          {group.items.length > 0 ? <div class="library-status-groups">
             {buckets.map((bucket) => <section class={`library-status-group library-status-group-${bucket.tone}`}>
               <div class="library-status-heading"><span>{bucket.label}</span><small>{bucket.items.length}</small></div>
               {bucket.items.length > 0 ? <div class="library-catalog-list">
                 {bucket.items.map((item, index) => <a class={`library-catalog-item media-tone-${getMediaTone(item.data.color ?? tones[index % tones.length])}`} href={item.data.url ?? '#'} target={item.data.url ? '_blank' : undefined} rel={item.data.url ? 'noreferrer' : undefined}>
-                  <div><h3>{formatMediaTitle(item.data.title, type)}</h3><p>{item.data.creator ? `${item.data.creator} · ` : ''}{item.data.description}</p></div>
+                  <div><h3>{formatMediaTitle(item.data.title, group.type)}</h3><p>{item.data.creator ? `${item.data.creator} · ` : ''}{item.data.description}</p></div>
                   <div class="library-item-meta">{item.data.label && <span class="library-label">{item.data.label}</span>}{formatWordCount(item.data.wordCount) && <span>{formatWordCount(item.data.wordCount)}</span>}{item.data.year && <span>{item.data.year}</span>}{item.data.rating !== undefined && <span>{'★'.repeat(Math.round(item.data.rating))}</span>}<ArrowUpRight /></div>
                 </a>)}
               </div> : <p class="library-status-empty">暂无条目</p>}
             </section>)}
-          </div> : <p class="library-catalog-empty">还没有记录。新增一个 `kind: media` 的内容条目即可。</p>}
+          </div> : <p class="library-catalog-empty">这个分类还没有记录。</p>}
         </section>;
       })}
     </div>
   </main>
 </Layout>
+<script src="../../scripts/category-tabs.ts"></script>

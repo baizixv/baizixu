@@ -1,10 +1,10 @@
 ---
-import { ArrowLeft, ArrowUpRight, BookOpen, Film, Gamepad2, Music } from 'lucide-astro';
+import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import { useTranslations } from '@/i18n/utils';
 import { localizeEntries } from '@/lib/i18n-content';
-import { formatMediaTitle, formatWordCount, getMediaTone, type MediaTone } from '@/lib/media';
+import { formatMediaTitle, formatWordCount, getMediaTone, mediaTypeOrder, type MediaTone } from '@/lib/media';
 
 const locale = 'en' as const;
 const t = useTranslations(locale);
@@ -16,39 +16,50 @@ const statusBuckets = [
   { key: '将要看', label: t('library.planned'), tone: 'next' },
   { key: '已经看', label: t('library.watched'), tone: 'done' },
 ] as const;
-const groups = [
-  { type: 'book' as const, label: 'Books', icon: BookOpen },
-  { type: 'screen' as const, label: 'Screen', icon: Film },
-  { type: 'music' as const, label: 'Music', icon: Music },
-  { type: 'game' as const, label: 'Games', icon: Gamepad2 }
-];
+const tabLabels = {
+  book: t('media.type.book'),
+  screen: t('media.type.screen'),
+  music: t('media.type.music'),
+  game: t('media.type.game'),
+};
+const groups = mediaTypeOrder.map((type) => ({
+  type,
+  label: tabLabels[type],
+  items: items.filter(({ entry }) => (entry.data.mediaType ?? 'book') === type),
+}));
 ---
 <Layout title={t('library.title')} description={t('library.desc')}>
   <main class="archive-page library-page section-wrap">
     <a class="back-link" href="/en/"><ArrowLeft /> {t('back.home')}</a>
     <div class="archive-heading"><p class="eyebrow">{t('media.eyebrow')}</p><h1>{t('media.heading')}</h1><p>{t('library.desc')}</p></div>
-    <div class="library-catalog">
-      {groups.map(({ type, label, icon: Icon }) => {
-        const groupItems = items.filter(({ entry }) => entry.data.mediaType === type);
+    <div class="library-catalog" data-category-tabs data-category-sync data-category-param="media">
+      <div class="category-tabs" role="tablist" aria-label={t('media.switchLabel')}>
+        {groups.map((group, groupIndex) => (
+          <button type="button" class="category-tab" id={`media-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`media-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-category-tab={groupIndex} data-category-key={group.type}>
+            <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
+          </button>
+        ))}
+      </div>
+      {groups.map((group, groupIndex) => {
         const buckets = [
-          ...statusBuckets.map((bucket) => ({ ...bucket, items: groupItems.filter(({ entry }) => entry.data.status === bucket.key) })),
-          { key: 'unmarked', label: t('library.unmarked'), tone: 'unmarked', items: groupItems.filter(({ entry }) => !entry.data.status) },
+          ...statusBuckets.map((bucket) => ({ ...bucket, items: group.items.filter(({ entry }) => entry.data.status === bucket.key) })),
+          { key: 'unmarked', label: t('library.unmarked'), tone: 'unmarked', items: group.items.filter(({ entry }) => !entry.data.status) },
         ].filter((bucket) => bucket.tone !== 'unmarked' || bucket.items.length > 0);
-        return <section class="library-catalog-group">
-          <div class="library-catalog-heading"><span class="library-catalog-icon"><Icon /></span><div><span class="eyebrow">{type.toUpperCase()}</span><h2>{label}</h2></div><span class="library-count">{groupItems.length}</span></div>
-          {groupItems.length > 0 ? <div class="library-status-groups">
+        return <section class="category-panel library-category-panel" id={`media-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`media-tab-${groupIndex}`} data-category-panel={groupIndex}>
+          {group.items.length > 0 ? <div class="library-status-groups">
             {buckets.map((bucket) => <section class={`library-status-group library-status-group-${bucket.tone}`}>
               <div class="library-status-heading"><span>{bucket.label}</span><small>{bucket.items.length}</small></div>
               {bucket.items.length > 0 ? <div class="library-catalog-list">
                 {bucket.items.map(({ entry, title, description, label, creator }, index) => <a class={`library-catalog-item media-tone-${getMediaTone(entry.data.color ?? tones[index % tones.length])}`} href={entry.data.url ?? '#'} target={entry.data.url ? '_blank' : undefined} rel={entry.data.url ? 'noreferrer' : undefined}>
-                  <div><h3>{formatMediaTitle(title, type, locale)}</h3><p>{creator ?? entry.data.creator ? `${creator ?? entry.data.creator} · ` : ''}{description}</p></div>
+                  <div><h3>{formatMediaTitle(title, group.type, locale)}</h3><p>{creator ?? entry.data.creator ? `${creator ?? entry.data.creator} · ` : ''}{description}</p></div>
                   <div class="library-item-meta">{label && <span class="library-label">{label}</span>}{formatWordCount(entry.data.wordCount, locale) && <span>{formatWordCount(entry.data.wordCount, locale)}</span>}{entry.data.year && <span>{entry.data.year}</span>}{entry.data.rating !== undefined && <span>{'★'.repeat(Math.round(entry.data.rating))}</span>}<ArrowUpRight /></div>
                 </a>)}
               </div> : <p class="library-status-empty">{t('library.none')}</p>}
             </section>)}
-          </div> : <p class="library-catalog-empty">{t('library.empty')}</p>}
+          </div> : <p class="library-catalog-empty">{t('media.categoryEmpty')}</p>}
         </section>;
       })}
     </div>
   </main>
 </Layout>
+<script src="../../../scripts/category-tabs.ts"></script>

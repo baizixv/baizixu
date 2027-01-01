@@ -6,6 +6,7 @@ const initCategoryTabs = (root: HTMLElement) => {
   const panels = [...root.querySelectorAll<HTMLElement>('[data-category-panel]')];
   if (tabs.length === 0) return;
   const syncUrl = root.hasAttribute('data-category-sync');
+  const param = root.dataset.categoryParam ?? 'category';
 
   const activate = (index: number, focusTab = false) => {
     tabs.forEach((tab, tabIndex) => {
@@ -23,11 +24,11 @@ const initCategoryTabs = (root: HTMLElement) => {
     const key = tabs[index]?.dataset.categoryKey;
     if (!syncUrl || !key) return;
     const url = new URL(location.href);
-    url.searchParams.set('category', key);
+    url.searchParams.set(param, key);
     history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
   };
 
-  const requested = syncUrl ? new URLSearchParams(location.search).get('category') : null;
+  const requested = syncUrl ? new URLSearchParams(location.search).get(param) : null;
   const initialIndex = requested ? tabs.findIndex((tab) => tab.dataset.categoryKey === requested) : -1;
   activate(initialIndex >= 0 ? initialIndex : 0);
 

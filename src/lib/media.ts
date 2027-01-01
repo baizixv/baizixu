@@ -3,6 +3,9 @@ import type { Lang } from '@/i18n/ui';
 export type MediaType = 'book' | 'screen' | 'music' | 'game';
 export type MediaTone = 'blue' | 'yellow' | 'pink' | 'green';
 
+/** 图书馆分类的固定展示顺序。 */
+export const mediaTypeOrder: MediaType[] = ['book', 'screen', 'music', 'game'];
+
 /** 中文书名号只用于中文；英文直接显示标题。 */
 export const formatMediaTitle = (title: string, mediaType?: MediaType, lang: Lang = 'zh'): string =>
   mediaType === 'book' && lang === 'zh' ? `《${title}》` : title;
