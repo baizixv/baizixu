@@ -21,8 +21,31 @@ url: "https://www.bilibili.com/bangumi/play/ss48065"
 ## 人物时间线
 
 <figure class="detail-figure">
-  <a href="/assets/seven-up-years.jpg" target="_blank" rel="noreferrer" aria-label="查看《人生七年》人物时间线大图">
-    <img src="/assets/seven-up-years.jpg" alt="《人生七年》的 14 位参与者从 7 岁到 63 岁的变化时间线" width="2000" height="938" loading="lazy" />
+  <a href="/assets/seven-up-70-timeline.webp" target="_blank" rel="noreferrer" aria-label="查看《人生七年》人物时间线大图">
+    <img src="/assets/seven-up-70-timeline.webp" alt="《人生七年》的 14 位参与者从 7 岁到 70 岁的变化时间线，其中林恩与尼克已经离世" width="2160" height="1156" loading="lazy" />
   </a>
-  <figcaption>《人生七年》的 14 位参与者，从 7 岁到 63 岁。点击图片查看大图。</figcaption>
+  <figcaption>《人生七年》的 14 位参与者，从 7 岁到 70 岁。时间线也记下了已经离世的林恩与尼克。点击图片查看大图。</figcaption>
+</figure>
+
+## 70 岁篇画面
+
+<figure class="detail-figure">
+  <a href="/assets/seven-up-70-up-cinema.webp" target="_blank" rel="noreferrer" aria-label="查看《人生七年》70 岁篇影院画面大图">
+    <img src="/assets/seven-up-70-up-cinema.webp" alt="《人生七年》70 岁篇中，参与者们坐在影院里的画面" width="2089" height="1142" loading="lazy" />
+  </a>
+  <figcaption>《70 Up》里，参与者们坐在影院中的一幕。点击图片查看大图。</figcaption>
+</figure>
+
+<figure class="detail-figure">
+  <a href="/assets/seven-up-70-up-nick-quote.webp" target="_blank" rel="noreferrer" aria-label="查看尼克谈论死亡的画面大图">
+    <img src="/assets/seven-up-70-up-nick-quote.webp" alt="尼克戴着眼镜坐在沙发上，字幕写着“我不为自己感到害怕，我有点替他们感到害怕”" width="1968" height="1080" loading="lazy" />
+  </a>
+  <figcaption>尼克谈起死亡：“我不为自己感到害怕，我有点替他们感到害怕。”点击图片查看大图。</figcaption>
+</figure>
+
+<figure class="detail-figure">
+  <a href="/assets/seven-up-70-up-nick.webp" target="_blank" rel="noreferrer" aria-label="查看尼克拍摄三天后离世的画面大图">
+    <img src="/assets/seven-up-70-up-nick.webp" alt="尼克坐在门廊上，画面字幕写着“尼克在拍摄三天后去世”" width="1935" height="1080" loading="lazy" />
+  </a>
+  <figcaption>片中的字幕：尼克在拍摄三天后去世。点击图片查看大图。</figcaption>
 </figure>
