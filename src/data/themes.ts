@@ -10,11 +10,11 @@ export interface ThemeOption {
 }
 
 export const themes: ThemeOption[] = [
+  { id: 'tide', name: '雾海潮汐', description: '深海蓝 · 青蓝微光' },
   { id: 'nightfall', name: '流萤夜航', description: '深林黑 · 琥珀微光' },
   { id: 'moss', name: '苔影深林', description: '墨绿 · 翡翠微光' },
-  { id: 'tide', name: '雾海潮汐', description: '深海蓝 · 青蓝微光' },
   { id: 'ember', name: '余烬微光', description: '暗夜红 · 余烬橙光' },
 ];
 
-export const defaultTheme = 'nightfall';
+export const defaultTheme = 'tide';
 export const themeStorageKey = 'bai-skin';
