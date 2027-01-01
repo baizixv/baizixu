@@ -15,8 +15,7 @@ const t = useTranslations(locale);
 const about = getAbout(locale);
 const entry = current.entry;
 const slug = entry.id.replace(/\.md$/, '');
-// media 没有独立详情页，优先跳外部链接；bookmark 进入站内简介页。
-const isExternalNow = entry.data.kind === 'media';
+// 所有内容类型都有独立页面，最近条目统一进入站内页面。
 const internalPath =
   entry.data.kind === 'game'
     ? `/games/${slug}/`
@@ -30,10 +29,10 @@ const internalPath =
             ? `/ideas/${slug}/`
             : entry.data.kind === 'bookmark'
               ? `/links/${slug}/`
-              : entry.data.demoUrl ?? `/projects/${slug}/`;
-const entryPath = isExternalNow
-  ? (entry.data.url ?? localizePath('/library/', locale))
-  : localizePath(internalPath, locale);
+              : entry.data.kind === 'media'
+                ? `/library/${slug}/`
+                : entry.data.demoUrl ?? `/projects/${slug}/`;
+const entryPath = localizePath(internalPath, locale);
 const currentDate = entry.data.date.toISOString().slice(5, 10).replace('-', '.');
 const progress = entry.data.progress ?? (entry.data.status === '已上线' ? 100 : undefined);
 const statusLabel = entry.data.status === '已上线' ? (locale === 'en' ? 'Live' : '已上线') : entry.data.status;
@@ -74,7 +73,7 @@ const statItems = [
       {entry.data.image ? <img src={entry.data.image} alt={`${current.title} cover`} width="900" height="620" /> : <div class="now-image-fallback">{current.title}</div>}
       <span class="image-tag">{t('now.updated')} {currentDate}</span>
     </div>
-    <a class="now-content" href={entryPath} target={isExternalNow ? '_blank' : undefined} rel={isExternalNow ? 'noreferrer' : undefined}>
+    <a class="now-content" href={entryPath}>
       <div><span class="kicker">{t('now.kicker')}</span><h2>{current.title}</h2></div>
       <span class="arrow-circle"><ArrowUpRight /></span>
     </a>

@@ -228,6 +228,9 @@
 .link-detail-page .detail-article {
   max-width: 1040px;
 }
+.media-detail-page .detail-article {
+  max-width: 1040px;
+}
 .detail-body figure {
   margin: 24px 0 30px;
 }

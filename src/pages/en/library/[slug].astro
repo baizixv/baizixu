@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { localizePath, useTranslations } from '@/i18n/utils';
+import { localizeEntry } from '@/lib/i18n-content';
+import { formatMediaTitle } from '@/lib/media';
+
+export async function getStaticPaths() {
+  const items = await getCollection('entries', ({ data }) => data.kind === 'media');
+  return items.map((item) => ({ params: { slug: item.id.replace(/\.md$/, '') }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const locale = 'en' as const;
+const t = useTranslations(locale);
+const localized = await localizeEntry(item, locale);
+const source = localized.translation ?? item;
+const { Content } = await render(source);
+const type = item.data.mediaType ?? 'book';
+const typeLabels = {
+  book: t('media.type.book'),
+  screen: t('media.type.screen'),
+  music: t('media.type.music'),
+  game: t('media.type.game'),
+};
+const itemLabel = localized.label ?? item.data.label;
+const listPath = localizePath(`/library/?media=${type}`, locale);
+---
+<Layout title={`${formatMediaTitle(localized.title, type, locale)} · ${t('media.heading')} · Baizixu`} description={localized.description}>
+  <main class="detail-page section-wrap media-detail-page">
+    <a class="back-link" href={listPath} data-media-list-link><ArrowLeft /> {t('media.back')}</a>
+    <article class="detail-article">
+      <span class="project-type">{typeLabels[type]}{itemLabel ? ` · ${itemLabel}` : ''}</span>
+      <h1>{formatMediaTitle(localized.title, type, locale)}</h1>
+      <p class="detail-lede">{localized.description}</p>
+      {item.data.url && <div class="detail-actions"><a class="external-project-link" href={item.data.url} target="_blank" rel="noreferrer"><ExternalLink /><span>{t('media.visit')}</span><ArrowUpRight /></a></div>}
+      {source.body.trim() && <div class="detail-body"><Content /></div>}
+    </article>
+    <a class="next-link" href={listPath} data-media-list-link>{t('media.more')} <ArrowUpRight /></a>
+  </main>
+</Layout>
+<script src="../../../scripts/media-back.ts"></script>

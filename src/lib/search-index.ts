@@ -28,7 +28,8 @@ const entryPath = (id: string, kind: string, demoUrl: string | undefined, lang: 
   if (kind === 'idea') return localizePath(`/ideas/${slug}/`, lang);
   if (kind === 'project') return localizePath(`/projects/${slug}/`, lang);
   if (kind === 'bookmark') return localizePath(`/links/${slug}/`, lang);
-  // 工具 / 媒体：暂时指向现有页面。
+  if (kind === 'media') return localizePath(`/library/${slug}/`, lang);
+  // 工具：优先本站 demoUrl，缺省回落到工具列表。
   if (kind === 'tool') return demoUrl ?? '/tools/';
   return '/library/';
 };

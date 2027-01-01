@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, BookOpen, Film, Gamepad2, Music } from 'lucide-astro';
+import { ArrowUpRight, BookOpen, ExternalLink, Film, Gamepad2, Music } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
 import type { LocalizedEntry } from '@/lib/i18n-content';
@@ -51,18 +51,19 @@ const groups = mediaTypeOrder.map((type) => ({
                 const Icon = iconMap[group.type];
                 const rowLabel = label ?? entry.data.label;
                 const rowStatus = entry.data.status;
-                return <a class="media-row searchable-item" data-search={`${title} ${description} ${entry.data.creator ?? ''} ${entry.data.status ?? ''} ${entry.data.label ?? ''}`} href={entry.data.url ?? localizePath('/library/', locale)} target={entry.data.url ? '_blank' : undefined} rel={entry.data.url ? 'noreferrer' : undefined}>
+                const slug = entry.id.replace(/\.md$/, '');
+                return <div class="media-row searchable-item" data-search={`${title} ${description} ${entry.data.creator ?? ''} ${entry.data.status ?? ''} ${entry.data.label ?? ''}`}>
                   <span class="media-row-index">{String(index + 1).padStart(2, '0')}</span>
                   <span class={`media-row-icon ${entry.data.color ?? 'blue'}-icon`}><Icon /></span>
-                  <span class="media-row-name"><strong>{formatMediaTitle(title, group.type, locale)}</strong><small>{description}</small></span>
+                  <a class="media-row-name" href={localizePath(`/library/${slug}/`, locale)}><strong>{formatMediaTitle(title, group.type, locale)}</strong><small>{description}</small></a>
                   <span class="media-row-meta">
                     {rowLabel && <span class="media-row-label">{rowLabel}</span>}
                     {rowStatus && <span class={`media-row-status media-row-status-${statusClass[rowStatus] ?? 'next'}`}>{statusMap[rowStatus] ?? status ?? rowStatus}</span>}
                     {entry.data.rating !== undefined && <span class="media-row-rating">{'★'.repeat(Math.round(entry.data.rating))}</span>}
                     {entry.data.year && <span class="media-row-year">{entry.data.year}</span>}
                   </span>
-                  <ArrowUpRight />
-                </a>;
+                  {entry.data.url ? <a class="media-row-external" href={entry.data.url} target="_blank" rel="noreferrer" aria-label={`${title} · ${t('media.external')}`}><span class="external-label">{t('media.external')}</span><ExternalLink /></a> : <span class="media-row-external" aria-hidden="true"><ExternalLink /></span>}
+                </div>;
               })}
             </div> : <div class="media-category-empty">{t('media.categoryEmpty')}</div>}
           </section>

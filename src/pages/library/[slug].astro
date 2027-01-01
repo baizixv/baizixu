@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
+import Layout from '@/layouts/Layout.astro';
+import { useTranslations } from '@/i18n/utils';
+import { formatMediaTitle } from '@/lib/media';
+
+export async function getStaticPaths() {
+  const items = await getCollection('entries', ({ data }) => data.kind === 'media');
+  return items.map((item) => ({ params: { slug: item.id.replace(/\.md$/, '') }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const t = useTranslations('zh');
+const { Content } = await render(item);
+const type = item.data.mediaType ?? 'book';
+const typeLabels = {
+  book: t('media.type.book'),
+  screen: t('media.type.screen'),
+  music: t('media.type.music'),
+  game: t('media.type.game'),
+};
+const listPath = `/library/?media=${type}`;
+---
+<Layout title={`${formatMediaTitle(item.data.title, type)} · ${t('media.heading')} · 白子诩`} description={item.data.description}>
+  <main class="detail-page section-wrap media-detail-page">
+    <a class="back-link" href={listPath} data-media-list-link><ArrowLeft /> {t('media.back')}</a>
+    <article class="detail-article">
+      <span class="project-type">{typeLabels[type]}{item.data.label ? ` · ${item.data.label}` : ''}</span>
+      <h1>{formatMediaTitle(item.data.title, type)}</h1>
+      <p class="detail-lede">{item.data.description}</p>
+      {item.data.url && <div class="detail-actions"><a class="external-project-link" href={item.data.url} target="_blank" rel="noreferrer"><ExternalLink /><span>{t('media.visit')}</span><ArrowUpRight /></a></div>}
+      {item.body.trim() && <div class="detail-body"><Content /></div>}
+    </article>
+    <a class="next-link" href={listPath} data-media-list-link>{t('media.more')} <ArrowUpRight /></a>
+  </main>
+</Layout>
+<script src="../../scripts/media-back.ts"></script>

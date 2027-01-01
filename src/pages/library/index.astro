@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import { ArrowLeft, ExternalLink } from 'lucide-astro';
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import { formatMediaTitle, formatWordCount, getMediaTone, mediaTypeOrder, type MediaTone } from '@/lib/media';
@@ -40,10 +40,10 @@ const groups = mediaTypeOrder.map((type) => ({
             {buckets.map((bucket) => <section class={`library-status-group library-status-group-${bucket.tone}`}>
               <div class="library-status-heading"><span>{bucket.label}</span><small>{bucket.items.length}</small></div>
               {bucket.items.length > 0 ? <div class="library-catalog-list">
-                {bucket.items.map((item, index) => <a class={`library-catalog-item media-tone-${getMediaTone(item.data.color ?? tones[index % tones.length])}`} href={item.data.url ?? '#'} target={item.data.url ? '_blank' : undefined} rel={item.data.url ? 'noreferrer' : undefined}>
-                  <div><h3>{formatMediaTitle(item.data.title, group.type)}</h3><p>{item.data.creator ? `${item.data.creator} · ` : ''}{item.data.description}</p></div>
-                  <div class="library-item-meta">{item.data.label && <span class="library-label">{item.data.label}</span>}{formatWordCount(item.data.wordCount) && <span>{formatWordCount(item.data.wordCount)}</span>}{item.data.year && <span>{item.data.year}</span>}{item.data.rating !== undefined && <span>{'★'.repeat(Math.round(item.data.rating))}</span>}<ArrowUpRight /></div>
-                </a>)}
+                {bucket.items.map((item, index) => <div class={`library-catalog-item media-tone-${getMediaTone(item.data.color ?? tones[index % tones.length])}`}>
+                  <a class="library-catalog-name" href={`/library/${item.id.replace(/\.md$/, '')}/`}><h3>{formatMediaTitle(item.data.title, group.type)}</h3><p>{item.data.creator ? `${item.data.creator} · ` : ''}{item.data.description}</p></a>
+                  <div class="library-item-meta">{item.data.label && <span class="library-label">{item.data.label}</span>}{formatWordCount(item.data.wordCount) && <span>{formatWordCount(item.data.wordCount)}</span>}{item.data.year && <span>{item.data.year}</span>}{item.data.rating !== undefined && <span>{'★'.repeat(Math.round(item.data.rating))}</span>}{item.data.url && <a class="library-catalog-external" href={item.data.url} target="_blank" rel="noreferrer" aria-label={`${item.data.title} · 外部链接`}><ExternalLink /></a>}</div>
+                </div>)}
               </div> : <p class="library-status-empty">暂无条目</p>}
             </section>)}
           </div> : <p class="library-catalog-empty">这个分类还没有记录。</p>}

@@ -17,3 +17,12 @@ url: "https://www.bilibili.com/bangumi/play/ss48065"
 《人生七年》从七岁开始，每隔七年重新访问同一批英国孩子，持续记录他们的家庭、教育、工作、婚姻与人生选择。它把个人命运放进几十年的时间尺度里，也让阶层、机会和偶然如何共同塑造人生变得具体可见。
 
 这是一部适合慢慢看的系列纪录片：不急着寻找结论，而是观察人在时间中的变化，以及那些看似微小的选择如何逐渐汇成不同的人生道路。
+
+## 人物时间线
+
+<figure class="detail-figure">
+  <a href="/assets/seven-up-years.jpg" target="_blank" rel="noreferrer" aria-label="查看《人生七年》人物时间线大图">
+    <img src="/assets/seven-up-years.jpg" alt="《人生七年》的 14 位参与者从 7 岁到 63 岁的变化时间线" width="2000" height="938" loading="lazy" />
+  </a>
+  <figcaption>《人生七年》的 14 位参与者，从 7 岁到 63 岁。点击图片查看大图。</figcaption>
+</figure>
