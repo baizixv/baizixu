@@ -253,6 +253,16 @@
   line-height: 1.75;
   text-align: center;
 }
+.detail-gallery {
+  columns: 2;
+  column-gap: 14px;
+  margin: 24px 0 10px;
+}
+.detail-gallery figure {
+  margin: 0 0 14px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
 .detail-page > .next-link {
   display: flex;
   width: fit-content;

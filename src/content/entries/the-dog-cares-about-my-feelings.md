@@ -120,3 +120,65 @@ color: yellow
     <img src="/assets/gouzi/18.png" alt="第 18 页：再回到门前，燕子拿着咬过的面包，递给狗子一根火腿肠。配文：从那以后，小面包我都自己吃了。" width="1086" height="1448" loading="lazy" />
   </a>
 </figure>
+
+## 补充素材
+
+故事之外，是真实的小狗和它待过的地方，共 11 张。点击任意一张可查看大图。
+
+<div class="detail-gallery">
+<figure>
+  <a href="/assets/gouzi/photos/01.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 1 张照片大图">
+    <img src="/assets/gouzi/photos/01.jpg" alt="一只胸口和脚趾带白毛的黑狗站在水泥地上，低头看向一侧，蓬松的尾巴翘在身后，阳光在地上拉出长影。" width="1706" height="1280" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/02.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 2 张照片大图">
+    <img src="/assets/gouzi/photos/02.jpg" alt="黑狗站在水泥地上，抬头望向镜头，尾巴翘在身后。" width="1706" height="1280" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/03.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 3 张照片大图">
+    <img src="/assets/gouzi/photos/03.jpg" alt="黑狗近景，耳朵垂着，侧头看向镜头，胸口有一片白毛。" width="1350" height="1800" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/04.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 4 张照片大图">
+    <img src="/assets/gouzi/photos/04.jpg" alt="黑狗站在水泥地上，侧着身抬头看向镜头，眼睛是棕色的。" width="1350" height="1800" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/05.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 5 张照片大图">
+    <img src="/assets/gouzi/photos/05.jpg" alt="黑狗背对镜头走在水泥地上，蓬松的尾巴甩向一侧。" width="1350" height="1800" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/06.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 6 张照片大图">
+    <img src="/assets/gouzi/photos/06.jpg" alt="黑狗在水泥地上低头嗅着地面，背对镜头。" width="1350" height="1800" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/07.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 7 张照片大图">
+    <img src="/assets/gouzi/photos/07.jpg" alt="黑狗站在碎石土堆和旧轮胎旁，抬头看向镜头，画面下方露出人的鞋尖和蓝色铁架。" width="1800" height="1350" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/08.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 8 张照片大图">
+    <img src="/assets/gouzi/photos/08.jpg" alt="黑狗站在水泥地上，抬头看向镜头，地上拖着长影。" width="1800" height="1350" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/09.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 9 张照片大图">
+    <img src="/assets/gouzi/photos/09.jpg" alt="黑狗低头嗅着碎石地，旁边是旧轮胎和水泥井圈，画面下方露出人的鞋尖和蓝色铁架。" width="1800" height="1350" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/10.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 10 张照片大图">
+    <img src="/assets/gouzi/photos/10.jpg" alt="蓝色铁架旁的土堆，土里混着碎石、枯草和几片红砖。" width="1800" height="1350" loading="lazy" />
+  </a>
+</figure>
+<figure>
+  <a href="/assets/gouzi/photos/11.jpg" target="_blank" rel="noreferrer" aria-label="查看补充素材第 11 张照片大图">
+    <img src="/assets/gouzi/photos/11.jpg" alt="黑狗站在水泥地上，侧头看向一旁，胸口和脚趾的白毛清晰可见，背后是洒着树影的院子。" width="1800" height="1350" loading="lazy" />
+  </a>
+</figure>
+</div>
