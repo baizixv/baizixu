@@ -82,7 +82,7 @@ const openInstallHelp = () => {
     step.hidden = step.dataset.installHelp !== platform;
   });
   showOverlay(help);
-  help.querySelector<HTMLButtonElement>("#install-help-close")?.focus();
+  help.querySelector<HTMLButtonElement>("#install-help-confirm")?.focus();
 };
 
 /** Android 上尝试通过 intent:// 唤起系统默认浏览器；微信等应用可能拦截，弹层引导会继续保留。 */
@@ -135,6 +135,7 @@ const setupPwa = () => {
   const installButton = document.querySelector<HTMLButtonElement>("#install-button");
   const installHelp = document.querySelector<HTMLDivElement>("#install-help");
   const installHelpClose = document.querySelector<HTMLButtonElement>("#install-help-close");
+  const installHelpConfirm = document.querySelector<HTMLButtonElement>("#install-help-confirm");
   const openBrowser = document.querySelector<HTMLDivElement>("#open-browser");
   const openBrowserClose = document.querySelector<HTMLButtonElement>("#open-browser-close");
   const openBrowserJump = document.querySelector<HTMLButtonElement>("#open-browser-jump");
@@ -167,6 +168,7 @@ const setupPwa = () => {
     if (choice.outcome === "accepted") showToast(getInstallMessage());
   };
   const onInstallHelpClose = () => closeOverlay("#install-help");
+  const onInstallHelpConfirm = () => closeOverlay("#install-help");
   const onOpenBrowserClose = () => closeOverlay("#open-browser");
   const onOpenBrowserJump = () => tryOpenDefaultBrowser();
   const onOpenBrowserCopy = async () => {
@@ -188,6 +190,7 @@ const setupPwa = () => {
   installButton?.addEventListener("click", onInstallClick);
   installHelp?.addEventListener("click", onInstallHelpClick);
   installHelpClose?.addEventListener("click", onInstallHelpClose);
+  installHelpConfirm?.addEventListener("click", onInstallHelpConfirm);
   openBrowser?.addEventListener("click", onOpenBrowserClick);
   openBrowserClose?.addEventListener("click", onOpenBrowserClose);
   openBrowserJump?.addEventListener("click", onOpenBrowserJump);
@@ -197,6 +200,7 @@ const setupPwa = () => {
     installButton?.removeEventListener("click", onInstallClick);
     installHelp?.removeEventListener("click", onInstallHelpClick);
     installHelpClose?.removeEventListener("click", onInstallHelpClose);
+    installHelpConfirm?.removeEventListener("click", onInstallHelpConfirm);
     openBrowser?.removeEventListener("click", onOpenBrowserClick);
     openBrowserClose?.removeEventListener("click", onOpenBrowserClose);
     openBrowserJump?.removeEventListener("click", onOpenBrowserJump);

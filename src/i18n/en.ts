@@ -30,6 +30,7 @@ export const en: Record<keyof typeof zh, string> = {
   'install.android': 'Open the browser menu and choose “Install app” or “Add to Home screen”.',
   'install.desktop': 'Use the install icon in the address bar or browser menu to install this site as an app.',
   'install.close': 'Close',
+  'install.confirm': 'Got it',
   'install.success': 'Installed and added to your home screen',
   'openBrowser.eyebrow': 'IN-APP BROWSER',
   'openBrowser.title': 'Open in your default browser',

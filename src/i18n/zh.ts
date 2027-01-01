@@ -28,6 +28,7 @@ export const zh = {
   'install.android': '在浏览器菜单中选择「安装应用」或「添加到主屏幕」。',
   'install.desktop': '在浏览器地址栏右侧或菜单中选择安装图标，即可把本站安装为应用。',
   'install.close': '关闭',
+  'install.confirm': '知道了',
   'install.success': '安装成功，已添加到主屏幕',
   'openBrowser.eyebrow': 'IN-APP BROWSER',
   'openBrowser.title': '在默认浏览器中打开',

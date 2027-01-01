@@ -213,6 +213,13 @@ body.modal-open {
 .install-help-step[hidden] {
   display: none;
 }
+.install-help-actions {
+  display: flex;
+  margin-top: 20px;
+}
+.install-help-actions .button {
+  width: 100%;
+}
 .open-browser-actions {
   display: flex;
   flex-direction: column;
