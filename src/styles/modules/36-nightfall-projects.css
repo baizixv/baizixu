@@ -7,6 +7,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
+.stage-panel .projects-section .project-card {
+  padding: 0;
+}
+.stage-panel .projects-section .project-info {
+  padding: 18px 18px 16px;
+}
 .stage-panel .project-card,
 .stage-panel .game-card,
 .stage-panel .media-card,

@@ -23,7 +23,6 @@ const { Content } = await render(localized.translation ?? project);
       <span class="project-type">{localized.label ?? project.data.label}</span>
       <h1>{localized.title}</h1>
       <p class="detail-lede">{localized.description}</p>
-      {project.data.image && <img class="detail-cover" src={project.data.image} alt={`${localized.title} cover`} width="900" height="600" />}
       <div class="detail-actions">
         {project.data.demoUrl && <a class="internal-demo-link" href={project.data.demoUrl}><Gamepad2 /><span>{t('projects.demo')}</span><ArrowUpRight /></a>}
         {project.data.storeUrl?.startsWith('http') && <a class="external-project-link" href={project.data.storeUrl} target="_blank" rel="noreferrer"><Chrome /><span>{t('projects.install')}</span><ArrowUpRight /></a>}

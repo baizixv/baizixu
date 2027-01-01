@@ -18,7 +18,6 @@ const { Content } = await render(project);
       <span class="project-type">{project.data.label}</span>
       <h1>{project.data.title}</h1>
       <p class="detail-lede">{project.data.description}</p>
-      {project.data.image && <img class="detail-cover" src={project.data.image} alt={`${project.data.title} 项目封面`} width="900" height="600" />}
       <div class="detail-actions">
         {project.data.demoUrl && <a class="internal-demo-link" href={project.data.demoUrl}><Gamepad2 /><span>在本站体验</span><ArrowUpRight /></a>}
         {project.data.storeUrl?.startsWith('http') && <a class="external-project-link" href={project.data.storeUrl} target="_blank" rel="noreferrer"><Chrome /><span>在 Chrome 应用商店安装</span><ArrowUpRight /></a>}

@@ -93,6 +93,9 @@
   border-bottom: 1px solid var(--line);
   transition: background 0.2s;
 }
+.archive-project-row.project-archive-row {
+  grid-template-columns: minmax(0, 1fr) 16px;
+}
 .archive-project-visual {
   height: 86px;
   display: grid;
