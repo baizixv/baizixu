@@ -30,6 +30,7 @@ export const routeToPanel: Record<string, PanelId> = {
   '/journal': 'journal',
   '/ideas': 'ideas',
   '/about': 'about',
+  '/support': 'about',
 };
 
 const normalizeBasePath = (pathname: string) => pathname.replace(/^\/en(?=\/|$)/, '') || '/';

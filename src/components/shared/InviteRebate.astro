@@ -1,24 +1,53 @@
 ---
-import { Copy, Gift, Heart } from 'lucide-astro';
+import { ArrowUpRight, Copy, Gift, Heart } from 'lucide-astro';
 import type { Lang } from '@/i18n/ui';
-import { useTranslations } from '@/i18n/utils';
+import { localizePath, useTranslations } from '@/i18n/utils';
 
 interface Props {
   locale?: Lang;
   code: string;
   url: string;
+  /** 覆盖卡片标题，支持页用站点名代替默认的「邀请返利」。 */
+  heading?: string;
+  /** 覆盖卡片副标题，支持页用站点简介代替默认的返利说明。 */
+  note?: string;
+  headingLevel?: 2 | 3;
+  /** 传入后标题会链接到外部站点。 */
+  headingHref?: string;
+  /** 支持页自身不再显示「更多支持方式」。 */
+  showSupportLink?: boolean;
 }
 
-const { locale = 'zh', code, url } = Astro.props;
+const {
+  locale = 'zh',
+  code,
+  url,
+  heading,
+  note,
+  headingLevel = 2,
+  headingHref,
+  showSupportLink = true,
+} = Astro.props;
 const t = useTranslations(locale);
+const title = heading ?? t('invite.title');
+const description = note ?? t('invite.note');
+const titleId = `invite-rebate-${code.replace(/[^a-zA-Z0-9_-]/g, '') || 'title'}`;
 ---
 
-<section class="invite-rebate" aria-labelledby="invite-rebate-title" data-invite-rebate>
+<section class="invite-rebate" aria-labelledby={titleId} data-invite-rebate>
   <div class="invite-rebate-head">
     <span class="invite-rebate-mark" aria-hidden="true"><Gift /></span>
     <div class="invite-rebate-heading">
-      <h2 id="invite-rebate-title">{t('invite.title')}</h2>
-      <p class="invite-rebate-note">{t('invite.note')}</p>
+      {headingLevel === 3 ? (
+        <h3 id={titleId} class="invite-rebate-title">
+          {headingHref ? <a href={headingHref} target="_blank" rel="noreferrer">{title}<ArrowUpRight aria-hidden="true" /></a> : title}
+        </h3>
+      ) : (
+        <h2 id={titleId} class="invite-rebate-title">
+          {headingHref ? <a href={headingHref} target="_blank" rel="noreferrer">{title}<ArrowUpRight aria-hidden="true" /></a> : title}
+        </h2>
+      )}
+      <p class="invite-rebate-note">{description}</p>
     </div>
   </div>
 
@@ -65,5 +94,14 @@ const t = useTranslations(locale);
     </div>
   </div>
 
+  {showSupportLink && (
+    <div class="invite-rebate-footer">
+      <a class="invite-rebate-more" href={localizePath('/support/', locale)}>
+        {t('invite.moreSupport')} <ArrowUpRight aria-hidden="true" />
+      </a>
+    </div>
+  )}
+
   <p class="invite-copy-status" data-invite-copy-status role="status" aria-live="polite"></p>
 </section>
+<script src="../../scripts/invite-copy.ts"></script>

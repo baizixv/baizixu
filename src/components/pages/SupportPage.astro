@@ -1,0 +1,106 @@
+---
+import { ArrowLeft, ArrowUpRight, Heart, Mail } from 'lucide-astro';
+import InviteRebate from '@/components/shared/InviteRebate.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getAbout } from '@/data/about';
+import { directSupportChannels } from '@/data/support';
+import type { SupportInviteChannel } from '@/lib/support';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale: Lang;
+  inviteChannels: SupportInviteChannel[];
+}
+
+const { locale, inviteChannels } = Astro.props;
+const t = useTranslations(locale);
+const about = getAbout(locale);
+const directChannels = directSupportChannels.map((channel) => ({
+  id: channel.id,
+  name: channel.name[locale],
+  description: channel.description[locale],
+  url: channel.url,
+  image: channel.image,
+  imageAlt: channel.imageAlt?.[locale] ?? t('support.qrAlt', { name: channel.name[locale] }),
+  action: channel.action?.[locale] ?? t('support.directAction'),
+}));
+---
+
+<Layout title={t('support.metaTitle')} description={t('support.metaDescription')}>
+  <main class="support-page section-wrap">
+    <a class="back-link" href={localizePath('/about/', locale)}><ArrowLeft /> {t('support.back')}</a>
+
+    <header class="support-head">
+      <div>
+        <p class="eyebrow">{t('support.eyebrow')}</p>
+        <h1>{t('support.titleLead')}<br /><em>{t('support.titleAccent')}</em></h1>
+      </div>
+      <div class="support-lede">
+        <p>{t('support.lede')}</p>
+        <p class="support-voluntary">{t('support.voluntary')}</p>
+      </div>
+    </header>
+
+    <section class="support-section" aria-labelledby="support-direct-title">
+      <div class="about-section-heading">
+        <div><p class="eyebrow">{t('support.directEyebrow')}</p><h2 id="support-direct-title">{t('support.directTitle')}</h2></div>
+        <p>{t('support.directNote')}</p>
+      </div>
+      {directChannels.length > 0 ? (
+        <div class="support-direct-grid">
+          {directChannels.map((channel) => (
+            <article class="support-direct-card">
+              <span class="support-direct-mark" aria-hidden="true"><Heart /></span>
+              <h3>{channel.name}</h3>
+              <p>{channel.description}</p>
+              {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
+              {channel.url && (
+                <a class="support-direct-link" href={channel.url} target="_blank" rel="noreferrer">
+                  {channel.action} <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="support-empty">{t('support.directEmpty')}</p>
+      )}
+    </section>
+
+    <section class="support-section" aria-labelledby="support-indirect-title">
+      <div class="about-section-heading">
+        <div><p class="eyebrow">{t('support.indirectEyebrow')}</p><h2 id="support-indirect-title">{t('support.indirectTitle')}</h2></div>
+        <p>{t('support.indirectNote')}</p>
+      </div>
+      {inviteChannels.length > 0 ? (
+        <div class="support-invite-list">
+          {inviteChannels.map((channel) => (
+            <InviteRebate
+              locale={locale}
+              code={channel.code}
+              url={channel.url}
+              heading={channel.title}
+              note={channel.description}
+              headingLevel={3}
+              headingHref={channel.url}
+              showSupportLink={false}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="support-empty">{t('support.indirectEmpty')}</p>
+      )}
+    </section>
+
+    <section class="support-contact">
+      <div>
+        <p class="eyebrow">{t('support.contactEyebrow')}</p>
+        <p>{t('support.contactNote')}</p>
+      </div>
+      <a class="mail-button" href={`mailto:${about.email}`}><Mail /><span>{about.email}</span><ArrowUpRight /></a>
+    </section>
+
+    <a class="back-link about-back" href={localizePath('/', locale)}><ArrowUpRight /> {t('support.home')}</a>
+  </main>
+</Layout>

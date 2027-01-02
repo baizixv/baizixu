@@ -1,0 +1,8 @@
+---
+import SupportPage from '@/components/pages/SupportPage.astro';
+import { getSupportInviteChannels } from '@/lib/support';
+
+const inviteChannels = await getSupportInviteChannels('zh');
+---
+
+<SupportPage locale="zh" inviteChannels={inviteChannels} />

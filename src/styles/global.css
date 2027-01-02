@@ -90,3 +90,7 @@
 
 /* 外链详情：邀请返利与快速复制 */
 @import './modules/62-invite-rebate.css';
+
+/* 支持本站页面与关于页入口 */
+@import './modules/63-support.css';
+@import './modules/64-support-cta.css';

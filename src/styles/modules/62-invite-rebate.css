@@ -35,13 +35,35 @@
 .invite-rebate-heading {
   min-width: 0;
 }
-.invite-rebate-heading h2 {
+.invite-rebate-title {
   margin: 0;
   color: var(--ink-strong);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.01em;
+}
+.invite-rebate-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  transition: color 0.2s;
+}
+.invite-rebate-title a svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    transform 0.2s var(--ease);
+}
+.invite-rebate-title a:hover,
+.invite-rebate-title a:hover svg {
+  color: var(--accent-bright);
+}
+.invite-rebate-title a:hover svg {
+  transform: translate(2px, -2px);
 }
 .invite-rebate-note {
   margin: 3px 0 0;
@@ -168,6 +190,34 @@
   color: #ffb9ad;
 }
 
+.invite-rebate-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.invite-rebate-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+.invite-rebate-more svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s var(--ease);
+}
+.invite-rebate-more:hover {
+  color: var(--accent-bright);
+}
+.invite-rebate-more:hover svg {
+  transform: translate(2px, -2px);
+}
+
 .invite-copy-status {
   position: absolute;
   width: 1px;
@@ -196,7 +246,7 @@
     height: 36px;
     border-radius: 11px;
   }
-  .invite-rebate-heading h2 {
+  .invite-rebate-title {
     font-size: 17px;
   }
   .invite-rebate-note {

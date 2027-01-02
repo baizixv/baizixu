@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Check, Clock3, Compass, Github, Mail, Sparkles, Tag } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
+import SupportCta from '@/components/shared/SupportCta.astro';
 import { about, releases } from '@/data/about';
 
 const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
@@ -35,6 +36,8 @@ const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
         {releases.map((release, index) => <article class="release-item"><div class="release-version"><strong>{release.version}</strong><small>{formatReleaseDate(release.date)}</small></div>{index === 0 && <span class="current-release"><Check /> 当前</span>}</article>)}
       </div>
     </section>
+
+    <SupportCta locale="zh" />
 
     <a class="back-link about-back" href="/"><ArrowUpRight /> 返回首页</a>
   </main>
