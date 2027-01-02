@@ -1,4 +1,4 @@
-/* 63 Support: a compact /support/ page with two clear options. */
+/* 63 Support: compact square tiles shared by direct and indirect methods. */
 
 .support-page {
   position: relative;
@@ -34,96 +34,14 @@
 
 .support-methods {
   display: grid;
+  grid-template-columns: repeat(auto-fill, 260px);
+  justify-content: start;
   gap: 16px;
   margin-top: 28px;
 }
 
-/* Invite link row ------------------------------------------------------- */
-.support-invite-link {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  backdrop-filter: blur(22px) saturate(1.1);
-  -webkit-backdrop-filter: blur(22px) saturate(1.1);
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    transform 0.2s var(--ease);
-}
-.support-invite-mark {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
-}
-.support-invite-mark svg {
-  width: 18px;
-  height: 18px;
-}
-.support-invite-copy {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-}
-.support-invite-copy h2 {
-  margin: 0;
-  color: var(--ink-strong);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-.support-invite-copy small {
-  color: var(--ink-soft);
-  font-size: 11.5px;
-  line-height: 1.7;
-}
-.support-invite-action {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  font-size: 11.5px;
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-.support-invite-action svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.2s var(--ease);
-}
-.support-invite-link:hover {
-  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
-  background: var(--card-hover);
-  transform: translateY(-2px);
-}
-.support-invite-link:hover .support-invite-action {
-  color: var(--accent-bright);
-}
-.support-invite-link:hover .support-invite-action svg {
-  transform: translate(2px, -2px);
-}
-
-/* Direct support: square tiles that stay compact as more channels are added. */
-.support-direct-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, 260px);
-  justify-content: center;
-  gap: 16px;
-}
-.support-direct-card {
+/* Shared square tile ----------------------------------------------------- */
+.support-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -139,37 +57,40 @@
   box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.045);
   backdrop-filter: blur(22px) saturate(1.1);
   -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  color: inherit;
   text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s var(--ease);
 }
-.support-direct-mark {
+.support-card-invite:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--card-hover);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+.support-card-mark {
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  margin: 8px 0;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  width: 58px;
+  height: 58px;
+  margin: 2px 0 6px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, var(--accent-bright), var(--accent));
+  color: var(--on-accent);
+  box-shadow:
+    0 10px 24px color-mix(in srgb, var(--accent) 26%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
-.support-direct-mark svg {
-  width: 17px;
-  height: 17px;
+.support-card-mark svg {
+  width: 24px;
+  height: 24px;
 }
-.support-direct-card h2 {
-  margin: 0;
-  color: var(--ink-strong);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-.support-direct-card p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 10.5px;
-  line-height: 1.6;
-}
-.support-direct-card img {
+.support-card img {
   display: block;
   width: 180px;
   height: 180px;
@@ -179,31 +100,64 @@
   background: #fff;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
 }
-.support-direct-link {
+.support-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.support-card-head h2 {
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.support-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  margin-top: 6px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  background: rgba(20, 36, 40, 0.72);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.support-card p {
+  margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    background 0.2s;
+  font-size: 10.5px;
+  line-height: 1.6;
 }
-.support-direct-link svg {
-  width: 14px;
-  height: 14px;
+.support-card-action,
+.support-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: color 0.2s;
 }
-.support-direct-link:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  background: var(--card-hover);
+.support-card-action svg,
+.support-card-link svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s var(--ease);
+}
+.support-card-invite:hover .support-card-action,
+.support-card-link:hover {
   color: var(--accent-bright);
+}
+.support-card-invite:hover .support-card-action svg,
+.support-card-link:hover svg {
+  transform: translate(2px, -2px);
 }
 
 @media (max-width: 900px) {
@@ -230,20 +184,7 @@
   .support-head .support-lede {
     font-size: 12.5px;
   }
-  .support-invite-link {
-    gap: 11px;
-    padding: 14px;
-  }
-  .support-invite-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-  }
-  .support-invite-copy h2 {
-    font-size: 15px;
-  }
-  .support-invite-action {
-    gap: 3px;
-    font-size: 10.5px;
+  .support-methods {
+    justify-content: center;
   }
 }

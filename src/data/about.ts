@@ -19,6 +19,7 @@ export interface Release {
  * `npm run check:version` 会校验最新一条与 package.json 一致、版本倒序、日期合法。
  */
 export const releases: Release[] = [
+  { version: 'v1.7.4', date: '2027-01-02' },
   { version: 'v1.7.3', date: '2027-01-02' },
   { version: 'v1.7.2', date: '2027-01-02' },
   { version: 'v1.7.1', date: '2027-01-02' },

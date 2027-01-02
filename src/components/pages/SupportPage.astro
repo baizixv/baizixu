@@ -36,34 +36,34 @@ const directChannels = directSupportChannels.map((channel) => ({
 
     <section class="support-methods" aria-label={t('support.methodsLabel')}>
       {inviteChannels.map((channel) => (
-        <a class="support-invite-link" href={localizePath(`/links/${channel.slug}/`, locale)}>
-          <span class="support-invite-mark" aria-hidden="true"><Gift /></span>
-          <span class="support-invite-copy">
+        <a class="support-card support-card-invite" href={localizePath(`/links/${channel.slug}/`, locale)}>
+          <span class="support-card-mark" aria-hidden="true"><Gift /></span>
+          <div class="support-card-head">
             <h2>{channel.title}</h2>
-            <small>{t('support.inviteCardNote')}</small>
-          </span>
-          <span class="support-invite-action">
+            <span class="support-badge">{t('support.inviteBadge')}</span>
+          </div>
+          <p>{t('support.inviteCardNote')}</p>
+          <span class="support-card-action">
             {t('support.inviteAction')} <ArrowUpRight aria-hidden="true" />
           </span>
         </a>
       ))}
-      {directChannels.length > 0 && (
-        <div class="support-direct-grid">
-          {directChannels.map((channel) => (
-            <article class="support-direct-card">
-              {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
-              {!channel.image && <span class="support-direct-mark" aria-hidden="true"><Heart /></span>}
-              <h2>{channel.name}</h2>
-              <p>{channel.description}</p>
-              {channel.url && (
-                <a class="support-direct-link" href={channel.url} target="_blank" rel="noreferrer">
-                  {channel.action} <ArrowUpRight aria-hidden="true" />
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      )}
+      {directChannels.map((channel) => (
+        <article class="support-card support-card-direct">
+          {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
+          {!channel.image && <span class="support-card-mark" aria-hidden="true"><Heart /></span>}
+          <div class="support-card-head">
+            <h2>{channel.name}</h2>
+            <span class="support-badge">{t('support.directBadge')}</span>
+          </div>
+          <p>{channel.description}</p>
+          {channel.url && (
+            <a class="support-card-link" href={channel.url} target="_blank" rel="noreferrer">
+              {channel.action} <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
+        </article>
+      ))}
     </section>
   </main>
 </Layout>
