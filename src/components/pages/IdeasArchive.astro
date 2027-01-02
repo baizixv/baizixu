@@ -14,7 +14,7 @@ interface Props {
 
 const { locale, items } = Astro.props;
 const t = useTranslations(locale);
-const groups = buildIdeaGroups(items, { all: t('ideas.all'), fallback: t('ideas.ungrouped') });
+const groups = buildIdeaGroups(items, { fallback: t('ideas.ungrouped') });
 const showTabs = groups.length > 1;
 ---
 

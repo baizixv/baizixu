@@ -157,7 +157,6 @@ export const en: Record<keyof typeof zh, string> = {
   'ideas.eyebrow': '08 / IDEAS',
   'ideas.heading': 'Ideas',
   'ideas.viewAll': 'Open idea shelf',
-  'ideas.all': 'All',
   'ideas.ungrouped': 'Other ideas',
   'ideas.categoryLabel': 'Idea categories',
   'ideas.intro': 'Keep the fleeting thoughts first, without rushing to prove them. They become references for future products, essays or experiments.',

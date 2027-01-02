@@ -155,7 +155,6 @@ export const zh = {
   'ideas.eyebrow': '08 / IDEAS',
   'ideas.heading': '想法',
   'ideas.viewAll': '打开想法库',
-  'ideas.all': '全部',
   'ideas.ungrouped': '其他想法',
   'ideas.categoryLabel': '想法分类',
   'ideas.intro': '先把一闪而过的念头留下来，不急着证明它是否可行。它们会成为将来做产品、写文章或开始新实验时的参考。',

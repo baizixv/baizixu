@@ -12,7 +12,7 @@ interface Props {
 }
 const { locale, ideas } = Astro.props;
 const t = useTranslations(locale);
-const groups = buildIdeaGroups(ideas, { all: t('ideas.all'), fallback: t('ideas.ungrouped') });
+const groups = buildIdeaGroups(ideas, { fallback: t('ideas.ungrouped') });
 const showTabs = groups.length > 1;
 ---
 <section class="content-section ideas-section" id="ideas">
