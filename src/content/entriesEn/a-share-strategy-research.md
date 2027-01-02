@@ -1,47 +1,49 @@
 ---
 title: "A-share strategy research"
-description: I research A-share strategies on my own. The longer I look, the clearer it becomes that the hard part is not finding a profitable equity curve, but telling real skill from a mirage made of data gaps, parameter choices and luck.
+description: A long-running A-share strategy research project that uses backtests, paper tracking and small live accounts to find out which trading ideas actually work.
 label: Quant research
 status: Building
-versionLabel: Research note
+versionLabel: Project summary
 ---
 
-**Version**: V1.0 (research note)
+**Version**: V1.0 (project summary)
 **Date**: 2 January 2027
 **Status**: Building
 
-> This records the research process only. It is not investment advice, and it does not publish live positions or trading instructions.
+> A record of the research process only. This is not investment advice.
 
-## In the beginning
+## What this is
 
-At first I just wanted to find a profitable A-share strategy. I tried a little of everything: small caps, pullbacks, weekly trend following, limit-up chasing.
+A long-running A-share strategy research project. I write trading ideas down as rules, test them on historical data, then track them on paper in real time. Only strategies that pass validation are considered for real money.
 
-Some backtests looked great. But the longer I looked at them, the less I trusted them: how much of that pretty curve came from the strategy itself?
+The project started in July 2026 and is still running. After each market close, scripts update prices, test candidates, and reconcile positions and trades. I also go back regularly to check which of my judgements have been falsified.
 
-## Two examples that made me cautious
+## Four concrete findings
 
-One small-cap strategy ran both on paper and with a small amount of real money. It did not meet expectations, so I stopped it.
+### A backtest can look good for the wrong reasons
 
-Another weekly trend strategy had a beautiful long-run backtest. When I did an independent check, I found that the stock universe was today’s list, delisted companies were missing, and early data was incomplete. That result could be a clue, but not evidence.
+A weekly trend strategy had a beautiful long-run equity curve. An independent check showed that the stock universe was today’s list, delisted companies were missing, and early data was incomplete. That result is a clue, not evidence.
 
-Both cases taught me the same thing. The real danger of a backtest is not losing money. It is not being able to tell whether the profit came from the strategy, from data holes, from parameter selection, or from luck.
+### A high win rate can still be dangerous
 
-## So I changed the way I work
+In one live sample of a small-cap strategy, about 70% of trading days were up days. But the average down day lost almost twice as much as the average up day gained. Many small wins, a few large losses. Looking only at the win rate would make it seem much safer than it is.
 
-I write an idea down as explicit rules, then test it with only the data that was available at the time. A good backtest only makes it a candidate. Next it has to run on paper in real time, and without enough samples I do not draw a conclusion.
+### Sometimes “slow” is not the strategy’s fault
 
-Each idea is studied and recorded on its own. When a rule changes, I write down the date and the reason. Research code never places orders; real accounts and fills are kept separately.
+I once thought a strategy made money too slowly. With the account size at the time, even a 25% annual return was only about 2,000 yuan a year, or a little over 100 yuan a month. The absolute amount of profit is limited by capital first.
 
-It is slow. But at least I know whether I am studying a strategy or just studying a nice-looking curve.
+### Some intuitive “improvements” have negative expectancy
 
-## Where things stand
+I wanted to dodge down days by selling in the morning and buying back at the close. The data showed that this only works if you already know the day will fall. Signals available at the open predicted a down day with 40–45% accuracy; the break-even level was 62.6%. The idea stayed on paper.
 
-Most ideas are still in backtesting, data collection, or paper tracking. Only one pullback strategy has passed the admission standard for comparison across strategies. Another strategy can have a higher backtest return and still not go live because of that.
+## Where the research stands
 
-## What I have not worked out
+Current and past directions include small caps, pullbacks, weekly trend following, and limit-up chasing. Each direction is recorded and evaluated on its own; results are never mixed together.
 
-How long does a strategy have to run before I can say it works, rather than just meeting a favourable market? How realistic do the data and trading costs need to be? Rules should not be changed casually, but what should I do when I find a real mistake?
+Most are still in backtesting, data collection, or paper tracking. Only one pullback strategy has passed the threshold for comparison across strategies. Another strategy can have a higher return in one period and still not go live because of that. Research code never talks to a broker; real accounts and fills are recorded separately.
 
-I do not have standard answers yet. For now, the best I can do is write down the evidence behind each judgement so that my future self can check it.
+## What comes next
 
-**The project is not trying to answer “which strategy makes the most money.” It is trying to answer whether a trading idea can survive over the long run without fooling itself.**
+I want to do a few concrete things: fill in delisted companies and the actual historical constituents, collect longer paper records for the priority strategies, count trading costs and slippage more honestly, and then look back at which judgements were wrong from the start.
+
+In the end, the project should leave behind more than a set of parameters: a record that can be checked later — what was tried, what was abandoned, and what is still being tested.
