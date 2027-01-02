@@ -20,10 +20,13 @@ const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
     <p>{about.intro}</p>
     <a class="view-all" href={localizePath('/about/', locale)}>{t('about.more')} <ArrowUpRight /></a>
   </div>
-  <div class="about-preview-card">
-    <div class="about-avatar">B</div>
-    <div class="about-preview-info"><span class="project-type">{about.role}</span><strong>{about.location}</strong><small>{about.availability}</small></div>
-    <a class="about-contact" href={`mailto:${about.email}`} aria-label={t('about.sendMail')}><Mail /></a>
+  <div class="about-preview-side">
+    <div class="about-preview-card">
+      <div class="about-avatar">B</div>
+      <div class="about-preview-info"><span class="project-type">{about.role}</span><strong>{about.location}</strong><small>{about.availability}</small></div>
+      <a class="about-contact" href={`mailto:${about.email}`} aria-label={t('about.sendMail')}><Mail /></a>
+    </div>
+    <SupportCta locale={locale} compact />
   </div>
   <div class="about-preview-releases">
     <div class="about-preview-releases-head">
@@ -34,5 +37,4 @@ const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
       {releases.map((release, index) => <article class="release-item"><div class="release-version"><strong>{release.version}</strong><small>{formatReleaseDate(release.date)}</small></div>{index === 0 && <span class="current-release"><Check /> {t('about.current')}</span>}</article>)}
     </div>
   </div>
-  <SupportCta locale={locale} />
 </section>

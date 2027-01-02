@@ -131,6 +131,7 @@ export const en: Record<keyof typeof zh, string> = {
   'support.home': 'Back home',
   'support.ctaTitle': 'Support this site',
   'support.ctaNote': 'If this place is useful to you, consider supporting it directly or indirectly.',
+  'support.ctaShort': 'Support it directly or indirectly.',
   'support.ctaAction': 'See ways to support',
   'writing.eyebrow': '06 / WORDS',
   'writing.heading': 'Essays',

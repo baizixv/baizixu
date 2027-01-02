@@ -77,10 +77,92 @@
   transform: translateY(-2px);
 }
 
-/* Homepage about panel: span both columns below the release list. */
-.stage-panel .about-preview > .about-support {
-  grid-column: 1 / -1;
+/* Homepage about panel: remote-work card and compact support tile side by side. */
+.stage-panel .about-preview-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  min-width: 0;
+}
+.stage-panel .about-preview-side .about-preview-card,
+.stage-panel .about-preview-side .about-support-compact {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.about-support-compact {
   margin-top: 0;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(6, 15, 17, 0.58);
+  box-shadow: none;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease);
+}
+.about-support-compact .about-support-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+.about-support-compact .about-support-mark svg {
+  width: 17px;
+  height: 17px;
+}
+.about-support-compact .about-support-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.about-support-compact .about-support-copy strong {
+  color: var(--ink-strong);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.about-support-compact .about-support-copy small {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+.about-support-arrow {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    transform 0.2s var(--ease);
+}
+.about-support-compact:hover {
+  border-color: var(--line-strong);
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+.about-support-compact:hover .about-support-arrow {
+  color: var(--accent-bright);
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 1201px) {
+  .stage-panel .about-preview {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 36px;
+  }
+  .stage-panel .about-preview-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .stage-panel .about-preview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -92,9 +174,6 @@
   }
   .about-support-link {
     margin-left: 0;
-  }
-  .stage-panel .about-preview > .about-support {
-    margin-top: 0;
   }
 }
 @media (max-width: 560px) {

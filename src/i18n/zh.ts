@@ -129,6 +129,7 @@ export const zh = {
   'support.home': '返回首页',
   'support.ctaTitle': '支持本站',
   'support.ctaNote': '如果这里对你有用，欢迎通过直接或间接的方式支持它继续生长。',
+  'support.ctaShort': '直接或间接支持它继续生长。',
   'support.ctaAction': '查看支持方式',
   'writing.eyebrow': '06 / WORDS',
   'writing.heading': '文章',
