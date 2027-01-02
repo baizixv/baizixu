@@ -1,44 +1,70 @@
 /* 64 Support CTA: the support card embedded in the /about/ pages. */
 
 .about-support {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 20px;
   margin-top: 64px;
   padding: 24px 26px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: 18px;
   background:
-    radial-gradient(120% 150% at 100% 0%, var(--accent-soft), transparent 58%),
+    radial-gradient(110% 180% at 100% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 58%),
+    linear-gradient(110deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
     var(--panel);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.about-support::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  right: -8%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 68%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.about-support > * {
+  position: relative;
+  z-index: 1;
 }
 .about-support-mark {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  border-radius: 13px;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(150deg, var(--accent-bright), var(--accent));
+  color: var(--on-accent);
+  box-shadow:
+    0 10px 26px color-mix(in srgb, var(--accent) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .about-support-mark svg {
-  width: 19px;
-  height: 19px;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
 }
 .about-support-copy {
   min-width: 0;
 }
 .about-support-copy .eyebrow {
   margin-bottom: 7px;
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 .about-support-copy h2 {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
   color: var(--ink-strong);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 500;
   line-height: 1.45;
 }
@@ -52,19 +78,22 @@
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 38px;
+  gap: 8px;
+  min-height: 42px;
   margin-left: auto;
-  padding: 0 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  padding: 0 18px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 26%, transparent);
   transition:
     background 0.2s,
     border-color 0.2s,
+    box-shadow 0.2s,
     transform 0.2s var(--ease);
 }
 .about-support-link svg {
@@ -72,9 +101,15 @@
   height: 14px;
 }
 .about-support-link:hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: transparent;
+  background: var(--accent-bright);
+  color: var(--on-accent);
   transform: translateY(-2px);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.about-support-link:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
 }
 
 /* Homepage about panel: remote-work card and compact support tile side by side. */
@@ -95,23 +130,34 @@
   margin-top: 0;
   gap: 12px;
   padding: 16px 18px;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
   border-radius: 14px;
-  background: rgba(6, 15, 17, 0.58);
-  box-shadow: none;
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 58%),
+    rgba(6, 15, 17, 0.72);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
   text-decoration: none;
   transition:
     background 0.2s,
     border-color 0.2s,
+    box-shadow 0.2s,
     transform 0.2s var(--ease);
 }
 .about-support-compact .about-support-mark {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
+  border: 0;
+  background: linear-gradient(150deg, var(--accent-bright), var(--accent));
+  color: var(--on-accent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 .about-support-compact .about-support-mark svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 .about-support-compact .about-support-copy {
   display: flex;
@@ -121,7 +167,7 @@
 }
 .about-support-compact .about-support-copy strong {
   color: var(--ink-strong);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.45;
 }
@@ -132,17 +178,22 @@
 }
 .about-support-arrow {
   flex: 0 0 auto;
-  width: 15px;
-  height: 15px;
-  color: var(--muted);
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
   transition:
     color 0.2s,
     transform 0.2s var(--ease);
 }
 .about-support-compact:hover {
-  border-color: var(--line-strong);
-  background: var(--card-hover);
+  border-color: var(--accent);
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 58%),
+    var(--card-hover);
   transform: translateY(-2px);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.3),
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .about-support-compact:hover .about-support-arrow {
   color: var(--accent-bright);
