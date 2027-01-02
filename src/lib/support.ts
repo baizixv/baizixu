@@ -4,9 +4,7 @@ import { localizeEntries } from '@/lib/i18n-content';
 
 export interface SupportInviteChannel {
   title: string;
-  description: string;
-  code: string;
-  url: string;
+  slug: string;
 }
 
 /** 汇总所有填写了邀请码与邀请链接的外链条目，供支持页展示。 */
@@ -17,10 +15,8 @@ export const getSupportInviteChannels = async (locale: Lang): Promise<SupportInv
   );
   const sorted = bookmarks.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const localized = await localizeEntries(sorted, locale);
-  return localized.map(({ entry, title, description }) => ({
+  return localized.map(({ entry, title }) => ({
     title,
-    description,
-    code: entry.data.inviteCode ?? '',
-    url: entry.data.inviteUrl ?? '',
+    slug: entry.id.replace(/\.md$/, ''),
   }));
 };
