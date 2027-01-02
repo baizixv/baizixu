@@ -22,9 +22,9 @@
 .support-head h1 {
   margin: 0;
   color: var(--ink-strong);
-  font-size: clamp(34px, 5vw, 58px);
+  font-size: clamp(32px, 4vw, 46px);
   font-weight: 500;
-  line-height: 1.14;
+  line-height: 1.18;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -42,6 +42,14 @@
   margin-top: 14px;
   color: var(--muted);
   font-size: 12px;
+}
+.support-lede .support-availability {
+  margin-top: 12px;
+  padding-left: 11px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.75;
 }
 
 .support-section {
@@ -166,16 +174,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  margin-top: 52px;
-  padding: 22px 24px;
+  margin-top: 44px;
+  padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--panel);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  background: rgba(8, 19, 22, 0.35);
 }
 .support-contact .eyebrow {
   margin-bottom: 7px;
   color: var(--accent);
+}
+.support-contact h2 {
+  margin: 0 0 5px;
+  color: var(--ink-strong);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 .support-contact p:not(.eyebrow) {
   margin: 0;

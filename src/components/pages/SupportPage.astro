@@ -25,6 +25,8 @@ const directChannels = directSupportChannels.map((channel) => ({
   imageAlt: channel.imageAlt?.[locale] ?? t('support.qrAlt', { name: channel.name[locale] }),
   action: channel.action?.[locale] ?? t('support.directAction'),
 }));
+const directStep = '01';
+const inviteStep = directChannels.length > 0 ? '02' : '01';
 ---
 
 <Layout title={t('support.metaTitle')} description={t('support.metaDescription')}>
@@ -34,20 +36,21 @@ const directChannels = directSupportChannels.map((channel) => ({
     <header class="support-head">
       <div>
         <p class="eyebrow">{t('support.eyebrow')}</p>
-        <h1>{t('support.titleLead')}<br /><em>{t('support.titleAccent')}</em></h1>
+        <h1>{t('support.title')}<br /><em>{t('support.titleAccent')}</em></h1>
       </div>
       <div class="support-lede">
         <p>{t('support.lede')}</p>
         <p class="support-voluntary">{t('support.voluntary')}</p>
+        {directChannels.length === 0 && <p class="support-availability">{t('support.directEmpty')}</p>}
       </div>
     </header>
 
-    <section class="support-section" aria-labelledby="support-direct-title">
-      <div class="about-section-heading">
-        <div><p class="eyebrow">{t('support.directEyebrow')}</p><h2 id="support-direct-title">{t('support.directTitle')}</h2></div>
-        <p>{t('support.directNote')}</p>
-      </div>
-      {directChannels.length > 0 ? (
+    {directChannels.length > 0 && (
+      <section class="support-section" aria-labelledby="support-direct-title">
+        <div class="about-section-heading">
+          <div><p class="eyebrow">{directStep} / {t('support.directEyebrow')}</p><h2 id="support-direct-title">{t('support.directTitle')}</h2></div>
+          <p>{t('support.directNote')}</p>
+        </div>
         <div class="support-direct-grid">
           {directChannels.map((channel) => (
             <article class="support-direct-card">
@@ -63,15 +66,13 @@ const directChannels = directSupportChannels.map((channel) => ({
             </article>
           ))}
         </div>
-      ) : (
-        <p class="support-empty">{t('support.directEmpty')}</p>
-      )}
-    </section>
+      </section>
+    )}
 
-    <section class="support-section" aria-labelledby="support-indirect-title">
+    <section class="support-section support-section-primary" aria-labelledby="support-invite-title">
       <div class="about-section-heading">
-        <div><p class="eyebrow">{t('support.indirectEyebrow')}</p><h2 id="support-indirect-title">{t('support.indirectTitle')}</h2></div>
-        <p>{t('support.indirectNote')}</p>
+        <div><p class="eyebrow">{inviteStep} / {t('support.inviteEyebrow')}</p><h2 id="support-invite-title">{t('support.inviteTitle')}</h2></div>
+        <p>{t('support.inviteNote')}</p>
       </div>
       {inviteChannels.length > 0 ? (
         <div class="support-invite-list">
@@ -89,13 +90,14 @@ const directChannels = directSupportChannels.map((channel) => ({
           ))}
         </div>
       ) : (
-        <p class="support-empty">{t('support.indirectEmpty')}</p>
+        <p class="support-empty">{t('support.inviteEmpty')}</p>
       )}
     </section>
 
-    <section class="support-contact">
+    <section class="support-contact" aria-labelledby="support-contact-title">
       <div>
         <p class="eyebrow">{t('support.contactEyebrow')}</p>
+        <h2 id="support-contact-title">{t('support.contactTitle')}</h2>
         <p>{t('support.contactNote')}</p>
       </div>
       <a class="mail-button" href={`mailto:${about.email}`}><Mail /><span>{about.email}</span><ArrowUpRight /></a>
