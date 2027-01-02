@@ -8,43 +8,36 @@
   padding-bottom: 84px;
 }
 .support-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
-  gap: 72px;
-  align-items: end;
-  padding-bottom: 46px;
+  padding-bottom: 34px;
   border-bottom: 1px solid var(--line);
 }
 .support-head .eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: var(--accent);
 }
 .support-head h1 {
-  margin: 0;
+  margin: 0 0 12px;
   color: var(--ink-strong);
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
 }
-.support-head h1 em {
-  color: var(--accent-bright);
-  font-style: normal;
-}
-.support-lede p {
+.support-head .support-lede {
+  max-width: 720px;
   margin: 0;
   color: var(--ink-soft);
   font-size: 13.5px;
   line-height: 1.95;
 }
-.support-lede .support-voluntary {
-  margin-top: 14px;
+.support-head .support-voluntary {
+  margin: 10px 0 0;
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.8;
 }
-.support-lede .support-availability {
-  margin-top: 12px;
+.support-head .support-availability {
+  margin: 10px 0 0;
   padding-left: 11px;
   border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
   color: var(--muted);
@@ -53,7 +46,7 @@
 }
 
 .support-section {
-  padding-top: 52px;
+  padding-top: 44px;
 }
 .support-section .about-section-heading {
   margin-bottom: 24px;
@@ -210,9 +203,7 @@
     padding-bottom: 64px;
   }
   .support-head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding-bottom: 32px;
+    padding-bottom: 28px;
   }
   .support-section {
     padding-top: 40px;
@@ -227,9 +218,9 @@
     padding-bottom: 54px;
   }
   .support-head h1 {
-    font-size: 30px;
+    font-size: 24px;
   }
-  .support-lede p {
+  .support-head .support-lede {
     font-size: 12.5px;
   }
   .support-section {

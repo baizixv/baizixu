@@ -34,15 +34,11 @@ const inviteStep = directChannels.length > 0 ? '02' : '01';
     <a class="back-link" href={localizePath('/about/', locale)}><ArrowLeft /> {t('support.back')}</a>
 
     <header class="support-head">
-      <div>
-        <p class="eyebrow">{t('support.eyebrow')}</p>
-        <h1>{t('support.title')}<br /><em>{t('support.titleAccent')}</em></h1>
-      </div>
-      <div class="support-lede">
-        <p>{t('support.lede')}</p>
-        <p class="support-voluntary">{t('support.voluntary')}</p>
-        {directChannels.length === 0 && <p class="support-availability">{t('support.directEmpty')}</p>}
-      </div>
+      <p class="eyebrow">{t('support.eyebrow')}</p>
+      <h1>{t('support.title')}</h1>
+      <p class="support-lede">{t('support.lede')}</p>
+      <p class="support-voluntary">{t('support.voluntary')}</p>
+      {directChannels.length === 0 && <p class="support-availability">{t('support.directEmpty')}</p>}
     </header>
 
     {directChannels.length > 0 && (

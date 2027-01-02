@@ -112,7 +112,6 @@ export const en: Record<keyof typeof zh, string> = {
   'support.metaTitle': 'Support · Baizixu',
   'support.metaDescription': 'Support Baizixu’s lab: register through an invite link, or get in touch about partnerships and other ways to help.',
   'support.title': 'Support this site',
-  'support.titleAccent': 'Help it keep updating.',
   'support.lede': 'If the writing, tools or games here have been useful to you, you can support their next update through the options below.',
   'support.voluntary': 'Support is always optional, and everything here stays free to read.',
   'support.directEyebrow': 'DIRECT',

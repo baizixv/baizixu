@@ -110,7 +110,6 @@ export const zh = {
   'support.metaTitle': '支持本站 · 白子诩',
   'support.metaDescription': '支持白子诩的实验场继续更新：通过邀请链接注册，或联系我交流合作与其他支持方式。',
   'support.title': '支持本站',
-  'support.titleAccent': '让它继续更新。',
   'support.lede': '如果这里的内容、工具或游戏对你有帮助，欢迎通过下面的方式支持它继续更新。',
   'support.voluntary': '支持完全自愿，所有内容仍然免费开放。',
   'support.directEyebrow': 'DIRECT',
