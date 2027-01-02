@@ -2,8 +2,8 @@
 kind: idea
 title: "A 股策略研究"
 version: V1.0
-versionLabel: 项目总结
-description: 一个长期运行的 A 股策略研究项目：用回测、纸面跟踪和小资金实盘，验证哪些交易想法真的有效。
+versionLabel: 研究状态汇总
+description: 按编号记录目前已测试的 A 股策略：哪些保留为研究标杆，哪些淘汰本版，哪些还值得继续看。
 date: 2027-01-02
 status: 实现中
 tag: 量化研究
@@ -11,44 +11,37 @@ color: blue
 featured: false
 ---
 
-**版本**：V1.0（项目总结）
+**版本**：V1.0（研究状态汇总）
 **日期**：2027 年 1 月 2 日
 **状态**：实现中
 
-> 只记录研究过程，不构成投资建议。
+> 只记录研究过程和当前结论，不构成投资建议。
 
-## 这是什么
+项目从 2026 年 7 月开始，最早研究小市值和回调策略。后来方式逐渐变成：保留少数主线，同时在历史上批量初筛新想法，达不到标准就淘汰。
 
-一个长期运行的 A 股策略研究项目。我把交易想法写成规则，用历史数据回测，再用虚拟资金按真实时间跟踪；只有通过验证的策略，才会考虑投入真钱。
+目前回调策略是唯一通过跨策略准入门槛的方向；小市值策略在小资金实盘运行一段时间后暂停。下面是截至 2027 年 1 月 2 日的研究状态汇总。
 
-项目从 2026 年 7 月开始，现在仍在运行。每天收盘后，程序会自动更新行情、测试候选、核对持仓和交易记录；我也会定期检查哪些判断被证伪了。
+## 目前研究排行榜
 
-## 四个比较具体的发现
+以下是研究状态汇总，并非不同数据口径下的正式收益排名。
 
-### 回测很容易“看起来有效”
+<table class="idea-ranking-table">
+  <thead>
+    <tr><th>编号</th><th>策略</th><th>当前结论</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="idea-ranking-id">S00</td><td>WMACD 周线趋势</td><td><span class="ranking-status ranking-keep"><span class="ranking-dot" aria-hidden="true"></span>保留研究标杆</span></td></tr>
+    <tr><td class="idea-ranking-id">S01</td><td>沪深300均线择时</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S02</td><td>沪深300通道突破</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S03</td><td>沪深300超跌反弹</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S04</td><td>强势缩量回调</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S05</td><td>长期横盘突破</td><td><span class="ranking-status ranking-idea"><span class="ranking-dot" aria-hidden="true"></span>保留思路</span></td></tr>
+    <tr><td class="idea-ranking-id">S06</td><td>相对强度动量</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S07</td><td>短期超跌反弹</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S08</td><td>RSI 极度超卖</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S09</td><td>上升趋势深回调</td><td><span class="ranking-status ranking-reject"><span class="ranking-dot" aria-hidden="true"></span>淘汰本版</span></td></tr>
+    <tr><td class="idea-ranking-id">S10</td><td>布林线下轨反弹</td><td><span class="ranking-status ranking-idea"><span class="ranking-dot" aria-hidden="true"></span>保留思路</span></td></tr>
+  </tbody>
+</table>
 
-有一个周线趋势策略，长期回测的收益曲线很漂亮。后来做独立核查，发现股票池用的是今天的名单，已经退市的公司没有算进去，早期数据也不完整。这个结果只能算线索，不能算证据。
-
-### 高胜率也可能很危险
-
-有一个小市值策略，在一段实盘统计里，大约七成交易日都在涨；但下跌日的平均跌幅接近上涨日的两倍。多数日子小赚，少数日子大亏。只看胜率，会把它误判成一个“很稳”的策略。
-
-### 有时候“赚得慢”不是策略的问题
-
-我曾经嫌一个策略赚钱太慢。按当时的本金算，即使年化 25%，一年也只有两千块，平均到每个月一百多。绝对收益的上限首先由本金决定，不完全是策略问题。
-
-### 有些直觉上的优化，其实是负期望
-
-我曾想用“早盘卖出、尾盘买回”躲开下跌日。回看数据才发现：只有提前知道当天会跌，这个操作才赚钱；而开盘时能拿到的信号，预测准确率只有 40%–45%，远低于保本所需的 62.6%。这个想法就停在了纸面上。
-
-## 现在的研究状态
-
-目前研究过或正在研究的方向包括小市值、回调、周线趋势和打板等。每个方向单独记录、单独评估，不混在一起比较。
-
-大多数方向还在回测、补数据或纸面跟踪阶段。只有一个回调类策略通过了跨策略比较的门槛；其他策略哪怕某个阶段收益更高，也不会因此直接投入实盘。研究程序不接券商，真实账户和成交单独记录。
-
-## 接下来
-
-我想继续做几件很具体的事：补全历史数据里的退市股和当年真实的成分名单，给重点策略积累足够长的纸面记录，把交易成本和滑点算得更真实，然后回头看哪些判断一开始就是错的。
-
-这个项目最后想留下的，不是某一套参数，而是一份能回头检查的记录：哪些想法试过、为什么放弃、哪些还在验证中。
+2027 年 1 月 2 日还做了一组趋势退出配对初筛（S11–S15），五组均未晋级，没有进入这张排行榜。

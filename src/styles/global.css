@@ -94,3 +94,6 @@
 /* 支持本站页面与关于页入口 */
 @import './modules/63-support.css';
 @import './modules/64-support-cta.css';
+
+/* 想法详情：研究状态排行榜表格 */
+@import './modules/65-idea-ranking.css';
