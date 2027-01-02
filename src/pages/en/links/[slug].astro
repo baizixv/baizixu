@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
+import InviteRebate from '@/components/shared/InviteRebate.astro';
 import { useTranslations } from '@/i18n/utils';
 import { localizeEntry } from '@/lib/i18n-content';
 
@@ -26,8 +27,10 @@ const category = localized.category ?? bookmark.data.category ?? t('library.head
       <h1>{localized.title}</h1>
       <p class="detail-lede">{localized.description}</p>
       {bookmark.data.url && <div class="detail-actions"><a class="external-project-link" href={bookmark.data.url} target="_blank" rel="noreferrer"><ExternalLink /><span>{t('library.visit')}</span><ArrowUpRight /></a></div>}
+      {bookmark.data.inviteCode && bookmark.data.inviteUrl && <InviteRebate locale="en" code={bookmark.data.inviteCode} url={bookmark.data.inviteUrl} />}
       {source.body.trim() && <div class="detail-body"><Content /></div>}
     </article>
     <a class="next-link" href="/en/#bookmarks">{t('library.more')} <ArrowUpRight /></a>
   </main>
 </Layout>
+<script src="../../../scripts/invite-copy.ts"></script>

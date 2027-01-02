@@ -1,0 +1,69 @@
+---
+import { Copy, Gift, Heart } from 'lucide-astro';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale?: Lang;
+  code: string;
+  url: string;
+}
+
+const { locale = 'zh', code, url } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="invite-rebate" aria-labelledby="invite-rebate-title" data-invite-rebate>
+  <div class="invite-rebate-head">
+    <span class="invite-rebate-mark" aria-hidden="true"><Gift /></span>
+    <div class="invite-rebate-heading">
+      <h2 id="invite-rebate-title">{t('invite.title')}</h2>
+      <p class="invite-rebate-note">{t('invite.note')}</p>
+    </div>
+  </div>
+
+  <p class="invite-rebate-sponsor">
+    <Heart aria-hidden="true" />
+    <span>{t('invite.sponsor')}</span>
+  </p>
+
+  <div class="invite-rebate-fields">
+    <div class="invite-field">
+      <span class="invite-field-label">{t('invite.codeLabel')}</span>
+      <div class="invite-field-row">
+        <code class="invite-field-value invite-field-code">{code}</code>
+        <button
+          class="invite-copy"
+          type="button"
+          data-invite-copy={code}
+          data-copied-label={t('invite.copied')}
+          data-copied-status={t('invite.codeCopied')}
+          data-failed-status={t('invite.copyFailed')}
+        >
+          <Copy aria-hidden="true" />
+          <span data-invite-copy-label>{t('invite.copyCode')}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="invite-field">
+      <span class="invite-field-label">{t('invite.linkLabel')}</span>
+      <div class="invite-field-row">
+        <code class="invite-field-value invite-field-link">{url}</code>
+        <button
+          class="invite-copy"
+          type="button"
+          data-invite-copy={url}
+          data-copied-label={t('invite.copied')}
+          data-copied-status={t('invite.linkCopied')}
+          data-failed-status={t('invite.copyFailed')}
+        >
+          <Copy aria-hidden="true" />
+          <span data-invite-copy-label>{t('invite.copyLink')}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="invite-copy-status" data-invite-copy-status role="status" aria-live="polite"></p>
+</section>

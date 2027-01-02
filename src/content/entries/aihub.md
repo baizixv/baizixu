@@ -6,7 +6,9 @@ label: AI · API
 category: AI
 icon: layers
 color: blue
-url: https://aihub.top/register?aff=X8AUB6DCP567
+url: https://aihub.dog/register?aff=JQ5MU5UNCNB3
+inviteCode: JQ5MU5UNCNB3
+inviteUrl: https://aihub.dog/register?aff=JQ5MU5UNCNB3
 date: 2026-12-30T12:03:00+08:00
 ---
 

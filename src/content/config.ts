@@ -26,6 +26,8 @@ const entries = defineCollection({
     label: z.string().optional(),
     category: z.string().optional(),
     url: z.string().optional(),
+    inviteCode: z.string().optional(),
+    inviteUrl: z.string().optional(),
     storeUrl: z.string().optional(),
     demoUrl: z.string().optional(),
     area: z.enum(["tiny", "standalone"]).optional(),

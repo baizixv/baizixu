@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-astro';
 import Layout from '@/layouts/Layout.astro';
+import InviteRebate from '@/components/shared/InviteRebate.astro';
 import { useTranslations } from '@/i18n/utils';
 
 export async function getStaticPaths() {
@@ -22,8 +23,10 @@ const category = bookmark.data.category ?? t('library.heading');
       <h1>{bookmark.data.title}</h1>
       <p class="detail-lede">{bookmark.data.description}</p>
       {bookmark.data.url && <div class="detail-actions"><a class="external-project-link" href={bookmark.data.url} target="_blank" rel="noreferrer"><ExternalLink /><span>{t('library.visit')}</span><ArrowUpRight /></a></div>}
+      {bookmark.data.inviteCode && bookmark.data.inviteUrl && <InviteRebate locale="zh" code={bookmark.data.inviteCode} url={bookmark.data.inviteUrl} />}
       {bookmark.body.trim() && <div class="detail-body"><Content /></div>}
     </article>
     <a class="next-link" href="/#bookmarks">{t('library.more')} <ArrowUpRight /></a>
   </main>
 </Layout>
+<script src="../../scripts/invite-copy.ts"></script>

@@ -87,3 +87,6 @@
 
 /* 全局快捷入口：回到顶部 */
 @import './modules/61-back-to-top.css';
+
+/* 外链详情：邀请返利与快速复制 */
+@import './modules/62-invite-rebate.css';
