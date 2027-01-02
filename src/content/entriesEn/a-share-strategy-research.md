@@ -1,58 +1,47 @@
 ---
-title: "A-share strategy research: putting trading ideas inside falsifiable experiments"
-description: A research-first A-share strategy system that uses frozen rules, point-in-time data, two-level competition and paper-forward records to find trading logic worth keeping.
+title: "A-share strategy research: learn not to trust a backtest first"
+description: I research A-share strategies on my own. The longer I look, the clearer it becomes that the hard part is not finding a profitable equity curve, but telling real skill from a mirage made of data gaps, parameter choices and luck.
 label: Quant research
 status: Building
-versionLabel: Research system summary
+versionLabel: Research note
 ---
 
-**Version**: V1.0 (research system summary)
+**Version**: V1.0 (research note)
 **Date**: 2 January 2027
 **Status**: Building
 
-> This project is for strategy research and paper-forward observation only. It is not investment advice, and it does not publish live positions or trading instructions.
+> This records the research process only. It is not investment advice, and it does not publish live positions or trading instructions.
 
-## One-line definition
+## In the beginning
 
-A research-first A-share strategy project: each trading idea is broken into a reproducible strategy family, compared inside the family and across families under the same rules, and then judged by forward-looking records before it can enter live deployment.
+At first I just wanted to find a profitable A-share strategy. I tried a little of everything: small caps, pullbacks, weekly trend following, limit-up chasing.
 
-## Origin
+Some backtests looked great. But the longer I looked at them, the less I trusted them: how much of that pretty curve came from the strategy itself?
 
-The project began with the M5 / M5N small-cap strategies and the limit-pullback family. Over time, the hard part stopped being “write a rule that makes money in a backtest” and became: how do we keep data timing, execution assumptions, out-of-sample checks and rule changes from being rewritten by hindsight?
+## Two examples that made me cautious
 
-So the focus slowly moved toward infrastructure. Today it is closer to a strategy laboratory and an evidence system than to a set of parameters or a few equity curves.
+One small-cap strategy ran both on paper and with a small amount of real money. It did not meet expectations, so I stopped it.
 
-## Core principles
+Another weekly trend strategy had a beautiful long-run backtest. When I did an independent check, I found that the stock universe was today’s list, delisted companies were missing, and early data was incomplete. That result could be a clue, but not evidence.
 
-- **Point-in-time data**: use only what was knowable at the time; never backfill history with today’s constituents or share counts.
-- **Frozen rules**: every change carries a date, an effective boundary and a version snapshot. Executed trades and existing records are not rewritten.
-- **Controls and falsification**: establish a control arm before adding variants; do not change rules from one or two cases.
-- **Two-level competition**: execution models compete inside a strategy family; families that pass the eligibility gate then compete across families each week.
-- **Forward validation**: backtests select candidates. Whether a family can be upgraded depends on out-of-sample and paper-forward records.
-- **Research does not place orders**: research tools never touch a broker or send orders. Future application layers consume versioned exports and keep a human confirmation boundary.
-- **Name the limits**: slippage, capacity, data revisions, survivorship bias and PIT gaps are stated openly; estimates are not presented as facts.
+Both cases taught me the same thing. The real danger of a backtest is not losing money. It is not being able to tell whether the profit came from the strategy, from data holes, from parameter selection, or from luck.
 
-## Current structure
+## So I changed the way I work
 
-- `limit-pullback`: the only strategy family that has passed the cross-family eligibility gate.
-- `m5 / m5n`, `l1`, `i1`, `daban`: independent research or observation-stage families.
-- `r1-hv`, `hv5`: paper proposals and research archives.
-- `wmacd-trend`: a weekly-MACD trend family currently going through multi-version backtests, independent audits and forward validation; rules are not frozen and no live money is attached.
+I write an idea down as explicit rules, then test it with only the data that was available at the time. A good backtest only makes it a candidate. Next it has to run on paper in real time, and without enough samples I do not draw a conclusion.
 
-## What already exists
+Each idea is studied and recorded on its own. When a rule changes, I write down the date and the reason. Research code never places orders; real accounts and fills are kept separately.
 
-- A daily after-close review chain: market snapshots, candidate screening, holdings reports, and checks against orders and ledgers.
-- Strategy versions and experiment records: rule files, parameter variants, backtest reports and independent reviews.
-- Shadow experiments and cross-family competition: model rankings inside a family, the eligibility gate, and weekly deployment decisions.
-- Research contract tests: data timing, output consistency and report checks, so a result that only “looks right” cannot slip through.
+It is slow. But at least I know whether I am studying a strategy or just studying a nice-looking curve.
 
-## Next steps
+## Where things stand
 
-1. Complete point-in-time data, slippage and capacity stress tests for `wmacd-trend`, plus at least 8–12 weeks (or 20 trades) of paper-forward observation.
-2. Bring more strategy families through the same evidence gate rather than judging them by short-term returns.
-3. Keep research and live deployment separate: accounts, fills and rule decisions never share one narrative.
-4. Once the interface is stable, connect versioned research outputs to applications while keeping human confirmation.
+Most ideas are still in backtesting, data collection, or paper tracking. Only one pullback strategy has passed the admission standard for comparison across strategies. Another strategy can have a higher backtest return and still not go live because of that.
 
-## In one sentence
+## What I have not worked out
 
-The project is not trying to find out which equity curve looks best. It is trying to answer: inside a process that never peeks at the future, allows failure, and stays reproducible and auditable, which trading logic actually deserves to be kept?
+How long does a strategy have to run before I can say it works, rather than just meeting a favourable market? How realistic do the data and trading costs need to be? Rules should not be changed casually, but what should I do when I find a real mistake?
+
+I do not have standard answers yet. For now, the best I can do is write down the evidence behind each judgement so that my future self can check it.
+
+**The project is not trying to answer “which strategy makes the most money.” It is trying to answer whether a trading idea can survive over the long run without fooling itself.**
