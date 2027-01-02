@@ -1,6 +1,6 @@
 ---
 kind: idea
-title: "A 股策略研究：先学会不被回测骗"
+title: "A 股策略研究"
 version: V1.0
 versionLabel: 研究笔记
 description: 我在做自己的 A 股策略研究。越往后越发现，难的并不是找到一条赚钱的曲线，而是判断它到底是真本事，还是数据、参数和运气合起来制造的幻觉。

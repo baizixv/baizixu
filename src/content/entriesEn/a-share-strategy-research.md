@@ -1,5 +1,5 @@
 ---
-title: "A-share strategy research: learn not to trust a backtest first"
+title: "A-share strategy research"
 description: I research A-share strategies on my own. The longer I look, the clearer it becomes that the hard part is not finding a profitable equity curve, but telling real skill from a mirage made of data gaps, parameter choices and luck.
 label: Quant research
 status: Building
