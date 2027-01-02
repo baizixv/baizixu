@@ -25,8 +25,8 @@ const directChannels = directSupportChannels.map((channel) => ({
   imageAlt: channel.imageAlt?.[locale] ?? t('support.qrAlt', { name: channel.name[locale] }),
   action: channel.action?.[locale] ?? t('support.directAction'),
 }));
-const directStep = '01';
-const inviteStep = directChannels.length > 0 ? '02' : '01';
+const inviteStep = '01';
+const directStep = '02';
 ---
 
 <Layout title={t('support.metaTitle')} description={t('support.metaDescription')}>
@@ -40,30 +40,6 @@ const inviteStep = directChannels.length > 0 ? '02' : '01';
       <p class="support-voluntary">{t('support.voluntary')}</p>
       {directChannels.length === 0 && <p class="support-availability">{t('support.directEmpty')}</p>}
     </header>
-
-    {directChannels.length > 0 && (
-      <section class="support-section" aria-labelledby="support-direct-title">
-        <div class="about-section-heading">
-          <div><p class="eyebrow">{directStep} / {t('support.directEyebrow')}</p><h2 id="support-direct-title">{t('support.directTitle')}</h2></div>
-          <p>{t('support.directNote')}</p>
-        </div>
-        <div class="support-direct-grid">
-          {directChannels.map((channel) => (
-            <article class="support-direct-card">
-              <span class="support-direct-mark" aria-hidden="true"><Heart /></span>
-              <h3>{channel.name}</h3>
-              <p>{channel.description}</p>
-              {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
-              {channel.url && (
-                <a class="support-direct-link" href={channel.url} target="_blank" rel="noreferrer">
-                  {channel.action} <ArrowUpRight aria-hidden="true" />
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-    )}
 
     <section class="support-section support-section-primary" aria-labelledby="support-invite-title">
       <div class="about-section-heading">
@@ -89,6 +65,30 @@ const inviteStep = directChannels.length > 0 ? '02' : '01';
         <p class="support-empty">{t('support.inviteEmpty')}</p>
       )}
     </section>
+
+    {directChannels.length > 0 && (
+      <section class="support-section" aria-labelledby="support-direct-title">
+        <div class="about-section-heading">
+          <div><p class="eyebrow">{directStep} / {t('support.directEyebrow')}</p><h2 id="support-direct-title">{t('support.directTitle')}</h2></div>
+          <p>{t('support.directNote')}</p>
+        </div>
+        <div class="support-direct-grid">
+          {directChannels.map((channel) => (
+            <article class="support-direct-card">
+              <span class="support-direct-mark" aria-hidden="true"><Heart /></span>
+              <h3>{channel.name}</h3>
+              <p>{channel.description}</p>
+              {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
+              {channel.url && (
+                <a class="support-direct-link" href={channel.url} target="_blank" rel="noreferrer">
+                  {channel.action} <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="support-contact" aria-labelledby="support-contact-title">
       <div>

@@ -17,12 +17,11 @@ export interface DirectSupportChannel {
 }
 
 export const directSupportChannels: DirectSupportChannel[] = [
-  // 示例：
-  // {
-  //   id: 'afdian',
-  //   name: { zh: '爱发电', en: 'Afdian' },
-  //   description: { zh: '按月或一次性支持这个站点。', en: 'Support this site monthly or with a one-off tip.' },
-  //   url: 'https://afdian.com/a/your-name',
-  //   action: { zh: '前往爱发电', en: 'Open Afdian' },
-  // },
+  {
+    id: 'wechat',
+    name: { zh: '微信赞赏', en: 'WeChat tip' },
+    description: { zh: '微信扫码，金额随意。', en: 'Scan with WeChat to tip any amount.' },
+    image: '/assets/support-wechat.webp',
+    imageAlt: { zh: '白的微信赞赏码', en: 'Bai’s WeChat tip code' },
+  },
 ];
