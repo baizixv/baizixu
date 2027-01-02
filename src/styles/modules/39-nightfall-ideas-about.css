@@ -45,7 +45,8 @@
   font: 9px "DM Mono", monospace;
   letter-spacing: 0.08em;
 }
-.stage-panel .idea-status {
+.stage-panel .idea-status,
+.ideas-archive .idea-status {
   display: inline-flex;
   align-items: center;
   min-height: 22px;

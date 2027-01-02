@@ -1,0 +1,35 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import type { Lang } from '@/i18n/ui';
+import { localizePath } from '@/i18n/utils';
+import type { LocalizedEntry } from '@/lib/i18n-content';
+
+interface Props {
+  locale: Lang;
+  idea: LocalizedEntry;
+  index: number;
+}
+
+const { locale, idea, index } = Astro.props;
+const { entry, title, description, status } = idea;
+const statusMap: Record<string, string> = locale === 'en'
+  ? { '想法萌芽': 'Seed', '推敲中': 'Drafting', '准备实现': 'Ready', '实现中': 'Building', '已实现': 'Done' }
+  : {};
+const fallbackStatus = locale === 'en' ? 'Seed' : '想法萌芽';
+const displayStatus = statusMap[status ?? ''] ?? status ?? entry.data.status ?? fallbackStatus;
+const formatDate = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '.');
+const href = localizePath(`/ideas/${entry.id.replace(/\.md$/, '')}/`, locale);
+---
+
+<a class={`idea-card idea-tone-${entry.data.color ?? 'yellow'} searchable-item`} data-search={`${title} ${description} ${entry.data.status ?? ''}`} href={href}>
+  <div class="idea-card-top">
+    <span>{String(index + 1).padStart(2, '0')}</span>
+    <span class="idea-status">{displayStatus}</span>
+  </div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <div class="idea-card-foot">
+    <span>{formatDate(entry.data.date)}</span>
+    <ArrowUpRight />
+  </div>
+</a>

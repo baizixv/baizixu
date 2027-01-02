@@ -1,0 +1,74 @@
+---
+import { ArrowLeft, Lightbulb } from 'lucide-astro';
+import IdeaCard from '@/components/shared/IdeaCard.astro';
+import Layout from '@/layouts/Layout.astro';
+import { buildIdeaGroups } from '@/lib/idea-groups';
+import type { LocalizedEntry } from '@/lib/i18n-content';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale: Lang;
+  items: LocalizedEntry[];
+}
+
+const { locale, items } = Astro.props;
+const t = useTranslations(locale);
+const groups = buildIdeaGroups(items, { all: t('ideas.all'), fallback: t('ideas.ungrouped') });
+const showTabs = groups.length > 1;
+---
+
+<Layout title={t('ideas.title')} description={t('ideas.archiveDesc')}>
+  <main class="archive-page ideas-archive section-wrap">
+    <a class="back-link" href={locale === 'en' ? '/en/' : '/'}><ArrowLeft /> {t('back.home')}</a>
+    <div class="archive-heading">
+      <p class="eyebrow">{t('ideas.eyebrow')}</p>
+      <h1>{t('ideas.archive')}</h1>
+      <p>{t('ideas.archiveDesc')}</p>
+    </div>
+    {items.length > 0 ? (
+      <div class="ideas-archive-groups" data-category-tabs data-category-param="idea" data-category-sync>
+        {showTabs && (
+          <div class="category-tabs" role="tablist" aria-label={t('ideas.categoryLabel')}>
+            {groups.map((group, groupIndex) => (
+              <button
+                type="button"
+                class="category-tab"
+                id={`idea-archive-tab-${groupIndex}`}
+                role="tab"
+                aria-selected={groupIndex === 0 ? 'true' : 'false'}
+                aria-controls={`idea-archive-panel-${groupIndex}`}
+                tabindex={groupIndex === 0 ? 0 : -1}
+                data-category-tab={groupIndex}
+                data-category-key={group.key}
+              >
+                <span>{group.label}</span><small>{String(group.items.length).padStart(2, '0')}</small>
+              </button>
+            ))}
+          </div>
+        )}
+        {groups.map((group, groupIndex) => (
+          <section
+            class="category-panel"
+            id={`idea-archive-panel-${groupIndex}`}
+            role="tabpanel"
+            aria-labelledby={showTabs ? `idea-archive-tab-${groupIndex}` : undefined}
+            data-category-panel={groupIndex}
+            hidden={showTabs && groupIndex !== 0}
+          >
+            <div class="ideas-grid">
+              {group.items.map((item, index) => <IdeaCard locale={locale} idea={item} index={index} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div class="idea-archive-empty">
+        <Lightbulb />
+        <h2>{t('ideas.first.title')}</h2>
+        <p>{t('ideas.first.body')}</p>
+      </div>
+    )}
+  </main>
+</Layout>
+<script src="../../scripts/category-tabs.ts"></script>
