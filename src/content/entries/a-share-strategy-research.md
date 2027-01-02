@@ -1,6 +1,6 @@
 ---
 kind: idea
-title: "A 股策略研究"
+title: "量化策略研究"
 version: V1.0
 versionLabel: 研究状态汇总
 description: 按编号记录目前已测试的 A 股策略：哪些保留为研究标杆，哪些淘汰本版，哪些还值得继续看。

@@ -1,5 +1,5 @@
 ---
-title: "A-share strategy research"
+title: "Quantitative strategy research"
 description: "A record of the A-share strategies tested so far, numbered by research ID: which ones stay as benchmarks, which are rejected for now, and which ideas are worth keeping."
 label: Quant research
 status: Building
