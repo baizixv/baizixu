@@ -20,8 +20,9 @@ export const directSupportChannels: DirectSupportChannel[] = [
   {
     id: 'wechat',
     name: { zh: '微信赞赏', en: 'WeChat tip' },
-    description: { zh: '微信扫码，金额随意。', en: 'Scan with WeChat to tip any amount.' },
+    description: { zh: '金额随意，感谢支持。', en: 'Any amount is appreciated.' },
     image: '/assets/support-wechat.webp',
     imageAlt: { zh: '白的微信赞赏码', en: 'Bai’s WeChat tip code' },
+    action: { zh: '微信扫码', en: 'Scan with WeChat' },
   },
 ];

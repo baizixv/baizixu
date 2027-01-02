@@ -72,33 +72,43 @@
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
 }
-.support-card-mark {
+.support-card-visual {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: 2px 0 6px;
-  border-radius: 16px;
+  width: 156px;
+  height: 156px;
+  margin: 0 0 2px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 60%),
+    rgba(6, 15, 17, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.support-card-glyph {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
   background: linear-gradient(150deg, var(--accent-bright), var(--accent));
   color: var(--on-accent);
   box-shadow:
-    0 10px 24px color-mix(in srgb, var(--accent) 26%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 12px 30px color-mix(in srgb, var(--accent) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.support-card-mark svg {
-  width: 24px;
-  height: 24px;
+.support-card-glyph svg {
+  width: 32px;
+  height: 32px;
 }
-.support-card img {
+.support-card-visual img {
   display: block;
-  width: 180px;
-  height: 180px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border: 1px solid var(--line);
-  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
 }
 .support-card-head {
   display: flex;
@@ -133,8 +143,7 @@
   font-size: 10.5px;
   line-height: 1.6;
 }
-.support-card-action,
-.support-card-link {
+.support-card-action {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -145,18 +154,17 @@
   white-space: nowrap;
   transition: color 0.2s;
 }
-.support-card-action svg,
-.support-card-link svg {
+.support-card-action svg {
   width: 13px;
   height: 13px;
   transition: transform 0.2s var(--ease);
 }
 .support-card-invite:hover .support-card-action,
-.support-card-link:hover {
+a.support-card-action:hover {
   color: var(--accent-bright);
 }
 .support-card-invite:hover .support-card-action svg,
-.support-card-link:hover svg {
+a.support-card-action:hover svg {
   transform: translate(2px, -2px);
 }
 
