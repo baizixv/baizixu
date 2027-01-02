@@ -47,25 +47,23 @@ const directChannels = directSupportChannels.map((channel) => ({
           </span>
         </a>
       ))}
-      {directChannels.map((channel) => (
-        <article class="support-direct-card">
-          <div class="support-direct-copy">
-            <span class="support-direct-mark" aria-hidden="true"><Heart /></span>
-            <h2>{channel.name}</h2>
-            <p>{channel.description}</p>
-          </div>
-          {(channel.image || channel.url) && (
-            <div class="support-direct-side">
+      {directChannels.length > 0 && (
+        <div class="support-direct-grid">
+          {directChannels.map((channel) => (
+            <article class="support-direct-card">
               {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
+              {!channel.image && <span class="support-direct-mark" aria-hidden="true"><Heart /></span>}
+              <h2>{channel.name}</h2>
+              <p>{channel.description}</p>
               {channel.url && (
                 <a class="support-direct-link" href={channel.url} target="_blank" rel="noreferrer">
                   {channel.action} <ArrowUpRight aria-hidden="true" />
                 </a>
               )}
-            </div>
-          )}
-        </article>
-      ))}
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   </main>
 </Layout>
