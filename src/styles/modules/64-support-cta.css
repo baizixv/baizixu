@@ -77,6 +77,12 @@
   transform: translateY(-2px);
 }
 
+/* Homepage about panel: span both columns below the release list. */
+.stage-panel .about-preview > .about-support {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
 @media (max-width: 900px) {
   .about-support {
     flex-wrap: wrap;
@@ -86,6 +92,9 @@
   }
   .about-support-link {
     margin-left: 0;
+  }
+  .stage-panel .about-preview > .about-support {
+    margin-top: 0;
   }
 }
 @media (max-width: 560px) {

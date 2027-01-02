@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, Check, Mail } from 'lucide-astro';
+import SupportCta from '@/components/shared/SupportCta.astro';
 import { getAbout, releases } from '@/data/about';
 import type { Lang } from '@/i18n/ui';
 import { localizePath, useTranslations } from '@/i18n/utils';
@@ -33,4 +34,5 @@ const formatReleaseDate = (date: string) => date.replaceAll('-', '.');
       {releases.map((release, index) => <article class="release-item"><div class="release-version"><strong>{release.version}</strong><small>{formatReleaseDate(release.date)}</small></div>{index === 0 && <span class="current-release"><Check /> {t('about.current')}</span>}</article>)}
     </div>
   </div>
+  <SupportCta locale={locale} />
 </section>
