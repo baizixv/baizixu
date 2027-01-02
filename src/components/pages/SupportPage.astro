@@ -35,19 +35,6 @@ const directChannels = directSupportChannels.map((channel) => ({
     </header>
 
     <section class="support-methods" aria-label={t('support.methodsLabel')}>
-      {inviteChannels.map((channel) => (
-        <a class="support-card support-card-invite" href={localizePath(`/links/${channel.slug}/`, locale)}>
-          <span class="support-card-mark" aria-hidden="true"><Gift /></span>
-          <div class="support-card-head">
-            <h2>{channel.title}</h2>
-            <span class="support-badge">{t('support.inviteBadge')}</span>
-          </div>
-          <p>{t('support.inviteCardNote')}</p>
-          <span class="support-card-action">
-            {t('support.inviteAction')} <ArrowUpRight aria-hidden="true" />
-          </span>
-        </a>
-      ))}
       {directChannels.map((channel) => (
         <article class="support-card support-card-direct">
           {channel.image && <img src={channel.image} alt={channel.imageAlt} loading="lazy" />}
@@ -63,6 +50,19 @@ const directChannels = directSupportChannels.map((channel) => ({
             </a>
           )}
         </article>
+      ))}
+      {inviteChannels.map((channel) => (
+        <a class="support-card support-card-invite" href={localizePath(`/links/${channel.slug}/`, locale)}>
+          <span class="support-card-mark" aria-hidden="true"><Gift /></span>
+          <div class="support-card-head">
+            <h2>{channel.title}</h2>
+            <span class="support-badge">{t('support.inviteBadge')}</span>
+          </div>
+          <p>{t('support.inviteCardNote')}</p>
+          <span class="support-card-action">
+            {t('support.inviteAction')} <ArrowUpRight aria-hidden="true" />
+          </span>
+        </a>
       ))}
     </section>
   </main>
